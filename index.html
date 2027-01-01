@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#17324d">
 <title>StreetTracker</title>
-<link rel="icon" href="icon-192.png?v=22">
+<link rel="icon" href="icon-192.png?v=23">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="apple-touch-icon" href="icon-192.png?v=22">
+<link rel="apple-touch-icon" href="icon-192.png?v=23">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- Leaflet license
 BSD 2-Clause License
@@ -867,7 +867,7 @@ body.map-expanded #mapPanel>.manual-toolbar:not([hidden])~.nav-cue:not([hidden])
 </style>
 </head>
 <body data-view="map">
-<header><div class="inner"><div class="brand"><img src="icon-192.png" alt=""><h1>StreetTracker</h1></div><div class="header-right"><button id="installBtn" class="install" hidden>Install</button><span class="version">Android 0.22</span><button type="button" id="settingsButton" class="settings-cog" title="Settings" aria-label="Settings">⚙</button></div></div></header>
+<header><div class="inner"><div class="brand"><img src="icon-192.png" alt=""><h1>StreetTracker</h1></div><div class="header-right"><button id="installBtn" class="install" hidden>Install</button><span class="version">Android 0.23</span><button type="button" id="settingsButton" class="settings-cog" title="Settings" aria-label="Settings">⚙</button></div></div></header>
 <main>
 <div class="desktop-nav" role="group" aria-label="Main views"><button id="desktopMap">Map &amp; activities</button><button id="desktopStats">Statistics &amp; awards</button></div>
 <div class="stats" aria-label="Lifetime activity statistics">
@@ -930,7 +930,7 @@ body.map-expanded #mapPanel>.manual-toolbar:not([hidden])~.nav-cue:not([hidden])
 <fieldset class="mode-options"><legend>Route type</legend>
 <label class="plan-mode"><input type="radio" name="plannerMode" id="planModeAny" value="any" checked><span><b>Any streets</b><small>Use both previously walked and unwalked road sections.</small></span></label>
 <label class="plan-mode"><input type="radio" name="plannerMode" id="planModeUnwalked" value="unwalked"><span><b>Unwalked only</b><small>Exclude previously matched sections, including walked portions of partial streets.</small></span></label>
-<label class="plan-mode"><input type="radio" name="plannerMode" id="planModeExpand" value="expand"><span><b>Expand my walked area (compact block)</b><small>Cover a tight block of unwalked streets, including internal roads, with minimal walked-road travel.</small></span></label>
+<label class="plan-mode"><input type="radio" name="plannerMode" id="planModeExpand" value="expand"><span><b>Expand my walked area (fill gaps first)</b><small>Grow outwards from walked roads, filling nearby gaps before moving further into unwalked streets.</small></span></label>
 </fieldset>
 <label class="garmin-checkbox"><input id="allowConnectors" type="checkbox" disabled> Allow walked connectors (unwalked mode)</label><div class="plan-range"><label for="planMinDistance">Minimum km<input id="planMinDistance" type="number" min="0.5" max="29.5" step="0.5" value="4" inputmode="decimal"></label><label for="planDistance">Maximum km<input id="planDistance" type="number" min="1" max="30" step="0.5" value="5" inputmode="decimal"></label></div>
 <p class="mode-note" id="planModeNote">A return-to-start loop using any mapped named streets, preferably with little repeated distance.</p>
@@ -941,7 +941,7 @@ body.map-expanded #mapPanel>.manual-toolbar:not([hidden])~.nav-cue:not([hidden])
 <div id="planResult" class="planner-output" hidden><div class="topline"><strong id="planLength">—</strong><span class="chip" id="planGain">—</span></div><p class="planner-summary" id="planDetail"></p><div id="planAlternatives" class="route-alts" hidden></div><div class="plan-primary"><button id="startLoop">Start loop</button><button id="planVoiceSettings" class="secondary">Voice settings</button></div>
 <div class="row"><button id="showPlan" class="secondary">Show map</button><button id="exportPlan" class="secondary">Save GPX</button><button id="clearPlan" class="secondary">Clear</button></div>
 <p class="hint">Start when you are at the mapped starting point. Only your recorded GPS track counts toward street completion.</p><details id="directionsPanel" class="directions-panel"><summary>Turn-by-turn directions <span id="directionCount"></span></summary><ol id="directionsList" class="directions-list"></ol></details></div>
-<p class="hint">Beta: distances refer to the complete loop on mapped named roads. The selected point may snap to a nearby road; getting there is not counted. Any streets and Unwalked only search for fluent circuits. Expand my walked area uses a compact street-covering loop, including internal streets and dead ends; short retracing may be necessary. If no suitable loop is found, choose a wider distance range or another start. Routes are approximate. Planning never marks a road as walked.</p></details>
+<p class="hint">Beta: distances refer to the complete loop on mapped named roads. The selected point may snap to a nearby road; getting there is not counted. Any streets and Unwalked only search for fluent circuits. Expand my walked area uses a boundary-first street-covering loop, favouring infill near walked streets and including dead ends; short retracing may be necessary. If no suitable loop is found, choose a wider distance range or another start. Routes are approximate. Planning never marks a road as walked.</p></details>
 </div>
 <h3>Saved routes</h3><div id="savedRoutes"></div><h3>Saved suburbs</h3><div id="savedAreas"><p class="quiet">No suburbs loaded yet.</p></div>
 <p class="hint">Experimental GPS matching; road lengths and boundaries are from OpenStreetMap. Cranbourne West road data was downloaded 31 December 2026. Percentages are estimates, not certified street completions.</p>
@@ -1000,7 +1000,7 @@ body.map-expanded #mapPanel>.manual-toolbar:not([hidden])~.nav-cue:not([hidden])
 <button id="moreBtn" class="secondary section-gap" hidden>Show more</button><p class="hint">Export any activity as GPX. Back up all saves a restorable JSON file. To move your history to another device, import that backup on the other device.</p>
 </section>
 </div></div>
-<p class="foot">StreetTracker 0.22 · Your activity database is stored locally on this device; device sync, if connected, transfers encrypted GPS activities. Suburb searches contact OpenStreetMap services. If connected, Garmin files pass through your private relay to this device. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL).</p>
+<p class="foot">StreetTracker 0.23 · Your activity database is stored locally on this device; device sync, if connected, transfers encrypted GPS activities. Suburb searches contact OpenStreetMap services. If connected, Garmin files pass through your private relay to this device. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL).</p>
 </main>
 <dialog id="settingsDialog" aria-labelledby="settingsTitle">
 <div class="settings-head"><h2 id="settingsTitle">Settings</h2><button id="settingsDone" type="button">Done</button></div>
@@ -2609,12 +2609,24 @@ function compactEuler(g,counts,start){
   if(!steps.length||steps[0].from!==start||steps.at(-1).to!==start||steps.some((s,i)=>i&&steps[i-1].to!==s.from))return null;
   return steps;
 }
+// Multi-source distance to the existing completed road network. A red road
+// can only be close through real mapped connections, not across a park/creek.
+function compactFrontier(full){
+  const n=full.nodes.length,dist=new Float64Array(n),root=new Int32Array(n);
+  dist.fill(Infinity);root.fill(-1);const heap=new MinHeap();
+  for(const e of full.edges)if(e.matched)for(const u of [e.a,e.b])if(dist[u]!==0){dist[u]=0;root[u]=u;heap.push([0,u])}
+  while(heap.length){const [d,u]=heap.pop();if(d!==dist[u])continue;
+    for(const a of full.adj[u]){let nd=d+a.w;if(nd+1e-7<dist[a.to]){dist[a.to]=nd;root[a.to]=root[u];heap.push([nd,a.to])}}
+  }
+  return {dist,root};
+}
 function planCompactExpansion(roads,matched,requested,minDistance,maxDistance){
   const full=roadGraph(roads,matched,'any');
   if(!full.edges.length)throw Error('No mapped roads are available in this suburb.');
   const nearest=nearestRoadLocation(roads,requested,matched,'any');
   if(!nearest||nearest.distance>5000)throw Error('Select a point closer to the suburb’s mapped roads.');
   if(!full.edges.some(e=>!e.matched))throw Error('All mapped roads in this suburb are already completed.');
+  const frontier=compactFrontier(full);
   // Snap to a nearby sampled road vertex, not an arbitrary start across the suburb.
   // Consider nearby red-rich start choices only if the closest component fails.
   const rank=full.nodes.map((p,i)=>({i,d:metres(p,requested)})).sort((a,b)=>a.d-b.d);
@@ -2627,13 +2639,21 @@ function planCompactExpansion(roads,matched,requested,minDistance,maxDistance){
     // The compact penalty uses actual chain geometry, not just endpoints.
     const positions=full.nodes.map(p=>[(p.lng-origin.lng)*sx,(p.lat-origin.lat)*sy]);
     const bounds=g.edges.map(e=>{
-      let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity,x=0,y=0,w=0;
+      let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity,x=0,y=0,w=0,depth=0;const roots=new Set();
       for(const step of e.steps){
         const a=positions[step.from],b=positions[step.to],len=full.edges[step.id].w;
         xmin=Math.min(xmin,a[0],b[0]);xmax=Math.max(xmax,a[0],b[0]);ymin=Math.min(ymin,a[1],b[1]);ymax=Math.max(ymax,a[1],b[1]);
         x+=(a[0]+b[0])/2*len;y+=(a[1]+b[1])/2*len;w+=len;
+        // Mean depth along each actual red portion, respecting the shortest
+        // approach from either endpoint, even on a long compressed chain.
+        const da=frontier.dist[step.from],db=frontier.dist[step.to];
+        if(Number.isFinite(da)&&Number.isFinite(db)){
+          const t=Math.max(0,Math.min(len,(db-da+len)/2));
+          depth+=da*t+t*t/2+db*(len-t)+(len-t)*(len-t)/2;
+          for(const u of [step.from,step.to])if(frontier.dist[u]<=Math.min(700,maxDistance*.18)&&frontier.root[u]>=0)roots.add(frontier.root[u]);
+        }else depth=Infinity;
       }
-      return {xmin,xmax,ymin,ymax,x:x/w,y:y/w};
+      return {xmin,xmax,ymin,ymax,x:x/w,y:y/w,depth:depth/w,roots:[...roots]};
     });
     const treeCache=new Map();
     function getTree(i,penalty){
@@ -2648,10 +2668,57 @@ function planCompactExpansion(roads,matched,requested,minDistance,maxDistance){
     // enlarging a single circle or generating a boundary-only circuit.
     const offset=Math.max(60,Math.min(650,maxDistance*.066)),centres=[[0,0]];
     for(let i=0;i<8;i++){let angle=i*Math.PI/4;centres.push([Math.cos(angle)*offset,Math.sin(angle)*offset])}
+    const frontierAvailable=reds.some(e=>Number.isFinite(bounds[e.id].depth));
+    const depthScale=Math.max(110,Math.min(420,maxDistance*.070));
+    // More than one bias is explored; never trade away a local block merely
+    // to chase a distant green road. With no connected green road, retain the
+    // original compact neighbourhood logic.
+    const biases=frontierAvailable?[1.1,2.3,3.6]:[0];
+    if(frontierAvailable&&frontier.root[q.i]>=0){
+      const [fx,fy]=positions[frontier.root[q.i]],d=Math.hypot(fx,fy);
+      if(d>35&&d<=maxDistance*.22)centres.push([fx,fy],[fx*.65,fy*.65]);
+    }
     const variants=[];
     const sampleStep=Math.max(65,maxDistance/38);
     const seen=new Set();
-    function evaluate(required){
+    function inspectBlock(ids){
+      // A connected route's footprint plus its nearest existing green
+      // frontage defines the local infill area. Ignore remote greens and
+      // infeasible/disconnected red edges.
+      let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;
+      let ax=Infinity,bx=-Infinity,ay=Infinity,by=-Infinity,weightedDepth=0,gain=0,maxDepth=0;
+      const coveredNodes=new Set(),selected=new Set(ids);
+      const include=(x,y)=>{ax=Math.min(ax,x);bx=Math.max(bx,x);ay=Math.min(ay,y);by=Math.max(by,y)};
+      for(const id of selected){const e=g.edges[id],b=bounds[id];if(e.matched)continue;
+        gain+=e.w;weightedDepth+=e.w*Math.min(Number.isFinite(b.depth)?b.depth:depthScale*5,depthScale*5);maxDepth=Math.max(maxDepth,b.depth);
+        xmin=Math.min(xmin,b.xmin);xmax=Math.max(xmax,b.xmax);ymin=Math.min(ymin,b.ymin);ymax=Math.max(ymax,b.ymax);
+        include(b.xmin,b.ymin);include(b.xmax,b.ymax);coveredNodes.add(e.a);coveredNodes.add(e.b);
+        if(frontierAvailable)for(const root of b.roots)include(...positions[root]);
+      }
+      if(!gain)return {gain:0,span:0,debt:0,holes:[],depth:0};
+      let debt=0;const holes=[];
+      if(frontierAvailable){
+        const pad=15;
+        for(const e of reds){if(selected.has(e.id))continue;
+          const b=bounds[e.id],inside=b.x>=ax-pad&&b.x<=bx+pad&&b.y>=ay-pad&&b.y<=by+pad;
+          const aDone=coveredNodes.has(e.a)||frontier.dist[g.originalIds[e.a]]<.5;
+          const bDone=coveredNodes.has(e.b)||frontier.dist[g.originalIds[e.b]]<.5;
+          // A missed link between covered points is a particularly costly
+          // patchwork gap; interior red sections closer to the old frontage
+          // than the new block's outer edge are also penalised.
+          const bridge=aDone&&bDone&&(coveredNodes.has(e.a)||coveredNodes.has(e.b));
+          if((inside&&b.depth<=maxDepth+Math.max(45,depthScale*.28))||bridge){
+            // Only score connected local road portions, not distant roads
+            // which happen to have their midpoint in a huge bounding box.
+            if(b.xmin<ax-pad-60||b.xmax>bx+pad+60||b.ymin<ay-pad-60||b.ymax>by+pad+60)continue;
+            const w=bridge?1.6:1;debt+=e.w*w;holes.push({id:e.id,weight:w,depth:b.depth});
+          }
+        }
+        holes.sort((a,b)=>b.weight-a.weight||a.depth-b.depth||g.edges[a.id].w-g.edges[b.id].w);
+      }
+      return {gain,span:Math.hypot(xmax-xmin,ymax-ymin),debt,holes,depth:weightedDepth/gain};
+    }
+    function evaluate(required,fill=true){
       const signature=[...required].sort((a,b)=>a-b).join(',');
       if(seen.has(signature))return;seen.add(signature);
       // A modest green penalty makes comparably short unwalked connecting
@@ -2661,25 +2728,36 @@ function planCompactExpansion(roads,matched,requested,minDistance,maxDistance){
       let length=[...counts].reduce((s,[id,c])=>s+g.edges[id].w*c,0);
       if(length>maxDistance+.01){counts=compactPairOdds(g,required,getTree,1);if(!counts)return;length=[...counts].reduce((s,[id,c])=>s+g.edges[id].w*c,0)}
       if(length>maxDistance+.01||length<minDistance-.01)return;
-      let gain=0,walked=0,unique=0,xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;
-      for(const [id,c] of counts){
-        const e=g.edges[id],b=bounds[id];unique+=e.w;
-        if(e.matched)walked+=e.w*c;else{gain+=e.w;xmin=Math.min(xmin,b.xmin);xmax=Math.max(xmax,b.xmax);ymin=Math.min(ymin,b.ymin);ymax=Math.max(ymax,b.ymax)}
-      }
+      let gain=0,walked=0,unique=0;
+      for(const [id,c] of counts){const e=g.edges[id];unique+=e.w;if(e.matched)walked+=e.w*c;else gain+=e.w;}
       if(gain<Math.max(80,minDistance*.20))return;
-      const span=Math.hypot(xmax-xmin,ymax-ymin),repeat=length-unique;
-      // New road kilometres are the first priority; suppress green transit
-      // and repeated distance. Footprint breaks near ties toward a tight block.
-      const score=2.2*gain-1.6*walked-.70*repeat-.95*span-.65*q.d;
-      variants.push({counts,length,gain,walked,unique,span,score});
+      const info=inspectBlock(counts.keys()),span=info.span,repeat=length-unique;
+      // Prefer a continuous green-to-new expansion. The residual infill debt
+      // is charged more heavily than raw new distance: an efficient route
+      // which skips red streets inside/behind it should lose to a clean sweep.
+      const depthPenalty=frontierAvailable?gain*1.35*Math.min(3.2,info.depth/depthScale):0;
+      const score=2.2*gain-1.6*walked-.70*repeat-1.12*span-.65*q.d-depthPenalty-3.05*info.debt;
+      variants.push({counts,length,gain,walked,unique,span,score,frontierDebt:info.debt,frontierDepth:info.depth,frontierAvailable});
       variants.sort((a,b)=>b.score-a.score);
-      if(variants.length>18)variants.length=18;
+      if(variants.length>24)variants.length=24;
+      // Try finishing omitted streets with both ends already on the selected
+      // route. Adding them before the odd-node pairing can remove retracing.
+      if(fill&&frontierAvailable&&info.holes.length){
+        const augmented=new Set(counts.keys()),nodes=new Set([g.start]);let budget=unique;
+        for(const id of augmented){nodes.add(g.edges[id].a);nodes.add(g.edges[id].b)}
+        let added=0;
+        for(const h of info.holes){const e=g.edges[h.id];if(!nodes.has(e.a)&&!nodes.has(e.b))continue;
+          if(budget+e.w>maxDistance+.01)continue;
+          augmented.add(e.id);nodes.add(e.a);nodes.add(e.b);budget+=e.w;if(++added>=8)break;
+        }
+        if(added)evaluate(augmented,false);
+      }
     }
-    for(const [cx,cy] of centres){
+    for(const bias of biases)for(const [cx,cy] of centres){
       const ordered=reds.map(e=>{
         const b=bounds[e.id],far=Math.max(Math.hypot(b.xmin-cx,b.ymin-cy),Math.hypot(b.xmin-cx,b.ymax-cy),Math.hypot(b.xmax-cx,b.ymin-cy),Math.hypot(b.xmax-cx,b.ymax-cy));
         const near=Math.min(access.cost[e.a],access.cost[e.b]);
-        return {e,score:far+.115*near};
+        return {e,score:far+.15*near+bias*Math.min(Number.isFinite(b.depth)?b.depth:depthScale*5,depthScale*5)};
       }).sort((a,b)=>a.score-b.score||a.e.id-b.e.id);
       let required=new Set(),connected=new Set([g.start]),total=0,lastSample=-Infinity,added=0;
       function connection(node){
@@ -2707,6 +2785,51 @@ function planCompactExpansion(roads,matched,requested,minDistance,maxDistance){
       }
       if(total>=minDistance*.50&&total-lastSample>.01)evaluate(required);
     }
+    // Repair the best candidate blocks: explicitly insert a skipped nearby
+    // road and trade off deeper fringe roads where the total loop would exceed
+    // the requested budget. This can close holes that ordering alone misses.
+    if(frontierAvailable){
+      const initial=variants.slice(0,6);
+      for(const seed of initial){
+        let base=new Set(seed.counts.keys());
+        const info=inspectBlock(base);
+        const missing=info.holes.slice(0,8);
+        for(const h of missing){
+          const target=g.edges[h.id],nodes=new Set([g.start]);
+          for(const id of base){const e=g.edges[id];nodes.add(e.a);nodes.add(e.b)}
+          let nearest=null;
+          for(const u of [target.a,target.b]){
+            const tree=getTree(u,1.7);
+            for(const n of nodes){const d=tree.cost[n];if(!nearest||d<nearest.d)nearest={tree,u,n,d}}
+          }
+          if(!nearest||nearest.d>Math.max(95,depthScale*1.2))continue;
+          const link=pathTo(nearest.tree,nearest.u,nearest.n,n);if(!link)continue;
+          let required=new Set(base);const protect=new Set([h.id]);
+          for(const step of link){required.add(step.id);protect.add(step.id)}
+          required.add(h.id);
+          evaluate(required,false);
+          // Use a real connectivity check after each removal. Detached fringe
+          // branches may be dropped; never drop the hole being filled or its
+          // access path. Re-pair odd junctions after every feasible exchange.
+          const candidates=[...base].filter(id=>!protect.has(id)&&!g.edges[id].matched).sort((a,b)=>{
+            const A=bounds[a],B=bounds[b],H=bounds[h.id];
+            const rank=x=>Math.min(x.depth,depthScale*5)+.35*Math.hypot(x.x-H.x,x.y-H.y);
+            return rank(B)-rank(A);
+          });
+          for(let k=0,removed=0;k<candidates.length&&removed<6&&k<24;k++){
+            const id=candidates[k];if(!required.has(id))continue;
+            const trial=new Set(required);trial.delete(id);
+            const reachable=new Set([g.start]),queue=[g.start];
+            for(let j=0;j<queue.length;j++)for(const a of g.adj[queue[j]])if(trial.has(a.id)&&!reachable.has(a.to)){reachable.add(a.to);queue.push(a.to)}
+            for(const e of trial)if(!reachable.has(g.edges[e].a)||!reachable.has(g.edges[e].b))trial.delete(e);
+            if([...protect].some(e=>!trial.has(e)))continue;
+            const total=[...trial].reduce((sum,e)=>sum+g.edges[e].w,0);
+            if(total<minDistance*.5)continue;
+            required=trial;removed++;evaluate(required,false);
+          }
+        }
+      }
+    }
     const results=[];
     for(const v of variants){
       const circuit=compactEuler(g,v.counts,g.start);if(!circuit)continue;
@@ -2727,7 +2850,7 @@ function planCompactExpansion(roads,matched,requested,minDistance,maxDistance){
         const a=path[i-1],b=path[i],c=path[i+1],x=(b.lng-a.lng)*sx,y=(b.lat-a.lat)*sy,u=(c.lng-b.lng)*sx,v=(c.lat-b.lat)*sy,den=Math.hypot(x,y)*Math.hypot(u,v);
         if(den){const cos=(x*u+y*v)/den;if(cos<-.866)uturns++;else if(cos<.65)turns++}
       }
-      const result={points:path,length,gain,walkedDistance,uniqueDistance,snap:q.d,start:origin,requested:{lat:requested.lat,lng:requested.lng},nearestRoadDistance:nearest.distance,startRoad:roads[roadIndices[0]]?.name||nearest.name,anchor:null,blockRadius:null,blockGain:gain,blockSpan:v.span,roadIndices,mode:'expand',minDistance,maxDistance,edgeCount:seenFull.size,uturns,turns,circuit:true,closed:true,accessLength:0,compact:true,allowConnectors:true};
+      const result={points:path,length,gain,walkedDistance,uniqueDistance,snap:q.d,start:origin,requested:{lat:requested.lat,lng:requested.lng},nearestRoadDistance:nearest.distance,startRoad:roads[roadIndices[0]]?.name||nearest.name,anchor:null,blockRadius:null,blockGain:gain,blockSpan:v.span,frontierDebt:v.frontierDebt,frontierDepth:v.frontierDepth,frontierAvailable:v.frontierAvailable,roadIndices,mode:'expand',minDistance,maxDistance,edgeCount:seenFull.size,uturns,turns,circuit:true,closed:true,accessLength:0,compact:true,allowConnectors:true};
       if(results.some(r=>{let overlap=0;for(const id of seenFull)if(r.ids.has(id))overlap++;return overlap/Math.min(seenFull.size,r.ids.size)>=.86}))continue;
       results.push({result,ids:seenFull,score:v.score});
       if(results.length>=3)break;
@@ -2736,7 +2859,7 @@ function planCompactExpansion(roads,matched,requested,minDistance,maxDistance){
   }
   let results=[];
   for(const q of starts){const found=search(q);if(found.length){results=found;break}}
-  if(!results.length)throw Error('No useful compact unwalked block fits this distance range near the selected start. Pick a start closer to the red roads or adjust the minimum and maximum distance.');
+  if(!results.length)throw Error('No useful adjoining unwalked block fits this distance range near the selected start. Pick a start closer to the red roads or adjust the minimum and maximum distance.');
   const best=results[0].result;best.alternatives=results.slice(1).map(x=>x.result);return best;
 }
 
@@ -3605,7 +3728,7 @@ $('gpsStart').onclick=()=>{if(!navigator.geolocation){status('planStartStatus','
 let planningRevision=0;
 function clearPlan(){if(recording&&recordingLoop)return;planningRevision++;manualReset();routeAlternatives=[];$('planAlternatives').hidden=true;plan=null;planLayer?.clearLayers();$('planLegend').hidden=true;$('planResult').hidden=true;$('planStatus').textContent='';$('directionsList').replaceChildren();$('directionsPanel').open=false;renderLoopBanner()}
 function renderPlan(){renderLoopBanner();if(!plan||!map)return;planLayer.clearLayers();if(plan.anchor){L.circle([plan.anchor.lat,plan.anchor.lng],{radius:plan.blockRadius,pane:'planPane',color:'#b36b1e',weight:2,dashArray:'6 7',fillColor:'#e6b063',fillOpacity:.045,interactive:false}).addTo(planLayer);L.circleMarker([plan.anchor.lat,plan.anchor.lng],{radius:6,pane:'planPane',color:'#fff',weight:2,fillColor:'#b36b1e',fillOpacity:1}).bindTooltip('Connected expansion anchor',{direction:'top'}).addTo(planLayer)}L.polyline(plan.points.map(p=>[p.lat,p.lng]),{color:'#176fbd',weight:4.5,opacity:.95,dashArray:plan.mode==='manual'||plan.compact?null:'9 7',pane:'planPane',interactive:false,lineCap:'round'}).addTo(planLayer);let marker=L.circleMarker([plan.start.lat,plan.start.lng],{pane:'planPane',interactive:!manualActive,radius:8,color:'white',weight:3,fillColor:'#176fbd',fillOpacity:1});marker.bindTooltip('Start / finish',{direction:'top'});marker.addTo(planLayer);$('planLegend').hidden=false}
-const modeNotes={any:'Uses any mapped named roads. Prioritises continuous circuits with no U-turns.',unwalked:'Uses only road sections not matched in your saved activities. Only unwalked portions are permitted. A short shared approach may be needed to reach a circuit.',expand:'Sweeps a compact block around your selected start. Prioritises new red roads, including internal streets and cul-de-sacs. Short retracing and walked connectors are allowed only when useful for closing the loop.'};
+const modeNotes={any:'Uses any mapped named roads. Prioritises continuous circuits with no U-turns.',unwalked:'Uses only road sections not matched in your saved activities. Only unwalked portions are permitted. A short shared approach may be needed to reach a circuit.',expand:'Extends the existing green coverage from your selected start. Prioritises nearby red streets and fills gaps before expanding farther. Short retracing and walked connectors are allowed only when useful for closing the loop.'};
 function selectedPlanMode(){return $('planModeUnwalked').checked?'unwalked':$('planModeExpand').checked?'expand':'any'}
 for(const id of ['planModeAny','planModeUnwalked','planModeExpand'])$(id).onchange=()=>{clearPlan();$('allowConnectors').disabled=selectedPlanMode()!=='unwalked';$('planModeNote').textContent=selectedPlanMode()==='unwalked'&&$('allowConnectors').checked?'Prioritises new sections while allowing walked roads to connect them.':modeNotes[selectedPlanMode()]};$('allowConnectors').onchange=()=>{clearPlan();$('planModeNote').textContent=$('allowConnectors').checked?'Prioritises new sections while allowing walked roads to connect them.':modeNotes[selectedPlanMode()]};
 $('planMinDistance').onchange=$('planDistance').onchange=()=>clearPlan();
@@ -3636,7 +3759,7 @@ async function findStreetLoopAsync(roads,matched,start,min,max,mode,connectors){
   let worker,url;
   try{
     const code='const R='+R+',RAD='+RAD+';const goodPoint='+goodPoint.toString()+';'+
-      [metres,lerp,MinHeap,roadGraph,shortestTree,pathTo,nearestRoadLocation,compactRoadGraph,compactWeightedTree,compactPairOdds,compactEuler,planCompactExpansion,planStreetLoop,planStreetLoopFromGraph].map(fn=>fn.toString()).join('\n')+
+      [metres,lerp,MinHeap,roadGraph,shortestTree,pathTo,nearestRoadLocation,compactRoadGraph,compactWeightedTree,compactPairOdds,compactEuler,compactFrontier,planCompactExpansion,planStreetLoop,planStreetLoopFromGraph].map(fn=>fn.toString()).join('\n')+
       '\nself.onmessage=e=>{try{self.postMessage({result:planStreetLoop(...e.data)})}catch(err){self.postMessage({plannerError:String(err.message||err)})}};';
     url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));worker=new Worker(url);
     const message=await new Promise((resolve,reject)=>{worker.onmessage=e=>resolve(e.data);worker.onerror=e=>reject(Error(e.message||'Planning worker unavailable'));worker.onmessageerror=()=>reject(Error('Planner data could not be read'));worker.postMessage(args)});
@@ -3650,7 +3773,7 @@ $('buildPlan').onclick=async()=>{
  if(!activeArea||!coverage){status('planStatus','Load a suburb and its road network first.',true);return}
  const min=Number($('planMinDistance').value),max=Number($('planDistance').value),mode=selectedPlanMode(),explicit=!!planStart,start=planStart||activeArea.center;
  if(!Number.isFinite(min)||!Number.isFinite(max)||min<.5||max>30||max<=min){status('planStatus','Enter a minimum of at least 0.5 km and a larger maximum of at most 30 km.',true);return}
- clearPlan();$('buildPlan').disabled=true;status('planStatus',mode==='expand'?'Finding a compact block of unwalked streets…':'Finding a usable mapped start and '+PLAN_LABELS[mode].toLowerCase()+' loop…');await waitFrame();
+ clearPlan();$('buildPlan').disabled=true;status('planStatus',mode==='expand'?'Finding an adjoining block and filling gaps…':'Finding a usable mapped start and '+PLAN_LABELS[mode].toLowerCase()+' loop…');await waitFrame();
  try{
    const area=await planningAreaForStart(start,explicit);if(!area||!coverage)throw Error('No road network loaded.');const serial=renderSerial,planRevision=planningRevision,network=splitCoverageRoads(area.roads,coverage);
    const result=await findStreetLoopAsync(network.roads,network.matched,start,min*1000,max*1000,mode,mode==='unwalked'&&$('allowConnectors').checked);
@@ -4018,7 +4141,7 @@ $('manualGPX').onclick=()=>$('exportPlan').click();
 $('manualExit').onclick=()=>clearPlan();
 $('manualSave').onclick=()=>{if(!plan?.closed||!activeArea)return;const name=prompt('Name this route',activeArea.name+' loop');if(!name?.trim())return;let r={name:name.trim().slice(0,100),areaId:activeArea.id,points:manualPicks.slice(),id:Date.now().toString(36)};try{let next=[r,...savedRoutes].slice(0,100);localStorage.setItem('streettracker.savedRoutes',JSON.stringify(next));savedRoutes=next;renderSavedRoutes();status('manualStatus','Route saved.')}catch(e){status('manualStatus','Could not save this route.',true)}};
 function renderSavedRoutes(){const host=$('savedRoutes');host.replaceChildren();if(!savedRoutes.length){host.append(el('p','No saved manual routes yet.','quiet'));return}for(const r of savedRoutes){let row=el('div',null,'suburb-row');row.append(el('strong',r.name),btn('Open',async()=>{if(recording||busy)return;let a=areas.find(a=>a.id===r.areaId);if(!a){status('areaStatus','Load the route’s suburb first.',true);return}if(a!==activeArea)await selectArea(a);openManual(r.points)},'secondary'),btn('Delete',()=>{if(!confirm('Delete saved route?'))return;let next=savedRoutes.filter(x=>x!==r);try{localStorage.setItem('streettracker.savedRoutes',JSON.stringify(next));savedRoutes=next;renderSavedRoutes()}catch(e){status('areaStatus','Could not delete route.',true)}},'link'));host.append(row)}}
-function compactPlanDetail(p,areaName){const pct=Math.round(100*p.gain/p.length);return 'Compact block · '+pct+'% new road distance · '+(p.walkedDistance/1000).toFixed(2)+' km on previously walked roads · '+(Math.max(0,p.length-p.uniqueDistance)/1000).toFixed(2)+' km retraced (may include walked roads) · Start: '+p.startRoad+' ('+Math.round(p.snap)+' m from your selected point). '+(pct<60?'Limited unwalked coverage near this start. For more new streets, pick a start closer to the red block. ':'')+'Getting to the start is not included.'}
+function compactPlanDetail(p,areaName){const pct=Math.round(100*p.gain/p.length);return (p.frontierAvailable?'Boundary-first block':'Compact block (no connected walked roads)')+' · '+pct+'% new road distance · '+(p.walkedDistance/1000).toFixed(2)+' km on previously walked roads · '+(Math.max(0,p.length-p.uniqueDistance)/1000).toFixed(2)+' km retraced (may include walked roads) · Start: '+p.startRoad+' ('+Math.round(p.snap)+' m from your selected point). '+(pct<60?'Limited unwalked coverage near this start. For more new streets, pick a start closer to the red block. ':'')+'Getting to the start is not included.'}
 function routeVariant(index){
  if(!routeAlternatives[index]||!activeArea||!coverage)return;
  routeChoice=index;const r=routeAlternatives[index],network=splitCoverageRoads(activeArea.roads,coverage);plan={...r,areaName:activeArea.name};plan.navigation=buildLoopNavigation(plan,network.roads);renderPlan();renderDirections(plan.navigation);$('planLength').textContent=(plan.length/1000).toFixed(2)+' km loop';$('planGain').textContent='≈ '+(plan.gain/1000).toFixed(2)+' km new';$('planDetail').textContent=plan.compact?compactPlanDetail(plan,activeArea.name):(Math.max(0,plan.length-plan.uniqueDistance)/1000).toFixed(2)+' km repeated · '+plan.turns+' estimated turns · Starts on '+plan.startRoad+' ('+Math.round(plan.snap)+' m from selected point).';$('planAlternatives').querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('active',i===index);b.setAttribute('aria-pressed',String(i===index))});if($('mapPanel').offsetWidth>0)fitLayer(planLayer);
@@ -4321,7 +4444,7 @@ function initDeviceSync(){
  setInterval(()=>{if(deviceSyncNeedsRefresh&&!deviceSyncRunning&&!syncBlocked()){deviceSyncNeedsRefresh=false;refresh(false).catch(()=>{deviceSyncNeedsRefresh=true})}},5000);
 }
 
-document.querySelector('.version').textContent=NATIVE_APP?'Android 0.22':'iPad / Web 0.22';
+document.querySelector('.version').textContent=NATIVE_APP?'Android 0.23':'iPad / Web 0.23';
 if(!NATIVE_APP)$('recordPlatformNote').textContent='Keep StreetTracker open and the iPad screen awake for web GPS recording. The Android app can continue recording while locked. Saved walks and runs can sync between devices.';
 setupNativeUI();
 init();
