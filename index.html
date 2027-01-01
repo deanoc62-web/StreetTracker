@@ -899,10 +899,60 @@ body.map-expanded #mapPanel>.live-map-bar:not([hidden]){position:absolute;z-inde
 #planLegend:not([data-appearance="gradient"]) .dot.plan::after{content:'›';color:white;font-weight:800;font-size:13px;line-height:7px;position:absolute;left:9px;top:-1px}
 #planLegendText{white-space:nowrap}
 .planned-route-canvas{pointer-events:none!important}
+/* V30 saved-route controls */
+.saved-route-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+#savedRoutes .suburb-row>div:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+#savedRoutes .suburb-row small{display:block;margin-top:3px}
+#savedRoutes .suburb-row button{padding:7px 9px;font-size:12px;min-height:36px}
+#savedRoutesSection{gap:8px;align-items:center}
+#savedRoutesSection h3{margin:0}
+#syncSavedRoutes{padding:7px 10px;font-size:12px}
+.saved-route-shortcut{padding:0 12px 6px;text-align:right}
+body.map-expanded .saved-route-shortcut{display:none}
+@media(max-width:500px){#savedRoutes .suburb-row{flex-wrap:wrap}.saved-route-actions{width:100%;justify-content:flex-start}}
+/* V29: a dedicated, uncluttered recording presentation. */
+#walkHUD[data-paused=true] #walkLegend,#walkHUD[data-paused=true] #walkZoom{display:none}
+#walkHUD[hidden],#walkGL[hidden],#walkHUD [hidden]{display:none!important}
+#walkGL{position:absolute;inset:0;z-index:1;visibility:hidden;background:#e6e4e1}
+#walkGL.walk-ready:not([hidden]){visibility:visible}
+body.walking-map #mapPanel>#mapFullscreenTools,body.walking-map #mapPanel>.live-map-bar,body.walking-map #mapPanel>.nav-cue,body.walking-map #mapPanel>.legend,body.walking-map #mapPanel>.manual-toolbar,body.walking-map #mapPanel>.map-pick,body.walking-map #mapPanel>#satelliteNotice{display:none!important}
+body.walking-map #map .leaflet-top{display:none!important}
+body.walking-map #map .leaflet-control-attribution{font-size:9px;max-width:100%;line-height:1.2;white-space:normal}
+#walkHUD{position:absolute;inset:0;z-index:1100;pointer-events:none;font-size:12px;line-height:1.25;color:#14374a}
+#walkHUD button{pointer-events:auto;min-width:0;min-height:36px;padding:7px 10px;background:#fdfefef2;color:#14374a;border:1px solid #d3dfe2;border-radius:10px;font-size:12px;font-weight:700;box-shadow:0 2px 9px #183b4820}
+#walkTop{position:absolute;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));display:flex;align-items:stretch;gap:5px;max-width:610px;margin:auto}
+.walk-statbox{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;min-width:0;background:#fffffff5;border:1px solid #d4dfe1;border-radius:12px;box-shadow:0 2px 9px #183b4820;padding:6px}
+.walk-statbox>div{min-width:0;text-align:center;padding:1px 3px}
+.walk-statbox>div+div{border-left:1px solid #d4dfe1}
+.walk-statbox strong{display:block;font-size:clamp(12px,3.6vw,18px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.walk-statbox small{display:block;font-size:9px;color:#5d7180;white-space:nowrap}
+#walkHUD #walkSettings,#walkHUD #walkExit{font-size:21px;line-height:1;padding:5px 8px;min-width:36px}
+#walkCue{position:absolute;top:calc(58px + env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));max-width:60%;display:flex;align-items:center;gap:8px;background:#fffffff4;border:1px solid #d4dfe1;border-radius:10px;padding:7px 9px;box-shadow:0 2px 9px #183b4820}
+#walkCueText{overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:11px}#walkCueDistance{white-space:nowrap;font-weight:800;color:#206ba3}
+#walkCamera{position:absolute;top:calc(58px + env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));display:flex;align-items:center;gap:4px}
+#walkCompass{display:inline-block;color:#d92b35;font-size:14px;line-height:1;transition:transform .2s}
+#walkHUD #walkViewButton{font-size:11px}
+#walkCameraNotice,#walkStatusText{position:absolute;top:calc(104px + env(safe-area-inset-top));right:8px;max-width:60%;background:#ffffffe8;border-radius:6px;padding:4px 7px;font-size:10px;color:#526775}
+#walkStatusText{right:auto;left:8px;max-width:35%;font-weight:700}
+#walkStatusText:empty{display:none}
+#walkBottom{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(31px + env(safe-area-inset-bottom));display:grid;justify-items:center;gap:3px;min-width:80px;pointer-events:none}
+#walkHUD #walkPause{width:66px;height:66px;min-height:66px;border-radius:50%;background:#d62834;color:white;border:3px solid white;font-size:34px;font-weight:800;line-height:1;padding:0;box-shadow:0 3px 14px #152e4055}
+#walkPauseLabel{font-weight:800;background:#fffffff3;padding:3px 9px;border-radius:7px}
+#walkPausedActions{pointer-events:auto;display:flex;gap:6px;background:#fffffff5;padding:6px;border:1px solid #d4dfe1;border-radius:12px;box-shadow:0 3px 14px #152e402a;white-space:nowrap}
+#walkHUD #walkResume{background:#147655;color:#fff}#walkHUD #walkFinish{background:#d62834;color:#fff}
+#walkZoom{position:absolute;right:max(8px,env(safe-area-inset-right));bottom:calc(33px + env(safe-area-inset-bottom));display:grid;gap:5px}
+#walkHUD #walkZoom button{border-radius:50%;font-size:22px;width:38px;height:38px;min-height:38px;padding:0}
+#walkLegend{position:absolute;left:max(8px,env(safe-area-inset-left));bottom:calc(36px + env(safe-area-inset-bottom));display:grid;gap:3px;background:#fffffff0;border:1px solid #d4dfe1;border-radius:9px;padding:6px 8px;font-size:9px;line-height:1.2}
+#walkLegend span{white-space:nowrap}#walkLegend .dot{display:inline-block;margin-right:4px;width:7px;height:7px;border-radius:50%;background:currentColor}
+#walkLegend .walk-purple{color:#803cb9}#walkLegend .walk-green{color:#168052}#walkLegend .walk-red{color:#cb5555}#walkLegend .walk-blue{color:#176fbd}
+body.walking-map #walkGL .maplibregl-ctrl-bottom-right{right:0;bottom:0}body.walking-map #walkGL .maplibregl-ctrl-attrib{font-size:9px;max-width:100%;line-height:1.3}
+@media(max-width:350px){#walkLegend{padding:4px;font-size:8px}#walkBottom{bottom:calc(30px + env(safe-area-inset-bottom))}#walkHUD #walkPause{width:55px;height:55px;min-height:55px}#walkTop{gap:3px}#walkHUD #walkSettings,#walkHUD #walkExit{min-width:30px;padding:4px}}
+@media(max-height:460px){#walkTop{margin:0;max-width:530px}#walkBottom{bottom:calc(22px + env(safe-area-inset-bottom))}#walkHUD #walkPause{width:50px;height:50px;min-height:50px;font-size:26px}#walkLegend{bottom:calc(23px + env(safe-area-inset-bottom))}}
+
 </style>
 </head>
 <body data-view="map">
-<header><div class="inner"><div class="brand"><img src="icon-192.png" alt=""><h1>StreetTracker</h1></div><div class="header-right"><button id="installBtn" class="install" hidden>Install</button><span class="version">Android 0.28</span><button type="button" id="settingsButton" class="settings-cog" title="Settings" aria-label="Settings">⚙</button></div></div></header>
+<header><div class="inner"><div class="brand"><img src="icon-192.png" alt=""><h1>StreetTracker</h1></div><div class="header-right"><button id="installBtn" class="install" hidden>Install</button><span class="version">Android 0.30</span><button type="button" id="settingsButton" class="settings-cog" title="Settings" aria-label="Settings">⚙</button></div></div></header>
 <main>
 <div class="desktop-nav" role="group" aria-label="Main views"><button id="desktopMap">Map &amp; activities</button><button id="desktopStats">Statistics &amp; awards</button></div>
 <div class="stats" aria-label="Lifetime activity statistics">
@@ -925,7 +975,7 @@ body.map-expanded #mapPanel>.live-map-bar:not([hidden]){position:absolute;z-inde
 <section class="panel map-panel" id="mapPanel">
 <div class="mapbar"><h2 id="mapTitle">Lifetime map</h2><div class="row"><button id="mapAll" class="secondary">All routes</button><button id="locate" class="secondary">My location</button></div></div>
 <div class="map-layer-control" role="group" aria-label="Map layers"><button id="mapBothMode" class="active" aria-pressed="true">Both</button><button id="mapRoutesMode" aria-pressed="false">GPS tracks</button><button id="mapStreetsMode" aria-pressed="false">Roads</button></div>
-<div class="map-tools-v10"><button id="mapSatellite" class="secondary" aria-pressed="false" type="button">Satellite</button><button id="manualEdit" class="secondary" aria-pressed="false">Plan route</button></div><div id="satelliteNotice" class="satellite-notice" role="status" hidden><span id="satelliteNoticeText"></span><button id="satelliteNoticeDismiss" type="button" aria-label="Dismiss satellite message">×</button></div>
+<div class="map-tools-v10"><button id="mapSatellite" class="secondary" aria-pressed="false" type="button">Satellite</button><button id="manualEdit" class="secondary" aria-pressed="false">Plan route</button></div><div class="saved-route-shortcut"><button id="openSavedRoutes" class="link" type="button">Saved routes</button></div><div id="satelliteNotice" class="satellite-notice" role="status" hidden><span id="satelliteNoticeText"></span><button id="satelliteNoticeDismiss" type="button" aria-label="Dismiss satellite message">×</button></div>
 
 <div id="liveMapBar" class="live-map-bar" hidden data-paused="false"><div class="live-map-info"><span class="live-map-dot" aria-hidden="true"></span><strong id="liveMapState">Live walk</strong><span id="liveMapCoverage">Waiting for GPS</span><span id="liveMapRadius">25 m radius</span></div><button id="liveMapRecord" type="button">Record controls</button></div>
 <div class="map-pick" id="mapPick" hidden>Tap a mapped road to choose your start/finish point. <button id="cancelPick" class="link">Cancel</button></div>
@@ -943,6 +993,17 @@ body.map-expanded #mapPanel>.live-map-bar:not([hidden]){position:absolute;z-inde
 <button id="fullPlan" aria-pressed="false" type="button">Plan route</button>
 <button id="fullSettings" class="full-settings" aria-label="Settings" title="Settings" type="button">⚙</button>
 </div>
+<div id="walkGL" hidden aria-label="Rotating live GPS map"></div>
+<div id="walkHUD" hidden aria-label="Live walking controls">
+ <div id="walkTop"><div class="walk-statbox"><div><strong id="walkTime">00:00</strong><small>Time</small></div><div><strong id="walkDistance">0.00 km</strong><small>Distance</small></div><div><strong id="walkNew">—</strong><small>New roads</small></div></div><button id="walkSettings" aria-label="Walking map settings" title="Settings" type="button">⚙</button><button id="walkExit" aria-label="Exit walking map" title="Record controls" type="button">×</button></div>
+ <div id="walkCue" hidden><strong id="walkCueText"></strong><span id="walkCueDistance"></span></div>
+ <div id="walkCamera"><button id="walkViewButton" type="button" aria-label="Switch walking map perspective">Heading up</button><span id="walkCompass" aria-hidden="true">▲</span></div>
+ <div id="walkCameraNotice" hidden role="status"></div><div id="walkStatusText" role="status"></div>
+ <div id="walkLegend"><span><i class="dot walk-purple"></i>GPS trail</span><span><i class="dot walk-green"></i>Walked</span><span><i class="dot walk-red"></i>Unwalked</span><span><i class="dot walk-blue"></i>Planned</span></div>
+ <div id="walkBottom"><button id="walkPause" type="button" aria-label="Pause recording">Ⅱ</button><span id="walkPauseLabel">Pause</span><div id="walkPausedActions" hidden><button id="walkResume" type="button">▶ Resume</button><button id="walkFinish" type="button">■ Finish &amp; save</button></div></div>
+ <div id="walkZoom"><button id="walkPlus" aria-label="Zoom in" type="button">+</button><button id="walkMinus" aria-label="Zoom out" type="button">−</button></div>
+</div>
+
 <div class="legend"><span><i class="dot route"></i>GPS track</span><span><i class="dot done"></i>Walked road</span><span><i class="dot todo"></i>Unwalked road</span><span id="planLegend" hidden data-appearance="combined"><i class="dot plan"></i><span id="planLegendText">Start → Finish</span></span></div>
 <div class="map-summary"><p><strong id="mapAreaSummary">No suburb loaded</strong><span class="quiet" id="mapAreaDetail">Load a suburb to see street coverage.</span></p><button id="openCoverage" class="secondary">Street coverage</button></div>
 </section>
@@ -976,18 +1037,18 @@ body.map-expanded #mapPanel>.live-map-bar:not([hidden]){position:absolute;z-inde
 <p id="planStartStatus" class="status">Default start: nearest mapped road to the selected suburb centre.</p>
 <button id="buildPlan">Find loop</button><p id="planStatus" class="status" role="status"></p>
 <div id="planResult" class="planner-output" hidden><div class="topline"><strong id="planLength">—</strong><span class="chip" id="planGain">—</span></div><p class="planner-summary" id="planDetail"></p><div id="planAlternatives" class="route-alts" hidden></div><div class="plan-primary"><button id="startLoop">Start loop</button><button id="planVoiceSettings" class="secondary">Voice settings</button></div>
-<div class="row"><button id="showPlan" class="secondary">Show map</button><button id="exportPlan" class="secondary">Save GPX</button><button id="clearPlan" class="secondary">Clear</button></div>
-<p class="hint">Start when you are at the mapped starting point. Only your recorded GPS track counts toward street completion.</p><details id="directionsPanel" class="directions-panel"><summary>Turn-by-turn directions <span id="directionCount"></span></summary><ol id="directionsList" class="directions-list"></ol></details></div>
+<div class="row"><button id="showPlan" class="secondary">Show map</button><button id="saveGeneratedRoute" class="secondary" type="button">Save route</button><button id="exportPlan" class="secondary">Save GPX</button><button id="clearPlan" class="secondary">Clear</button></div>
+<p class="hint">Start recording wherever you are and join the planned route when convenient. Only your recorded GPS track counts toward street completion.</p><details id="directionsPanel" class="directions-panel"><summary>Turn-by-turn directions <span id="directionCount"></span></summary><ol id="directionsList" class="directions-list"></ol></details></div>
 <p class="hint">Beta: distances refer to the complete loop on mapped named roads. The selected point may snap to a nearby road; getting there is not counted. Any streets and Unwalked only search for fluent circuits. Expand my walked area uses a boundary-first street-covering loop, favouring infill near walked streets and including dead ends; short retracing may be necessary. If no suitable loop is found, choose a wider distance range or another start. Routes are approximate. Planning never marks a road as walked.</p></details>
 </div>
-<h3>Saved routes</h3><div id="savedRoutes"></div><h3>Saved suburbs</h3><div id="savedAreas"><p class="quiet">No suburbs loaded yet.</p></div>
+<div class="topline" id="savedRoutesSection"><h3>Saved routes</h3><button id="syncSavedRoutes" class="secondary" type="button" disabled>Sync saved routes</button></div><p id="savedRouteSyncStatus" class="status" role="status">Saved routes share with your paired device.</p><div id="savedRoutes"></div><h3>Saved suburbs</h3><div id="savedAreas"><p class="quiet">No suburbs loaded yet.</p></div>
 <p class="hint">Experimental GPS matching; road lengths and boundaries are from OpenStreetMap. Cranbourne West road data was downloaded 31 December 2026. Percentages are estimates, not certified street completions.</p>
 </section>
 </div><div>
 <section class="panel" id="importPanel">
 <div class="topline"><h2>Import Garmin history</h2></div>
 <details class="garmin-connect" id="deviceSyncPanel"><summary><strong>Device sync · Android &amp; iPad</strong><span class="garmin-badge" id="deviceSyncBadge">Not connected</span></summary>
-<p class="quiet">Share all saved walks and runs between your devices. Walks are encrypted before upload. Imported, Garmin and newly finished activities all sync.</p>
+<p class="quiet">Share saved walks, runs and planned routes between your devices. Activities and saved routes are encrypted before upload. Imported, Garmin and newly finished activities all sync.</p>
 <label class="garmin-field">Private sync Worker address<input id="deviceSyncUrl" type="url" placeholder="https://streettracker-sync.your-name.workers.dev" autocomplete="off" spellcheck="false"></label>
 <label class="garmin-field">Pairing code<input id="deviceSyncCode" type="password" autocomplete="off" spellcheck="false" placeholder="Same code on both devices"></label>
 <label class="garmin-checkbox"><input id="deviceSyncShow" type="checkbox"> Show pairing code</label>
@@ -996,8 +1057,8 @@ body.map-expanded #mapPanel>.live-map-bar:not([hidden]){position:absolute;z-inde
 <label class="garmin-checkbox"><input id="deviceSyncRemember" type="checkbox" checked> Remember pairing on this private device</label>
 <label class="garmin-checkbox"><input id="deviceSyncAuto" type="checkbox" checked> Automatically sync while app is open</label>
 <div class="row"><button id="deviceSyncConnect">Connect &amp; sync</button><button class="secondary" id="deviceSyncNow" disabled>Sync now</button><button class="secondary" id="deviceSyncDisconnect" disabled>Disconnect</button></div>
-<p class="status" id="deviceSyncStatus" role="status">Not connected. Follow the one-time setup guide.</p>
-<p class="hint">Keep both devices paired to the same private Worker. Sync resumes after recording, when you open the app, and about every minute while open. Your data remains on each device if offline. Deletions, suburbs, settings and planned routes are local only. Keep a backup and store the pairing code safely; it cannot be recovered from the server.</p>
+<p class="status" id="deviceSyncStatus" role="status">Not connected. Follow the one-time setup guide.</p><p class="status" id="deviceRouteSyncStatus" role="status">Saved routes share after the V0.30 sync Worker update.</p>
+<p class="hint">Keep both devices paired to the same private Worker. Sync resumes after recording, when you open the app, and about every minute while open. Your data remains on each device if offline. Saved closed routes sync separately. Unfinished route drafts, deletions, suburbs and settings remain local. Keep a backup and store the pairing code safely; it cannot be recovered from the server.</p>
 </details>
 
 <details class="garmin-connect" id="garminPanel"><summary><strong>Garmin Connect sync</strong><span class="garmin-badge" id="garminBadge">Not connected</span></summary>
@@ -1038,13 +1099,13 @@ body.map-expanded #mapPanel>.live-map-bar:not([hidden]){position:absolute;z-inde
 <button id="moreBtn" class="secondary section-gap" hidden>Show more</button><p class="hint">Export any activity as GPX. Back up all saves a restorable JSON file. To move your history to another device, import that backup on the other device.</p>
 </section>
 </div></div>
-<p class="foot">StreetTracker 0.28 · Your activity database is stored locally on this device; device sync, if connected, transfers encrypted GPS activities. Suburb searches contact OpenStreetMap services. If connected, Garmin files pass through your private relay to this device. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL).</p>
+<p class="foot">StreetTracker 0.29 · Your activity database is stored locally on this device; device sync, if connected, transfers encrypted GPS activities. Suburb searches contact OpenStreetMap services. If connected, Garmin files pass through your private relay to this device. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL).</p>
 </main>
 <dialog id="settingsDialog" aria-labelledby="settingsTitle">
 <div class="settings-head"><h2 id="settingsTitle">Settings</h2><button id="settingsDone" type="button">Done</button></div>
 <div class="settings-content">
 <section class="settings-section" id="mapSettings"><h3>Map controls</h3><label for="mapStyle">Map detail</label><select id="mapStyle" aria-label="Map detail"><option value="simple">Clean geographic map</option><option value="detailed">Detailed map</option><option value="satellite">Satellite imagery</option></select><p class="map-style-hint" id="mapStyleHint"></p><details id="satelliteSetup"><summary>Satellite imagery setup</summary><p class="quiet">Use your own MapTiler Cloud API key. A free personal plan is available. The key stays on this device; use the same key on your other device.</p><label for="satelliteKey">MapTiler API key</label><input id="satelliteKey" type="password" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste API key"><div class="row" style="margin-top:8px"><button id="satelliteSave" type="button">Save &amp; view satellite</button><button id="satelliteForget" class="secondary" type="button">Remove key</button></div><p id="satelliteStatus" class="status" role="status"></p><a href="https://cloud.maptiler.com/" target="_blank" rel="noopener noreferrer">Open MapTiler Cloud</a></details><div class="road-scope"><label for="roadScope">Road coverage</label><select id="roadScope" aria-label="Road coverage map scope"><option value="selected">Selected suburb</option><option value="all">All saved suburbs</option></select></div><p class="road-scope-status" id="roadScopeStatus" hidden></p><div id="roadNetworkNotice" class="row" style="gap:8px;align-items:center;margin:4px 0" hidden><p id="roadNetworkStatus" class="quiet" style="flex:1;margin:0" role="status"></p><button id="updateRoadNetwork" class="secondary" type="button" style="flex:none">Update roads</button></div></section>
-<section class="settings-section"><h3>Live walking map</h3><label class="garmin-checkbox"><input id="liveCoverageEnabled" type="checkbox" checked> Turn newly walked roads green while recording</label><label class="garmin-checkbox"><input id="liveRadiusEnabled" type="checkbox" checked> Show GPS matching-radius circle</label><p class="hint">The circle shows your street matching range, not GPS accuracy. Live colours are a preview until you finish and save.</p></section>
+<section class="settings-section" id="walkingMapSettings"><h3>Live walking map</h3><label for="walkingView">Walking map perspective</label><select id="walkingView"><option value="north">North up · overhead</option><option value="heading">Heading up · overhead</option><option value="3d">3D follow</option></select><label class="garmin-checkbox"><input id="liveCoverageEnabled" type="checkbox" checked> Turn newly walked roads green while recording</label><label class="garmin-checkbox"><input id="liveRadiusEnabled" type="checkbox" checked> Show GPS matching-radius circle</label><p class="hint">The circle shows your street matching range, not GPS accuracy. Live colours are a preview until you finish and save.</p></section>
 <section class="settings-section" id="routeAppearanceSettings"><h3>Route appearance</h3><select id="routeAppearance" aria-label="Route appearance"><option value="arrows">Direction arrows</option><option value="gradient">Colour gradient</option><option value="combined" selected>Gradient with direction arrows</option></select><div class="route-appearance-preview" id="routeAppearancePreview" data-appearance="combined" aria-hidden="true"><span>Start</span><span class="route-swatch"><b>›</b><b>›</b><b>›</b><b>›</b><b>›</b></span><span>Finish</span></div><p class="hint" id="routeAppearanceHint">Follow the white arrows from cyan to deep indigo.</p></section>
 <section class="settings-section"><h3>Route planning</h3><label class="garmin-checkbox"><input type="checkbox" id="usePedestrianLinks" checked> Use footpaths, tracks and trails</label><p class="hint">Use mapped public walking connections to avoid doubling back. Extra path distance does not count as completed roads.</p></section>
 <section class="settings-section" id="matchingSettings"><h3>Street coverage</h3><details class="tolerance-panel" id="tolerancePanel"><summary><strong>GPS matching &amp; divided roads</strong><span class="tolerance-value" id="toleranceSummary">25 m</span></summary>
@@ -3325,17 +3386,60 @@ function buildLoopNavigation(plan,roads){
   maneuvers.push({s:length,kind:'finish',street:'',text:'You have reached the loop start and finish'});
   return {origin,sx,sy,segments,maneuvers,length};
 }
-function newLoopNavigation(route){return {route,started:false,finished:false,progress:0,next:1,last:null,offCount:0,offRoute:false,offAnnounced:false,startAnnounced:false,advanceSpoken:new Set(),nowSpoken:new Set(),status:'Go to the marked start/finish point.',nextText:route?.maneuvers[0]?.text||'',distance:null}}
+function nearestNavigationSection(route,p,previous=null){
+ let best=null;const moved=previous?Math.hypot(p[0]-previous[0],p[1]-previous[1]):0;
+ for(const e of route.segments){
+  const dx=e.b[0]-e.a[0],dy=e.b[1]-e.a[1],t=Math.max(0,Math.min(1,((p[0]-e.a[0])*dx+(p[1]-e.a[1])*dy)/(e.len*e.len)));
+  const q=[e.a[0]+t*dx,e.a[1]+t*dy],d=Math.hypot(p[0]-q[0],p[1]-q[1]),s=e.s+t*e.len;
+  let score=d;if(moved>=4)score+=Math.max(0,-((p[0]-previous[0])*dx+(p[1]-previous[1])*dy)/(moved*e.len))*7;
+  if(!best||score<best.score)best={s,d,q,t,e,score};
+ }
+ return best;
+}
+function rebaseJoinedLoop(route,join){
+ // Split the joining edge and rotate a closed loop: the join point becomes the
+ // virtual route start/finish. Preserve ordered geometry and original distance.
+ const length=route.length,offset=join.s;
+ if(offset<.05||length-offset<.05)return route;
+ const closed=Math.hypot(route.segments[0].a[0]-route.segments.at(-1).b[0],route.segments[0].a[1]-route.segments.at(-1).b[1])<5;
+ if(!closed)return route;
+ const segments=[];let at=0;
+ const append=(e,a,b)=>{const len=Math.hypot(b[0]-a[0],b[1]-a[1]);if(len>.01){segments.push({...e,a,b,len,s:at,end:at+len});at+=len}};
+ const i=route.segments.indexOf(join.e);
+ append(join.e,join.q,join.e.b);
+ for(let j=i+1;j<route.segments.length;j++)append(route.segments[j],route.segments[j].a,route.segments[j].b);
+ for(let j=0;j<i;j++)append(route.segments[j],route.segments[j].a,route.segments[j].b);
+ append(join.e,join.e.a,join.q);
+ const middle=route.maneuvers.filter(m=>m.kind!=='start'&&m.kind!=='finish').map(m=>({...m,s:(m.s-offset+length)%length})).filter(m=>m.s>2&&m.s<at-2);
+ // The old start is now an ordinary junction. Supply a direction if the
+ // previous finish leg changes roads/bearing at that junction.
+ const before=route.segments.at(-1),after=route.segments[0],heading=e=>Math.atan2(e.b[0]-e.a[0],e.b[1]-e.a[1])*180/Math.PI;
+ const angle=((heading(after)-heading(before)+540)%360)-180,abs=Math.abs(angle),s=length-offset;
+ if(s>2&&s<at-2&&(abs>=35||before.name!==after.name)){
+  const kind=abs>=150?'uturn':abs>=35?(angle>0?'right':'left'):'straight';
+  middle.push({s,kind,street:after.name,text:kind==='uturn'?'Turn around and continue along '+after.name:kind==='straight'?'Continue onto '+after.name:'Turn '+kind+' onto '+after.name});
+ }
+ middle.sort((a,b)=>a.s-b.s);
+ return {...route,segments,length:at,maneuvers:[{s:0,kind:'start',street:join.e.name,text:'Continue along '+join.e.name},...middle,{s:at,kind:'finish',text:'Route complete'}],finishXY:join.q};
+}
+
+function newLoopNavigation(route){return {route,started:false,finished:false,progress:0,next:1,last:null,offCount:0,offRoute:false,offAnnounced:false,startAnnounced:false,advanceSpoken:new Set(),nowSpoken:new Set(),status:'Join the planned route from your current location.',nextText:'Join planned route',distance:null}}
 function updateLoopNavigation(state,point,accuracy=10,lead=40){
-  const route=state?.route;if(!route||!goodPoint(point)||state.finished)return null;
-  const p=[(point.lng-route.origin.lng)*route.sx,(point.lat-route.origin.lat)*route.sy],distance=Math.hypot(p[0],p[1]),near=Math.max(18,Math.min(38,(Number(accuracy)||10)+12));
+  let route=state?.route;if(!route||!goodPoint(point)||state.finished)return null;
+  const p=[(point.lng-route.origin.lng)*route.sx,(point.lat-route.origin.lat)*route.sy],near=Math.max(18,Math.min(38,(Number(accuracy)||10)+12));
   const event=(text,urgent=false)=>({text,urgent});
   function nextDisplay(){const m=route.maneuvers[state.next];if(!m){state.nextText='Continue to the start/finish';state.distance=Math.max(0,route.length-state.progress);return}state.nextText=m.text;state.distance=Math.max(0,m.s-state.progress)}
   if(!state.started){
-    state.distance=distance;
-    if(distance>Math.max(25,near)){state.status='Go to the marked start · '+Math.round(distance)+' m away';state.nextText='Go to the marked start';if(!state.startAnnounced){state.startAnnounced=true;return event('Go to the marked loop start, '+Math.round(distance/5)*5+' metres away.')}return null}
-    state.started=true;state.last=p;state.status='Following planned loop';nextDisplay();return event(route.maneuvers[0].text+'.',true)
+    const join=nearestNavigationSection(route,p,state.last);state.last=p;
+    if(!join)return null;
+    state.distance=join.d;
+    if(join.d>near){state.status='Join the planned route when safe';state.nextText='Join planned route';return null}
+    state.started=true;const joined=rebaseJoinedLoop(route,join);
+    if(joined!==route){state.route=route=joined;state.joinedRoute=true;state.progress=0;state.next=1}
+    else{state.progress=join.s>route.length-.05?0:join.s;state.next=1;while(state.next<route.maneuvers.length-1&&route.maneuvers[state.next].s<=state.progress+3)state.next++}
+    state.status='Following planned route';nextDisplay();return event('Joined the planned route.',true)
   }
+  const finish=route.finishXY||route.segments.at(-1).b,distance=Math.hypot(p[0]-finish[0],p[1]-finish[1]);
   const previous=state.last;state.last=p;
   const moved=previous?Math.hypot(p[0]-previous[0],p[1]-previous[1]):0;
   const end=Math.min(route.length,state.progress+Math.max(25,Math.min(160,moved*1.7+18))),begin=Math.max(0,state.progress-25);
@@ -3437,10 +3541,10 @@ function renderHistory(){let all=activities.filter(a=>$('filter').value==='all'|
 async function refresh(fit=false){coverageRevision++;overlaySerial++;coverageCache.clear();if(plan)clearPlan();renderStats();renderHistory();displayRoutes(fit);if(activeArea)await refreshCoverage(false);renderAreaList();if(ready&&!roadUpdateBusy&&areas.some(a=>a.roadNetworkVersion!==ROAD_NETWORK_VERSION))scheduleRoadNetworkUpdate()}
 function setBusy(flag){busy=flag;$('importFiles').disabled=flag||!ready;$('backupBtn').disabled=flag||!ready}
 async function importFiles(files){if(!ready||busy)return;setBusy(true);let added=0,skipped=0,errors=[],seen=0,processed=0;const pending=[];let flush=async()=>{if(pending.length){const batch=pending.splice(0);let r=await saveActivities(batch);added+=r.added;skipped+=r.skipped;}};
-async function process(name,bytes){processed++;let ext=name.toLowerCase().split('.').pop();try{let candidates;if(ext==='fit')candidates=parseFit(bytes);else if(ext==='gpx'||ext==='tcx')candidates=parseXml(new TextDecoder().decode(bytes),ext,name);else if(ext==='json'){let backup=JSON.parse(new TextDecoder().decode(bytes));if(backup.format!=='StreetTrackerBackup'||!Array.isArray(backup.activities))throw Error('Not a StreetTracker backup');candidates=[];if(Array.isArray(backup.savedRoutes)){try{let merged=[...savedRoutes];for(const r of backup.savedRoutes.filter(validSavedRoute))if(!merged.some(x=>x.id===r.id))merged.push(r);merged=merged.slice(0,100);localStorage.setItem('streettracker.savedRoutes',JSON.stringify(merged));savedRoutes=merged;renderSavedRoutes()}catch(e){console.warn('Could not restore saved routes')}}if(['previous','connected','footpath','radius'].includes(backup.settings?.matchingMode)){try{if(localStorage.getItem('streettracker.matchingMode')===null){matchingMode=backup.settings.matchingMode;localStorage.setItem('streettracker.matchingMode',matchingMode);updateToleranceUI()}}catch(e){}}restoreRouteAppearance(backup.settings?.routeAppearance);restorePedestrianPreference(backup.settings?.usePedestrianLinks);restoreLivePreferences(backup.settings);if(backup.settings?.voicePreferences){try{if(localStorage.getItem('streettracker.voice')===null){voicePrefs=voicePreferences(backup.settings.voicePreferences);localStorage.setItem('streettracker.voice',JSON.stringify(voicePrefs));applyVoiceUI()}}catch(e){console.warn('Could not restore voice settings',e)}}if(backup.settings&&Number.isFinite(Number(backup.settings.coverageTolerance))){try{if(localStorage.getItem('streettracker.matchDistance')===null){let t=Math.round(Number(backup.settings.coverageTolerance));if(t>=5&&t<=50){coverageTolerance=t;localStorage.setItem('streettracker.matchDistance',String(t));updateToleranceUI()}}}catch(e){console.warn('Could not restore matching preference',e)}}if(Array.isArray(backup.areas)){let restored=[];for(const a of backup.areas.slice(0,100)){if(!a||typeof a.id!=='string'||typeof a.name!=='string'||!goodPoint(a.center)||!['Polygon','MultiPolygon'].includes(a.geo?.type)||!Array.isArray(a.roads)||!a.roads.length||a.roads.length>300000||areas.some(x=>x.id===a.id))continue;let roads=a.roads.filter(r=>r&&typeof r.name==='string'&&goodPoint(r.a)&&goodPoint(r.b)&&Number.isFinite(r.length)&&r.length>0&&r.length<100);if(roads.length!==a.roads.length)continue;let pedestrianLinks=Array.isArray(a.pedestrianLinks)&&a.pedestrianLinks.length<=300000?a.pedestrianLinks.filter(r=>r&&r.connectorOnly===true&&typeof r.name==='string'&&goodPoint(r.a)&&goodPoint(r.b)&&Number.isFinite(r.length)&&r.length>0&&r.length<100&&typeof r.nodeA==='string'&&typeof r.nodeB==='string'):[];let roadNetworkVersion=Array.isArray(a.pedestrianLinks)&&pedestrianLinks.length===a.pedestrianLinks.length?a.roadNetworkVersion:0;restored.push({...a,roads,pedestrianLinks,roadNetworkVersion,lastSummary:null})}if(restored.length){await writeStore('areas',restored);areas.push(...restored)}}for(const raw of backup.activities){try{let a=normalize(raw);if(a)candidates.push(a);else skipped++}catch(e){skipped++;errors.push('Backup activity: '+e.message)}}}else {skipped++;return}if(!candidates.length){skipped++;return}pending.push(...candidates);if(pending.length>=20)await flush();}catch(e){errors.push(name.split('/').pop()+': '+e.message)}if(processed%10===0){status('importStatus','Importing… '+processed+' activity files checked. '+added+' saved.');await waitFrame()}}
+async function process(name,bytes){processed++;let ext=name.toLowerCase().split('.').pop();try{let candidates;if(ext==='fit')candidates=parseFit(bytes);else if(ext==='gpx'||ext==='tcx')candidates=parseXml(new TextDecoder().decode(bytes),ext,name);else if(ext==='json'){let backup=JSON.parse(new TextDecoder().decode(bytes));if(backup.format!=='StreetTrackerBackup'||!Array.isArray(backup.activities))throw Error('Not a StreetTracker backup');candidates=[];if(Array.isArray(backup.savedRoutes)){try{await restoreSavedRoutes(backup.savedRoutes)}catch(e){errors.push(name+': Saved routes could not be restored: '+e.message)}}if(['previous','connected','footpath','radius'].includes(backup.settings?.matchingMode)){try{if(localStorage.getItem('streettracker.matchingMode')===null){matchingMode=backup.settings.matchingMode;localStorage.setItem('streettracker.matchingMode',matchingMode);updateToleranceUI()}}catch(e){}}restoreRouteAppearance(backup.settings?.routeAppearance);restorePedestrianPreference(backup.settings?.usePedestrianLinks);restoreLivePreferences(backup.settings);if(backup.settings?.voicePreferences){try{if(localStorage.getItem('streettracker.voice')===null){voicePrefs=voicePreferences(backup.settings.voicePreferences);localStorage.setItem('streettracker.voice',JSON.stringify(voicePrefs));applyVoiceUI()}}catch(e){console.warn('Could not restore voice settings',e)}}if(backup.settings&&Number.isFinite(Number(backup.settings.coverageTolerance))){try{if(localStorage.getItem('streettracker.matchDistance')===null){let t=Math.round(Number(backup.settings.coverageTolerance));if(t>=5&&t<=50){coverageTolerance=t;localStorage.setItem('streettracker.matchDistance',String(t));updateToleranceUI()}}}catch(e){console.warn('Could not restore matching preference',e)}}if(Array.isArray(backup.areas)){let restored=[];for(const a of backup.areas.slice(0,100)){if(!a||typeof a.id!=='string'||typeof a.name!=='string'||!goodPoint(a.center)||!['Polygon','MultiPolygon'].includes(a.geo?.type)||!Array.isArray(a.roads)||!a.roads.length||a.roads.length>300000||areas.some(x=>x.id===a.id))continue;let roads=a.roads.filter(r=>r&&typeof r.name==='string'&&goodPoint(r.a)&&goodPoint(r.b)&&Number.isFinite(r.length)&&r.length>0&&r.length<100);if(roads.length!==a.roads.length)continue;let pedestrianLinks=Array.isArray(a.pedestrianLinks)&&a.pedestrianLinks.length<=300000?a.pedestrianLinks.filter(r=>r&&r.connectorOnly===true&&typeof r.name==='string'&&goodPoint(r.a)&&goodPoint(r.b)&&Number.isFinite(r.length)&&r.length>0&&r.length<100&&typeof r.nodeA==='string'&&typeof r.nodeB==='string'):[];let roadNetworkVersion=Array.isArray(a.pedestrianLinks)&&pedestrianLinks.length===a.pedestrianLinks.length?a.roadNetworkVersion:0;restored.push({...a,roads,pedestrianLinks,roadNetworkVersion,lastSummary:null})}if(restored.length){await writeStore('areas',restored);areas.push(...restored)}}for(const raw of backup.activities){try{let a=normalize(raw);if(a)candidates.push(a);else skipped++}catch(e){skipped++;errors.push('Backup activity: '+e.message)}}}else {skipped++;return}if(!candidates.length){skipped++;return}pending.push(...candidates);if(pending.length>=20)await flush();}catch(e){errors.push(name.split('/').pop()+': '+e.message)}if(processed%10===0){status('importStatus','Importing… '+processed+' activity files checked. '+added+' saved.');await waitFrame()}}
 try{for(const file of files){seen++;status('importStatus','Reading '+file.name+' ('+seen+' of '+files.length+')…');await waitFrame();if(file.size>450*1024*1024){errors.push(file.name+': Too large for a safe on-device import. Unzip and select smaller batches.');continue}try{let bytes=new Uint8Array(await file.arrayBuffer());if(/\.zip$/i.test(file.name)){for await(const entry of zipEntries(bytes)){if(entry.error){errors.push(entry.name+': '+entry.error);continue}await process(entry.name,entry.bytes)}}else await process(file.name,bytes)}catch(e){errors.push(file.name+': '+e.message)}}await flush();await refresh(added>0);if(!activeArea&&areas.length)await selectArea(areas.at(-1));let text=added+' imported · '+skipped+' duplicates or unsupported/no-GPS activities skipped · '+errors.length+' errors.';if(!processed&&!errors.length)text+=' No FIT, GPX or TCX files found in the selection.';if(errors.length)text+='\n'+errors.slice(0,4).join('\n')+(errors.length>4?'\n…and '+(errors.length-4)+' more.':'');status('importStatus',text,errors.length>0)}catch(e){status('importStatus',added+' saved before import stopped: '+e.message,true);await refresh()}finally{$('importFiles').value='';setBusy(false)}}
 $('importFiles').onchange=e=>importFiles([...e.target.files]);
-$('backupBtn').onclick=()=>{if(!ready)return;download('StreetTracker-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({format:'StreetTrackerBackup',version:26,activities,areas,savedRoutes,settings:{coverageTolerance,creditDivided,matchingMode,voicePreferences:voicePrefs,routeAppearance,usePedestrianLinks,liveCoverageOn,liveRadiusOn}}), 'application/json')};
+$('backupBtn').onclick=()=>{if(!ready)return;download('StreetTracker-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({format:'StreetTrackerBackup',version:30,activities,areas,savedRoutes,settings:{coverageTolerance,creditDivided,matchingMode,voicePreferences:voicePrefs,routeAppearance,usePedestrianLinks,liveCoverageOn,liveRadiusOn}}), 'application/json')};
 $('filter').onchange=()=>{historyLimit=50;renderHistory()};$('moreBtn').onclick=()=>{historyLimit+=50;renderHistory()};$('mapAll').onclick=()=>showAll();
 $('locate').onclick=()=>{if(!navigator.geolocation||!map)return;navigator.geolocation.getCurrentPosition(p=>{let latlng=[p.coords.latitude,p.coords.longitude];if(locationLayer)locationLayer.remove();locationLayer=L.circleMarker(latlng,{pane:'activePane',radius:7,color:'#fff',weight:2,fillColor:'#187bc2',fillOpacity:1}).addTo(map);map.setView(latlng,16)},e=>alert('Location unavailable: '+e.message),{enableHighAccuracy:true,timeout:15000})};
 // Suburb search and coverage
@@ -3632,19 +3736,19 @@ async function restoreDraft(){
  gpsTimer=setInterval(recordHeartbeat,1000);
 }
 
-function elapsed(){if(NATIVE_APP&&nativeSession&&recording)return Math.max(0,Date.now()-nativeSession.startedAt);return elapsedBefore+(recording&&!paused?Date.now()-activeSince:0)}
-function renderLoopBanner(){let chosen=recording?recordingLoop:plan;$('recordLoopBanner').hidden=!chosen;if(!chosen)return;$('recordLoopTitle').textContent=recording?'Following '+(chosen.areaName||'selected')+' loop':'Selected loop'+(chosen.areaName?' · '+chosen.areaName:'');$('recordLoopDetail').textContent=(chosen.length/1000).toFixed(2)+' km planned'+(recording?' · '+(totalMetres/1000).toFixed(2)+' km recorded':' · '+(chosen.allowConnectors?'Unwalked priority (connectors allowed)':PLAN_LABELS[chosen.mode]));$('recordLoopPosition').textContent=recording?(loopStartMessage||'Follow the blue route. Only actual purple GPS points are recorded.'):'Start at the marked blue start/finish point.';$('recordLoopStart').hidden=recording;$('recordLoopStart').disabled=recording||startingDraft||!ready}
-function gpsStats(){$('distance').textContent=(totalMetres/1000).toFixed(2);$('duration').textContent=fmtTime(elapsed());let mins=totalMetres>30?elapsed()/60000/(totalMetres/1000):0;$('pace').textContent=mins>0?Math.floor(mins)+':'+String(Math.floor((mins%1)*60)).padStart(2,'0'):'—';if(recordingLoop)renderLoopBanner()}
-function gpsControls(){$('startBtn').disabled=recording||startingDraft||!ready;$('pauseBtn').disabled=!recording||finishingDraft||startingDraft;$('pauseBtn').textContent=paused?'Resume':'Pause';$('pauseBtn').hidden=NATIVE_APP&&(!recording||!paused||startingDraft);$('stopBtn').disabled=!recording||finishingDraft||startingDraft;$('discardDraft').hidden=NATIVE_APP||!recording;$('discardDraft').disabled=finishingDraft;$('activity').disabled=recording||startingDraft;$('recordActions').classList.toggle('recording',recording);$('navRecord').classList.toggle('nav-recording',recording&&!paused);$('startLoop').disabled=recording||startingDraft||!ready;$('recordLoopStart').disabled=recording||startingDraft||!ready;for(const id of ['planModeAny','planModeUnwalked','planModeExpand','planMinDistance','planDistance','pickStart','gpsStart','useMapCenter','buildPlan','clearPlan','searchBtn','loadArea','suburbSearch'])$(id).disabled=recording;renderLoopBanner();renderAreaList();updateWakeLock();renderLiveStatus()}
+function elapsed(){if(NATIVE_APP&&nativeSession&&recording){if(Number.isFinite(nativeSession.elapsed))return Math.max(0,nativeSession.elapsed);return Math.max(0,Date.now()-nativeSession.startedAt)}return elapsedBefore+(recording&&!paused?Date.now()-activeSince:0)}
+function renderLoopBanner(){let chosen=recording?recordingLoop:plan;$('recordLoopBanner').hidden=!chosen;if(!chosen)return;$('recordLoopTitle').textContent=recording?'Following '+(chosen.areaName||'selected')+' loop':'Selected loop'+(chosen.areaName?' · '+chosen.areaName:'');$('recordLoopDetail').textContent=(chosen.length/1000).toFixed(2)+' km planned'+(recording?' · '+(totalMetres/1000).toFixed(2)+' km recorded':' · '+(chosen.allowConnectors?'Unwalked priority (connectors allowed)':PLAN_LABELS[chosen.mode]));$('recordLoopPosition').textContent=recording?(loopStartMessage||'Follow the blue route. Only actual purple GPS points are recorded.'):'Start anywhere; join the planned route when convenient.';$('recordLoopStart').hidden=recording;$('recordLoopStart').disabled=recording||startingDraft||!ready}
+function gpsStats(){$('distance').textContent=(totalMetres/1000).toFixed(2);$('duration').textContent=fmtTime(elapsed());let mins=totalMetres>30?elapsed()/60000/(totalMetres/1000):0;$('pace').textContent=mins>0?Math.floor(mins)+':'+String(Math.floor((mins%1)*60)).padStart(2,'0'):'—';if(recordingLoop)renderLoopBanner();if(typeof renderWalkHUD==='function')renderWalkHUD()}
+function gpsControls(){$('startBtn').disabled=recording||startingDraft||!ready;$('pauseBtn').disabled=!recording||finishingDraft||startingDraft;$('pauseBtn').textContent=paused?'Resume':'Pause';$('pauseBtn').hidden=NATIVE_APP&&(!recording||(!paused&&typeof nativeBridge?.pause!=='function')||startingDraft);$('stopBtn').disabled=!recording||finishingDraft||startingDraft;$('discardDraft').hidden=NATIVE_APP||!recording;$('discardDraft').disabled=finishingDraft;$('activity').disabled=recording||startingDraft;$('recordActions').classList.toggle('recording',recording);$('navRecord').classList.toggle('nav-recording',recording&&!paused);$('startLoop').disabled=recording||startingDraft||!ready;$('recordLoopStart').disabled=recording||startingDraft||!ready;for(const id of ['planModeAny','planModeUnwalked','planModeExpand','planMinDistance','planDistance','pickStart','gpsStart','useMapCenter','buildPlan','clearPlan','searchBtn','loadArea','suburbSearch'])$(id).disabled=recording;renderLoopBanner();renderAreaList();updateWakeLock();renderLiveStatus()}
 function recordHeartbeat(){if(recording&&!paused)checkpoint();gpsStats();renderNavigationCue();voiceTick()}
 function stopWatch(){gpsGeneration++;if(watch!==null&&navigator.geolocation)navigator.geolocation.clearWatch(watch);watch=null}
 function drawActiveTrack(p){
  if(!map)return;drawLiveRadius(p);queueLiveCoverage();if(activeLine)activeLine.setLatLngs(splitPaths(points));else activeLine=L.polyline(splitPaths(points),{...activeTrackStyle(),pane:'activePane',interactive:false}).addTo(map);
  if(activeLocation)activeLocation.setLatLng([p.lat,p.lng]);else activeLocation=L.circleMarker([p.lat,p.lng],{pane:'activePane',radius:6,color:'#fff',weight:2,fillColor:'#803cb9',fillOpacity:1,interactive:false}).addTo(map);
- if(points.length===1&&!recordingLoop)map.setView([p.lat,p.lng],17);else if(!map.getBounds().contains([p.lat,p.lng]))map.panTo([p.lat,p.lng])
+ if(walkActive())followWalkPosition(p);else if(points.length===1&&!recordingLoop)map.setView([p.lat,p.lng],17);else if(!map.getBounds().contains([p.lat,p.lng]))map.panTo([p.lat,p.lng])
 }
 function watchGPS(){if(!recording||paused)return;stopWatch();const generation=gpsGeneration;try{watch=navigator.geolocation.watchPosition(pos=>{if(!recording||paused||generation!==gpsGeneration||document.hidden)return;const c=pos.coords,p={lat:c.latitude,lng:c.longitude,time:pos.timestamp,break:needBreak};if(!goodPoint(p)||!Number.isFinite(c.accuracy)||c.accuracy>35){status('gpsStatus','Waiting for a better GPS fix ('+Math.round(c.accuracy)+' m).');return}let prev=points.at(-1);if(prev&&!needBreak){let d=metres(prev,p),dt=Math.max(1,(p.time-prev.time)/1000);if(dt>90){p.break=true}else if(d<3){status('gpsStatus','Recording · GPS accuracy '+Math.round(c.accuracy)+' m');return}else if(d/dt>12||d>120){status('gpsStatus','Ignored an inaccurate GPS jump.');return}else totalMetres+=d}
- if(recordingLoop&&!prev){const away=metres(p,recordingLoop.start);loopStartMessage=away>75?'First GPS fix was '+Math.round(away)+' m from the planned start. Recording follows your actual location.':'You are near the planned start. Follow the planned loop.'}
+ if(recordingLoop&&!prev){const away=metres(p,recordingLoop.start);loopStartMessage='Recording starts at your actual GPS position. Join the planned route when convenient.'}
  points.push(p);needBreak=false;checkpoint(true);status('gpsStatus','Recording · GPS accuracy '+Math.round(c.accuracy)+' m');try{drawActiveTrack(p);navigationGPS(p,c.accuracy);recordHeartbeat()}catch(e){console.warn('GPS point recorded, map display failed',e)}},e=>{if(generation!==gpsGeneration||!recording||paused)return;status('gpsStatus','GPS: '+e.message,true);if(e.code===1)pauseGPS('GPS permission lost. Resume after restoring location access.');else {needBreak=true;if(navigationState)navigationState.last=null;checkpoint(true)}}, {enableHighAccuracy:true,maximumAge:1000,timeout:20000})}catch(e){pauseGPS('GPS unavailable. Tap Resume to retry.');status('gpsStatus','GPS: '+e.message,true)}}
 function resetTrackLayers(){resetLiveCoverage();if(activeLine){activeLine.remove();activeLine=null}if(activeLocation){activeLocation.remove();activeLocation=null}}
 async function startActivity(chosen=null){
@@ -3665,10 +3769,11 @@ async function startActivity(chosen=null){
  recordingLoop=chosen?{...chosen}:null;navigationState=recordingLoop?.navigation?newLoopNavigation(recordingLoop.navigation):null;navigationLastSpoken=-Infinity;loopStartMessage='';
  recording=true;paused=false;points=[];activeSince=Date.now();elapsedBefore=0;totalMetres=0;needBreak=true;resetTrackLayers();
  if(recordingLoop){plan=recordingLoop;renderPlan();mapMode('both');if(map){map.invalidateSize({pan:false});fitLayer(planLayer)}}
- gpsControls();gpsStats();renderNavigationCue();renderDraftStatus();status('gpsStatus','Waiting for GPS. Keep this app open and unlocked.');voiceAtStart(recordingLoop);gpsTimer=setInterval(recordHeartbeat,1000);
+ gpsControls();gpsStats();renderNavigationCue();renderDraftStatus();status('gpsStatus','Waiting for GPS. Keep this app open and unlocked.');voiceAtStart(recordingLoop);gpsTimer=setInterval(recordHeartbeat,1000);enterWalkingMap();
  if(document.hidden)pauseGPS('Paused because StreetTracker was hidden.');else watchGPS();
 }
-$('startBtn').onclick=()=>startActivity();
+function joinablePlan(){return plan&&plan.points?.length>1&&plan.length>=30&&(plan.mode!=='manual'||plan.closed)?plan:null}
+$('startBtn').onclick=()=>startActivity(joinablePlan());
 $('startLoop').onclick=()=>{if(plan)startActivity(plan)};
 $('recordLoopStart').onclick=()=>{if(plan)startActivity(plan)};
 function pauseGPS(reason='Paused. Tap Resume to continue.'){
@@ -3688,7 +3793,7 @@ $('pauseBtn').onclick=()=>{
  else{resumeWhenVisible=false;pauseGPS();status('gpsStatus','Paused. Your recording has been kept.')}
 };
 function finishRecordingState(){
- recording=false;paused=false;recordingLoop=null;navigationState=null;loopStartMessage='';clearInterval(gpsTimer);gpsTimer=null;stopWatch();resetTrackLayers();elapsedBefore=0;totalMetres=0;points=[];
+ if(mapExpanded&&walkWasActive){setMapExpanded(false);goView('record',false)}walkLastLeafletRoute=null;recording=false;paused=false;recordingLoop=null;navigationState=null;loopStartMessage='';clearInterval(gpsTimer);gpsTimer=null;stopWatch();resetTrackLayers();elapsedBefore=0;totalMetres=0;points=[];
  draftId=null;draftCommitted=0;draftError='';draftReason='';finishingDraft=false;resumeWhenVisible=false;releaseDraftLock();gpsStats();gpsControls();renderNavigationCue();renderDraftStatus();
 }
 $('stopBtn').onclick=async()=>{
@@ -3718,7 +3823,7 @@ function pauseForHidden(){
 document.addEventListener('visibilitychange',()=>{if(NATIVE_APP){if(!document.hidden)nativePoll();return}if(document.hidden)pauseForHidden();else if(recording&&paused&&resumeWhenVisible&&!finishingDraft)resumeGPS(true)});
 window.addEventListener('pageshow',()=>{if(NATIVE_APP){nativePoll();return}if(!document.hidden&&recording&&paused&&resumeWhenVisible&&!finishingDraft)resumeGPS(true)});
 window.addEventListener('pagehide',pauseForHidden);
-async function init(){initMap();setBusy(true);gpsControls();try{db=await openDB();activities=await allStore('activities');areas=await allStore('areas');await migrate();ready=true;if(areas.some(a=>a.roadNetworkVersion!==ROAD_NETWORK_VERSION))networkNotice('Preparing missing-road and roundabout update…');if(NATIVE_APP)await nativePoll({initial:true});else await restoreDraft();if(recording&&areas.length&&!activeArea){activeArea=areas.at(-1);$('coverageResult').hidden=false;$('activeAreaName').textContent=activeArea.name}await refresh(activities.length>0&&!recording);if(ready&&!recording&&areas.length)await selectArea(areas.at(-1));if(ready)status('importStatus','Ready to import Garmin activities.');}catch(e){ready=false;status('importStatus','Local storage could not be opened or recovery could not be completed: '+e.message+'. Existing data has not been deleted. Restart your browser and try again.',true);status('gpsStatus','Could not load local storage or recovery. Reopen StreetTracker; do not clear website data.',true)}finally{setBusy(false);gpsControls()}if(ready){initGarmin();initDeviceSync();scheduleRoadNetworkUpdate();if(NATIVE_APP){nativePollTimer=setInterval(()=>nativePoll(),1500);nativePoll()}}}
+async function init(){initMap();setBusy(true);gpsControls();try{db=await openDB();activities=await allStore('activities');areas=await allStore('areas');await migrate();await initSavedRouteStore();ready=true;if(areas.some(a=>a.roadNetworkVersion!==ROAD_NETWORK_VERSION))networkNotice('Preparing missing-road and roundabout update…');if(NATIVE_APP)await nativePoll({initial:true});else await restoreDraft();if(recording&&areas.length&&!activeArea){activeArea=areas.at(-1);$('coverageResult').hidden=false;$('activeAreaName').textContent=activeArea.name}await refresh(activities.length>0&&!recording);if(ready&&!recording&&areas.length)await selectArea(areas.at(-1));if(ready)status('importStatus','Ready to import Garmin activities.');}catch(e){ready=false;status('importStatus','Local storage could not be opened or recovery could not be completed: '+e.message+'. Existing data has not been deleted. Restart your browser and try again.',true);status('gpsStatus','Could not load local storage or recovery. Reopen StreetTracker; do not clear website data.',true)}finally{setBusy(false);gpsControls()}if(ready){initGarmin();initDeviceSync();scheduleRoadNetworkUpdate();if(NATIVE_APP){nativePollTimer=setInterval(()=>nativePoll(),1500);nativePoll()}}}
 // Responsive navigation, map presentation and local route-planning controls.
 let roadScope='selected',overlaySerial=0,coverageRevision=0,coverageCache=new Map();try{if(localStorage.getItem('streettracker.roadScope')==='all')roadScope='all'}catch(e){}
 let layerMode='both',pendingMapFit=null,planLayer=null,plan=null,planStart=null,startMarker=null,pickingStart=false,roadVisuals=[],streetBounds=new Map(),streetFilter='all',deferredInstall=null;
@@ -3745,7 +3850,7 @@ function renderLiveStatus(label){
   $('liveMapState').textContent=paused?'Paused':recordType==='Run'?'Live run':'Live walk';
   $('liveMapRadius').textContent=liveRadiusOn?liveRadiusMetres(coverageTolerance)+' m radius':'';
   if(!recording){$('liveMapCoverage').textContent='';return}
-  if(label!==undefined)$('liveMapCoverage').textContent=label;
+  if(label!==undefined)$('liveMapCoverage').textContent=label;renderWalkHUD();
 }
 function updateLiveRoadVisibility(){
   if(!map||!liveRoadLayer)return;
@@ -3767,6 +3872,7 @@ function renderLiveRoads(){
     if(liveRoadLine)liveRoadLine.setLatLngs(merged);else liveRoadLine=L.polyline(merged,{...liveRoadStyle(),pane:'liveCoveragePane'}).addTo(liveRoadLayer);
   }else if(liveRoadLine){liveRoadLayer.removeLayer(liveRoadLine);liveRoadLine=null}
   updateLiveRoadVisibility();
+  walkLiveRevision++;
   const label=liveError?'Live road preview delayed':!areas.length?'Load a suburb to see green roads':!points.length?'Waiting for GPS':!liveAttempted?'Matching live GPS…':!selected.length?'No selected suburb':unknown?'Live roads · checking history':'≈ '+(distance/1000).toFixed(2)+' km new roads';
   renderLiveStatus(label);
 }
@@ -3828,7 +3934,7 @@ function liveSettingsChanged(){
   resetLiveCoverage();if(recording&&points.length){drawLiveRadius(points.at(-1));queueLiveCoverage()}
 }
 $('liveCoverageEnabled').onchange=liveSettingsChanged;$('liveRadiusEnabled').onchange=liveSettingsChanged;
-$('openLiveMap').onclick=()=>{if(!recording||!map)return;goView('map');mapMode('both');const p=points.at(-1);if(p){pendingMapFit=null;map.setView([p.lat,p.lng],Math.max(map.getZoom(),17),{animate:false})}queueLiveCoverage()};
+$('openLiveMap').onclick=enterWalkingMap;
 $('liveMapRecord').onclick=()=>goView('record');
 
 const phoneLayout=()=>matchMedia('(max-width:819px)').matches;
@@ -3846,7 +3952,7 @@ let mapExpanded=false,mapResizeFrame=0,mapResizeObserver=null;
 function resizeMapPreservingView(){
   if(!map||!map.getContainer().clientWidth||!map.getContainer().clientHeight)return;
   // Leaflet's centred resize updates its origin and preserves the geographic view.
-  map.invalidateSize({pan:true,animate:false,debounceMoveend:true});
+  map.invalidateSize({pan:true,animate:false,debounceMoveend:true});if(typeof walkGL!=='undefined'&&walkGL)walkGL.resize();
 }
 function queueMapResize(){
   if(mapResizeFrame)return;
@@ -3863,10 +3969,11 @@ function setMapExpanded(value){
   // Capture the view before changing dimensions; keep the last view, including any
   // pan or zoom the user made in full screen, when returning to the normal page.
   const center=map?.getCenter(),zoom=map?.getZoom();
-  mapExpanded=next;document.body.classList.toggle('map-expanded',mapExpanded);
+  mapExpanded=next;document.body.classList.toggle('map-expanded',mapExpanded);if(typeof walkWasActive!=='undefined'&&walkWasActive&&!next)leaveWalkingMap();
   const b=$('mapFullscreen');b.setAttribute('aria-pressed',String(mapExpanded));b.setAttribute('aria-label',mapExpanded?'Exit full screen map':'Full screen map');b.setAttribute('title',mapExpanded?'Exit full screen map':'Full screen map');
   $('mapExpandIcon').textContent=mapExpanded?'×':'⛶';$('mapExpandLabel').textContent=mapExpanded?'Exit':'Full screen';
   if(map&&center&&map.getContainer().clientWidth){map.invalidateSize({pan:true,animate:false});map.setView(center,zoom,{animate:false});queueMapResize()}
+  if(typeof renderWalkHUD==='function'&&typeof walkWasActive!=='undefined')renderWalkHUD();
 }
 $('mapFullscreen').onclick=()=>{if(map)setMapExpanded(!mapExpanded)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mapExpanded&&!$('settingsDialog').open)setMapExpanded(false)});
@@ -4228,7 +4335,7 @@ $('buildPlan').onclick=async()=>{
    const result=await findStreetLoopAsync(network.roads,network.matched,start,min*1000,max*1000,mode,mode==='unwalked'&&$('allowConnectors').checked);
    if(planRevision!==planningRevision||recording||manualActive||serial!==renderSerial||activeArea!==area||mode!==selectedPlanMode()||Number($('planMinDistance').value)!==min||Number($('planDistance').value)!==max)throw Error('Planner settings changed; try again.');
    if(result?.plannerError)throw Error(result.plannerError);
-   plan={...result,areaName:area.name};plan.navigation=buildLoopNavigation(plan,network.roads);renderPlan();renderDirections(plan.navigation);showAlternatives(result);
+   plan={...result,areaName:area.name,areaId:area.id};plan.navigation=buildLoopNavigation(plan,network.roads);renderPlan();renderDirections(plan.navigation);showAlternatives(result);
    $('planLength').textContent=(plan.length/1000).toFixed(2)+' km loop';$('planGain').textContent='≈ '+(plan.gain/1000).toFixed(2)+' km new';
    const repeat=Math.max(0,plan.length-plan.uniqueDistance);
    if(plan.compact) $('planDetail').textContent=compactPlanDetail(plan,area.name);else $('planDetail').textContent=(mode==='unwalked'&&$('allowConnectors').checked?'Unwalked priority · walked connectors allowed':PLAN_LABELS[mode])+' · '+(repeat/1000).toFixed(2)+' km retraced · Start: '+plan.startRoad+' ('+area.name+'), '+Math.round(plan.snap)+' m from selected point.'+(plan.accessLength>0?' The only retracing is the short access leg to the circuit.':' · Continuous circuit with no U-turns.')+(mode==='expand'?' '+(plan.blockGain/1000).toFixed(2)+' km new in the connected block.':'') + pedestrianDetail(plan)+' Getting to the blue start marker is not included.';
@@ -4301,6 +4408,7 @@ function renderNavigationCue(){
   $(prefix+'NavDistance').textContent=navigationState.distance==null?'':navigationState.distance>=1000?(navigationState.distance/1000).toFixed(1)+' km':Math.round(navigationState.distance)+' m';
   $(prefix+'NavStatus').textContent=paused?'Paused':navigationState.status;
  }
+ if(typeof renderWalkHUD==='function')renderWalkHUD();
 }
 function navigationGPS(p,accuracy){
  if(!recording||paused||!navigationState)return;
@@ -4311,7 +4419,7 @@ function navigationGPS(p,accuracy){
 }
 function voiceAtStart(loop){
   voiceSchedule=newVoiceSchedule(voicePrefs,0,0);voiceLastAt=-Infinity;
-  if((voiceReady(voicePrefs)&&voicePrefs.startFinish)||(loop&&voicePrefs.turnsEnabled)){let text=(recordType==='Run'?'Run':'Walk')+' started.';if(loop)text+=' Planned loop, '+spokenDistance(loop.length)+'.'+(voicePrefs.turnsEnabled?' Turn directions will begin near the marked start.':'');if(speakVoice(text,{force:true}))voiceLastAt=Date.now()}
+  if((voiceReady(voicePrefs)&&voicePrefs.startFinish)||(loop&&voicePrefs.turnsEnabled)){let text=(recordType==='Run'?'Run':'Walk')+' started.';if(loop)text+=' Planned loop, '+spokenDistance(loop.length)+'.'+(voicePrefs.turnsEnabled?' Turn directions will begin when you join the route.':'');if(speakVoice(text,{force:true}))voiceLastAt=Date.now()}
 }
 function voiceTick(){
   if(!recording||paused||document.hidden||!voiceReady(voicePrefs)||!voiceSchedule)return;
@@ -4538,8 +4646,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){garminAut
 // No third-party tile service needed in Simple mode.
 let baseTiles=null,baseLayer=null,labelLayer=null,simpleGroups=[],simpleMode='simple',manualActive=false,manualPicks=[],manualNetwork=null,routeAlternatives=[],routeChoice=0,savedRoutes=[];
 let normalMapStyle='simple',satelliteKeyValue='';
-try{const savedStyle=localStorage.getItem('streettracker.mapStyle');if(localStorage.getItem('streettracker.normalMapStyle')==='detailed'||savedStyle==='detailed')normalMapStyle='detailed';simpleMode=savedStyle==='satellite'?'satellite':savedStyle==='simple'?'simple':normalMapStyle;satelliteKeyValue=localStorage.getItem('streettracker.satelliteKey')||'';let x=JSON.parse(localStorage.getItem('streettracker.savedRoutes')||'[]');if(Array.isArray(x))savedRoutes=x.filter(validSavedRoute).slice(0,100)}catch(e){}
-function validSavedRoute(r){return r&&typeof r.name==='string'&&typeof r.areaId==='string'&&Array.isArray(r.points)&&r.points.length>=2&&r.points.length<=80&&r.points.every(goodPoint)}
+try{const savedStyle=localStorage.getItem('streettracker.mapStyle');if(localStorage.getItem('streettracker.normalMapStyle')==='detailed'||savedStyle==='detailed')normalMapStyle='detailed';simpleMode=savedStyle==='satellite'?'satellite':savedStyle==='simple'?'simple':normalMapStyle;satelliteKeyValue=localStorage.getItem('streettracker.satelliteKey')||'';}catch(e){}
 const CLEAN_MAP_STYLE={"version":8,"sources":{"openmaptiles":{"type":"vector","url":"https://tiles.openfreemap.org/planet"}},"glyphs":"https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf","layers":[{"id":"background","type":"background","paint":{"background-color":"#e6e4e1"}},{"id":"park","type":"fill","source":"openmaptiles","source-layer":"park","filter":["match",["geometry-type"],["MultiPolygon","Polygon"],true,false],"paint":{"fill-color":"#c1e1b3","fill-opacity":0.95}},{"id":"landuse_residential","type":"fill","source":"openmaptiles","source-layer":"landuse","maxzoom":12,"filter":["==",["get","class"],"residential"],"paint":{"fill-color":"#d9d8d3","fill-opacity":0.75}},{"id":"landcover_wood","type":"fill","source":"openmaptiles","source-layer":"landcover","filter":["==",["get","class"],"wood"],"paint":{"fill-color":"#bbdcae"}},{"id":"landcover_grass","type":"fill","source":"openmaptiles","source-layer":"landcover","filter":["==",["get","class"],"grass"],"paint":{"fill-color":"#cce6c2"}},{"id":"landcover_ice","type":"fill","source":"openmaptiles","source-layer":"landcover","filter":["==",["get","class"],"ice"],"paint":{"fill-color":"#d9e6e0"}},{"id":"landcover_wetland","type":"fill","source":"openmaptiles","source-layer":"landcover","minzoom":12,"filter":["==",["get","class"],"wetland"],"paint":{"fill-color":"#d9e6e0"}},{"id":"landuse_pitch","type":"fill","source":"openmaptiles","source-layer":"landuse","filter":["==",["get","class"],"pitch"],"paint":{"fill-color":"#c7dfb7","fill-opacity":0.75}},{"id":"landuse_track","type":"fill","source":"openmaptiles","source-layer":"landuse","filter":["==",["get","class"],"track"],"paint":{"fill-color":"#c7dfb7","fill-opacity":0.75}},{"id":"waterway_river","type":"line","source":"openmaptiles","source-layer":"waterway","filter":["all",["==",["get","class"],"river"],["!=",["get","brunnel"],"tunnel"]],"layout":{"line-cap":"round"},"paint":{"line-color":"#9fd7e7","line-width":["interpolate",["exponential",1.2],["zoom"],11,0.5,20,6]}},{"id":"waterway_other","type":"line","source":"openmaptiles","source-layer":"waterway","filter":["all",["!=",["get","class"],"river"],["!=",["get","brunnel"],"tunnel"]],"layout":{"line-cap":"round"},"paint":{"line-color":"#9fd7e7","line-width":["interpolate",["exponential",1.3],["zoom"],13,0.5,20,6]}},{"id":"water","type":"fill","source":"openmaptiles","source-layer":"water","filter":["!=",["get","brunnel"],"tunnel"],"paint":{"fill-color":"#9fd7e7"}},{"id":"landcover_sand","type":"fill","source":"openmaptiles","source-layer":"landcover","filter":["==",["get","class"],"sand"],"paint":{"fill-color":"#e3dbbf"}},{"id":"road_motorway_link_casing","type":"line","source":"openmaptiles","source-layer":"transportation","minzoom":12,"filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["==",["get","class"],"motorway"],["==",["get","ramp"],1]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#cfceca","line-width":["interpolate",["exponential",1.2],["zoom"],12,1,13,3,14,4,20,15]}},{"id":"road_link_casing","type":"line","source":"openmaptiles","source-layer":"transportation","minzoom":13,"filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["motorway","path","pedestrian","service","track"],false,true],["==",["get","ramp"],1]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#cfceca","line-width":["interpolate",["exponential",1.2],["zoom"],12,1,13,3,14,4,20,15]}},{"id":"road_minor_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["match",["geometry-type"],["LineString","MultiLineString"],true,false],["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["minor"],true,false],["!=",["get","ramp"],1]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#cfceca","line-opacity":["interpolate",["linear"],["zoom"],12,0,12.5,1],"line-width":["interpolate",["exponential",1.2],["zoom"],12,0.5,13,1,14,4,20,20]}},{"id":"road_secondary_tertiary_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["secondary","tertiary"],true,false],["!=",["get","ramp"],1]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#cfceca","line-width":["interpolate",["exponential",1.2],["zoom"],8,1.5,20,17]}},{"id":"road_trunk_primary_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["primary","trunk"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#cfceca","line-width":["interpolate",["exponential",1.2],["zoom"],5,0.4,6,0.7,7,1.75,20,22]}},{"id":"road_motorway_casing","type":"line","source":"openmaptiles","source-layer":"transportation","minzoom":5,"filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["==",["get","class"],"motorway"],["!=",["get","ramp"],1]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#cfceca","line-width":["interpolate",["exponential",1.2],["zoom"],5,0.4,6,0.7,7,1.75,20,22]}},{"id":"road_path_pedestrian","type":"line","source":"openmaptiles","source-layer":"transportation","minzoom":14,"filter":["all",["match",["geometry-type"],["LineString","MultiLineString"],true,false],["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["path","pedestrian"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#c0c7be","line-dasharray":[1,0.7],"line-width":["interpolate",["exponential",1.2],["zoom"],14,1,20,10],"line-opacity":0.8}},{"id":"road_motorway_link","type":"line","source":"openmaptiles","source-layer":"transportation","minzoom":12,"filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["==",["get","class"],"motorway"],["==",["get","ramp"],1]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#ffffff","line-width":["interpolate",["exponential",1.2],["zoom"],12.5,0,13,1.5,14,2.5,20,11.5]}},{"id":"road_link","type":"line","source":"openmaptiles","source-layer":"transportation","minzoom":13,"filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["==",["get","ramp"],1],["match",["get","class"],["motorway","path","pedestrian","service","track"],false,true]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#ffffff","line-width":["interpolate",["exponential",1.2],["zoom"],12.5,0,13,1.5,14,2.5,20,11.5]}},{"id":"road_minor","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["match",["geometry-type"],["LineString","MultiLineString"],true,false],["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["minor"],true,false]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#ffffff","line-width":["interpolate",["exponential",1.2],["zoom"],13.5,0,14,2.5,20,18]}},{"id":"road_secondary_tertiary","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["secondary","tertiary"],true,false]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#ffffff","line-width":["interpolate",["exponential",1.2],["zoom"],6.5,0,8,0.5,20,13]}},{"id":"road_trunk_primary","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["match",["get","class"],["primary","trunk"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#ffffff","line-width":["interpolate",["exponential",1.2],["zoom"],5,0,7,1,20,18]}},{"id":"road_motorway","type":"line","source":"openmaptiles","source-layer":"transportation","minzoom":5,"filter":["all",["match",["get","brunnel"],["bridge","tunnel"],false,true],["==",["get","class"],"motorway"],["!=",["get","ramp"],1]],"layout":{"line-cap":"round","line-join":"round"},"paint":{"line-color":"#ffffff","line-width":["interpolate",["exponential",1.2],["zoom"],5,0,7,1,20,18]}},{"id":"bridge_motorway_link_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","class"],"motorway"],["==",["get","ramp"],1],["==",["get","brunnel"],"bridge"]],"layout":{"line-join":"round"},"paint":{"line-color":"#cfceca","line-width":["interpolate",["exponential",1.2],["zoom"],12,1,13,3,14,4,20,15]}},{"id":"bridge_link_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","class"],"link"],["==",["get","brunnel"],"bridge"]],"layout":{"line-join":"round"},"paint":{"line-color":"#cfceca","line-width":["interpolate",["exponential",1.2],["zoom"],12,1,13,3,14,4,20,15]}},{"id":"bridge_street_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"bridge"],["match",["get","class"],["street","street_limited"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#cfceca","line-opacity":["interpolate",["linear"],["zoom"],12,0,12.5,1],"line-width":["interpolate",["exponential",1.2],["zoom"],12,0.5,13,1,14,4,20,25]}},{"id":"bridge_path_pedestrian_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["match",["geometry-type"],["LineString","MultiLineString"],true,false],["==",["get","brunnel"],"bridge"],["match",["get","class"],["path","pedestrian"],true,false]],"paint":{"line-color":"#cfceca","line-dasharray":[1,0],"line-width":["interpolate",["exponential",1.2],["zoom"],14,1.5,20,18]}},{"id":"bridge_secondary_tertiary_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"bridge"],["match",["get","class"],["secondary","tertiary"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#cfceca","line-width":["interpolate",["exponential",1.2],["zoom"],8,1.5,20,17]}},{"id":"bridge_trunk_primary_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"bridge"],["match",["get","class"],["primary","trunk"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#cfceca","line-width":["interpolate",["exponential",1.2],["zoom"],5,0.4,6,0.7,7,1.75,20,22]}},{"id":"bridge_motorway_casing","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","class"],"motorway"],["!=",["get","ramp"],1],["==",["get","brunnel"],"bridge"]],"layout":{"line-join":"round"},"paint":{"line-color":"#cfceca","line-width":["interpolate",["exponential",1.2],["zoom"],5,0.4,6,0.7,7,1.75,20,22]}},{"id":"bridge_path_pedestrian","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["match",["geometry-type"],["LineString","MultiLineString"],true,false],["==",["get","brunnel"],"bridge"],["match",["get","class"],["path","pedestrian"],true,false]],"paint":{"line-color":"#c0c7be","line-dasharray":[1,0.3],"line-width":["interpolate",["exponential",1.2],["zoom"],14,0.5,20,10],"line-opacity":0.8}},{"id":"bridge_motorway_link","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","class"],"motorway"],["==",["get","ramp"],1],["==",["get","brunnel"],"bridge"]],"layout":{"line-join":"round"},"paint":{"line-color":"#ffffff","line-width":["interpolate",["exponential",1.2],["zoom"],12.5,0,13,1.5,14,2.5,20,11.5]}},{"id":"bridge_link","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","class"],"link"],["==",["get","brunnel"],"bridge"]],"layout":{"line-join":"round"},"paint":{"line-color":"#ffffff","line-width":["interpolate",["exponential",1.2],["zoom"],12.5,0,13,1.5,14,2.5,20,11.5]}},{"id":"bridge_street","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"bridge"],["match",["get","class"],["minor"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#ffffff","line-width":["interpolate",["exponential",1.2],["zoom"],13.5,0,14,2.5,20,18]}},{"id":"bridge_secondary_tertiary","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"bridge"],["match",["get","class"],["secondary","tertiary"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#ffffff","line-width":["interpolate",["exponential",1.2],["zoom"],6.5,0,7,0.5,20,10]}},{"id":"bridge_trunk_primary","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","brunnel"],"bridge"],["match",["get","class"],["primary","trunk"],true,false]],"layout":{"line-join":"round"},"paint":{"line-color":"#ffffff","line-width":["interpolate",["exponential",1.2],["zoom"],5,0,7,1,20,18]}},{"id":"bridge_motorway","type":"line","source":"openmaptiles","source-layer":"transportation","filter":["all",["==",["get","class"],"motorway"],["!=",["get","ramp"],1],["==",["get","brunnel"],"bridge"]],"layout":{"line-join":"round"},"paint":{"line-color":"#ffffff","line-width":["interpolate",["exponential",1.2],["zoom"],5,0,7,1,20,18]}},{"id":"waterway_line_label","type":"symbol","source":"openmaptiles","source-layer":"waterway","minzoom":10,"filter":["match",["geometry-type"],["LineString","MultiLineString"],true,false],"layout":{"symbol-placement":"line","symbol-spacing":350,"text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"]," ",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Noto Sans Italic"],"text-letter-spacing":0.2,"text-max-width":5,"text-size":14},"paint":{"text-color":"#65736e","text-halo-color":"#f5f5ef","text-halo-width":1}},{"id":"water_name_point_label","type":"symbol","source":"openmaptiles","source-layer":"water_name","filter":["match",["geometry-type"],["MultiPoint","Point"],true,false],"layout":{"text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Noto Sans Italic"],"text-letter-spacing":0.2,"text-max-width":5,"text-size":["interpolate",["linear"],["zoom"],0,10,8,14]},"paint":{"text-color":"#65736e","text-halo-color":"#f5f5ef","text-halo-width":1}},{"id":"water_name_line_label","type":"symbol","source":"openmaptiles","source-layer":"water_name","filter":["match",["geometry-type"],["LineString","MultiLineString"],true,false],"layout":{"symbol-placement":"line","symbol-spacing":350,"text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"]," ",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Noto Sans Italic"],"text-letter-spacing":0.2,"text-max-width":5,"text-size":14},"paint":{"text-color":"#65736e","text-halo-color":"#f5f5ef","text-halo-width":1}},{"id":"highway-name-minor","type":"symbol","source":"openmaptiles","source-layer":"transportation_name","minzoom":13.8,"filter":["all",["match",["geometry-type"],["LineString","MultiLineString"],true,false],["match",["get","class"],["minor","service","track"],true,false]],"layout":{"symbol-placement":"line","text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"]," ",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Noto Sans Regular"],"text-rotation-alignment":"map","text-size":["interpolate",["linear"],["zoom"],12,11,15,12,19,14],"symbol-spacing":260},"paint":{"text-color":"#34424a","text-halo-color":"#ffffff","text-halo-width":1,"text-halo-blur":0.15}},{"id":"highway-name-major","type":"symbol","source":"openmaptiles","source-layer":"transportation_name","minzoom":12.2,"filter":["match",["get","class"],["primary","secondary","tertiary","trunk"],true,false],"layout":{"symbol-placement":"line","text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"]," ",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Noto Sans Regular"],"text-rotation-alignment":"map","text-size":["interpolate",["linear"],["zoom"],12,11,15,12,19,14],"symbol-spacing":260},"paint":{"text-color":"#34424a","text-halo-color":"#ffffff","text-halo-width":1,"text-halo-blur":0.15}},{"id":"label_other","type":"symbol","source":"openmaptiles","source-layer":"place","minzoom":8,"filter":["match",["get","class"],["city","continent","country","state","town","village"],false,true],"layout":{"text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Noto Sans Italic"],"text-letter-spacing":0.1,"text-max-width":9,"text-size":["interpolate",["linear"],["zoom"],8,9,12,10],"text-transform":"uppercase"},"paint":{"text-color":"#65736e","text-halo-blur":1,"text-halo-color":"#f5f5ef","text-halo-width":1}},{"id":"label_village","type":"symbol","source":"openmaptiles","source-layer":"place","minzoom":9,"filter":["==",["get","class"],"village"],"layout":{"icon-allow-overlap":true,"icon-image":["step",["zoom"],"circle_11_black",10,""],"icon-optional":false,"icon-size":0.2,"text-anchor":"bottom","text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Noto Sans Regular"],"text-max-width":8,"text-size":["interpolate",["exponential",1.2],["zoom"],7,10,11,12]},"paint":{"text-color":"#65736e","text-halo-blur":1,"text-halo-color":"#f5f5ef","text-halo-width":1}},{"id":"label_town","type":"symbol","source":"openmaptiles","source-layer":"place","minzoom":6,"filter":["==",["get","class"],"town"],"layout":{"icon-allow-overlap":true,"icon-image":["step",["zoom"],"circle_11_black",10,""],"icon-optional":false,"icon-size":0.2,"text-anchor":"bottom","text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Noto Sans Regular"],"text-max-width":8,"text-size":["interpolate",["exponential",1.2],["zoom"],7,12,11,14]},"paint":{"text-color":"#65736e","text-halo-blur":1,"text-halo-color":"#f5f5ef","text-halo-width":1}},{"id":"label_state","type":"symbol","source":"openmaptiles","source-layer":"place","minzoom":5,"maxzoom":8,"filter":["==",["get","class"],"state"],"layout":{"text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Noto Sans Italic"],"text-letter-spacing":0.2,"text-max-width":9,"text-size":["interpolate",["linear"],["zoom"],5,10,8,14],"text-transform":"uppercase"},"paint":{"text-color":"#65736e","text-halo-blur":1,"text-halo-color":"#f5f5ef","text-halo-width":1}},{"id":"label_city","type":"symbol","source":"openmaptiles","source-layer":"place","minzoom":3,"filter":["all",["==",["get","class"],"city"],["!=",["get","capital"],2]],"layout":{"icon-allow-overlap":true,"icon-image":["step",["zoom"],"circle_11_black",9,""],"icon-optional":false,"icon-size":0.4,"text-anchor":"bottom","text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Noto Sans Regular"],"text-max-width":8,"text-offset":[0,-0.1],"text-size":["interpolate",["exponential",1.2],["zoom"],4,11,7,13,11,18]},"paint":{"text-color":"#65736e","text-halo-blur":1,"text-halo-color":"#f5f5ef","text-halo-width":1}},{"id":"label_city_capital","type":"symbol","source":"openmaptiles","source-layer":"place","minzoom":3,"filter":["all",["==",["get","class"],"city"],["==",["get","capital"],2]],"layout":{"icon-allow-overlap":true,"icon-image":["step",["zoom"],"circle_11_black",9,""],"icon-optional":false,"icon-size":0.5,"text-anchor":"bottom","text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Noto Sans Bold"],"text-max-width":8,"text-offset":[0,-0.2],"text-size":["interpolate",["exponential",1.2],["zoom"],4,12,7,14,11,20]},"paint":{"text-color":"#65736e","text-halo-blur":1,"text-halo-color":"#f5f5ef","text-halo-width":1}},{"id":"label_country_3","type":"symbol","source":"openmaptiles","source-layer":"place","minzoom":2,"maxzoom":9,"filter":["all",["==",["get","class"],"country"],[">=",["get","rank"],3]],"layout":{"text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Noto Sans Bold"],"text-max-width":6.25,"text-size":["interpolate",["linear"],["zoom"],3,9,7,17]},"paint":{"text-color":"#65736e","text-halo-blur":1,"text-halo-color":"#f5f5ef","text-halo-width":1}},{"id":"label_country_2","type":"symbol","source":"openmaptiles","source-layer":"place","maxzoom":9,"filter":["all",["==",["get","class"],"country"],["==",["get","rank"],2]],"layout":{"text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Noto Sans Bold"],"text-max-width":6.25,"text-size":["interpolate",["linear"],["zoom"],2,9,5,17]},"paint":{"text-color":"#65736e","text-halo-blur":1,"text-halo-color":"#f5f5ef","text-halo-width":1}},{"id":"label_country_1","type":"symbol","source":"openmaptiles","source-layer":"place","maxzoom":9,"filter":["all",["==",["get","class"],"country"],["==",["get","rank"],1]],"layout":{"text-field":["case",["has","name:nonlatin"],["concat",["get","name:latin"],"\n",["get","name:nonlatin"]],["coalesce",["get","name_en"],["get","name"]]],"text-font":["Noto Sans Bold"],"text-max-width":6.25,"text-size":["interpolate",["linear"],["zoom"],1,9,4,17]},"paint":{"text-color":"#65736e","text-halo-blur":1,"text-halo-color":"#f5f5ef","text-halo-width":1}}]};
 let cleanLayer=null,cleanTimer=null,cleanReady=false,cleanFailed=false;
 const CLEAN_ATTR='<a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> contributors';
@@ -4697,7 +4804,7 @@ $('satelliteKey').value=satelliteKeyValue;
 function manualReset(){manualActive=false;manualPicks=[];manualNetwork=null;$('manualToolbar').hidden=true;$('manualEdit').classList.remove('active');fullPlanState(false);$('manualEdit').setAttribute('aria-pressed','false');map?.getContainer().classList.remove('manual-pick')}
 function manualUpdate(){
  const result=manualRoute(manualNetwork.roads,manualNetwork.matched,manualPicks);
- plan={...result,areaName:activeArea.name};if(result.closed&&result.length>=30)plan.navigation=buildLoopNavigation(plan,result.routeRoads);
+ plan={...result,areaName:activeArea.name,areaId:activeArea.id};if(result.closed&&result.length>=30)plan.navigation=buildLoopNavigation(plan,result.routeRoads);
  renderPlan();if(plan.navigation)renderDirections(plan.navigation);
  for(let i=0;i<result.waypoints.length;i++){if(i===result.waypoints.length-1&&result.closed)continue;L.marker(result.waypoints[i],{pane:'planPane',interactive:false,keyboard:false,icon:L.divIcon({className:'route-waypoint',html:String(i+1),iconSize:[24,24],iconAnchor:[12,12]})}).addTo(planLayer)}
  $('manualDistance').textContent=(result.length/1000).toFixed(2)+' km';
@@ -4727,13 +4834,178 @@ $('manualClose').onclick=()=>{if(manualPicks.length<2)return;manualPicks.push(ma
 $('manualStart').onclick=()=>{if(plan?.closed&&plan.navigation){const chosen=plan;manualReset();startActivity(chosen)}};
 $('manualGPX').onclick=()=>$('exportPlan').click();
 $('manualExit').onclick=()=>clearPlan();
-$('manualSave').onclick=()=>{if(!plan?.closed||!activeArea)return;const name=prompt('Name this route',activeArea.name+' loop');if(!name?.trim())return;let r={name:name.trim().slice(0,100),areaId:activeArea.id,points:manualPicks.slice(),id:Date.now().toString(36)};try{let next=[r,...savedRoutes].slice(0,100);localStorage.setItem('streettracker.savedRoutes',JSON.stringify(next));savedRoutes=next;renderSavedRoutes();status('manualStatus','Route saved.')}catch(e){status('manualStatus','Could not save this route.',true)}};
-function renderSavedRoutes(){const host=$('savedRoutes');host.replaceChildren();if(!savedRoutes.length){host.append(el('p','No saved manual routes yet.','quiet'));return}for(const r of savedRoutes){let row=el('div',null,'suburb-row');row.append(el('strong',r.name),btn('Open',async()=>{if(recording||busy)return;let a=areas.find(a=>a.id===r.areaId);if(!a){status('areaStatus','Load the route’s suburb first.',true);return}if(a!==activeArea)await selectArea(a);openManual(r.points)},'secondary'),btn('Delete',()=>{if(!confirm('Delete saved route?'))return;let next=savedRoutes.filter(x=>x!==r);try{localStorage.setItem('streettracker.savedRoutes',JSON.stringify(next));savedRoutes=next;renderSavedRoutes()}catch(e){status('areaStatus','Could not delete route.',true)}},'link'));host.append(row)}}
+// Immutable, self-contained saved route snapshots. IndexedDB meta storage avoids
+// the small localStorage quota; old waypoint-only routes migrate without erasing
+// their original localStorage copy. Saved plans are never activity records.
+const SAVED_ROUTE_PREFIX='saved-route-v30:',SAVED_ROUTE_HIDDEN='saved-route-hidden-v30:',SAVED_ROUTE_MIGRATION='saved-route-migration-v30';
+let savedRouteStoreReady=false,savedRouteQueue=Promise.resolve(),hiddenSavedRoutes=new Set(),legacyUpgradePending=false;
+const routePoint=p=>({lat:p.lat,lng:p.lng});
+const routeString=(v,max=180)=>typeof v==='string'?v.slice(0,max):'';
+function routeGeometryLength(points){let length=0;for(let i=1;i<points.length;i++)length+=metres(points[i-1],points[i]);return length}
+function canonicalSavedRoute(raw){
+ if(!raw||raw.version!==2||!['manual','any','unwalked','expand'].includes(raw.mode)||!Array.isArray(raw.points)||raw.points.length<3||raw.points.length>30000||!raw.points.every(goodPoint))return null;
+ const name=routeString(raw.name,100).trim();if(!name)return null;
+ const points=raw.points.map(routePoint),length=routeGeometryLength(points);
+ if(!Number.isFinite(length)||length<29||length>51000||metres(points[0],points.at(-1))>5)return null;
+ if(!Array.isArray(raw.roadNames)||raw.roadNames.length!==points.length-1||raw.roadNames.some(n=>typeof n!=='string'||n.length>180))return null;
+ if(!Array.isArray(raw.waypoints)||raw.waypoints.length>80||!raw.waypoints.every(goodPoint))return null;
+ return {version:2,name,mode:raw.mode,areaId:routeString(raw.areaId,220),areaName:routeString(raw.areaName,180),points,roadNames:raw.roadNames.map(n=>n||'the mapped road'),waypoints:raw.waypoints.map(routePoint),length:Number.isFinite(raw.length)&&raw.length>=29&&Math.abs(raw.length-length)<=Math.max(10,length*.08)?raw.length:length,allowConnectors:!!raw.allowConnectors};
+}
+function validLegacyRoute(r){return !!(r&&r.version!==2&&typeof r.name==='string'&&r.name.trim()&&typeof r.areaId==='string'&&Array.isArray(r.points)&&r.points.length>=2&&r.points.length<=80&&r.points.every(goodPoint))}
+function validSavedRoute(r){return r?.version===2?!!canonicalSavedRoute(r):validLegacyRoute(r)}
+function canonicalLegacyRoute(r){if(!validLegacyRoute(r))return null;return {version:1,name:routeString(r.name,100).trim(),areaId:routeString(r.areaId,220),points:r.points.map(routePoint)}}
+async function savedRouteDigest(r){const bytes=new TextEncoder().encode(JSON.stringify(r));const hash=await crypto.subtle.digest('SHA-256',bytes);return Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('')}
+async function routeRecord(raw){
+ const canonical=raw?.version===2?canonicalSavedRoute(raw):canonicalLegacyRoute(raw);if(!canonical)return null;
+ const id=(canonical.version===2?'route-':'legacy-')+await savedRouteDigest(canonical);
+ return {...canonical,id};
+}
+function routeSnapshot(p,name,areaId,waypoints=[]){
+ if(!p?.navigation||p.closed===false)return null;
+ const names=Array.from({length:p.points.length-1},()=> 'the mapped road');
+ for(const e of p.navigation.segments)if(e.pointIndex>0&&e.pointIndex<=names.length)names[e.pointIndex-1]=routeString(e.name,180)||'the mapped road';
+ return canonicalSavedRoute({version:2,name,mode:p.mode,areaId:areaId||'',areaName:p.areaName||'',points:p.points,roadNames:names,waypoints:p.mode==='manual'?(p.waypoints||waypoints):[],length:p.length,allowConnectors:p.allowConnectors});
+}
+function planFromSavedRoute(raw){
+ const r=canonicalSavedRoute(raw);if(!r)return null;
+ // Navigation is derived from the exact saved geometry and the ordered road
+ // names, not recomputed by routing over the receiving device's suburb graph.
+ const points=r.points.map(routePoint),p={name:r.name,areaName:r.areaName,areaId:r.areaId,mode:r.mode,points,roadIndices:r.roadNames.map((_,i)=>i),start:points[0],length:r.length,closed:true,allowConnectors:r.allowConnectors,waypoints:r.waypoints, savedSnapshot:true};
+ p.navigation=buildLoopNavigation(p,r.roadNames.map(name=>({name})));
+ return p.navigation?p:null;
+}
+function routeStoreTask(fn){const task=savedRouteQueue.then(fn);savedRouteQueue=task.catch(()=>{});return task}
+async function initSavedRouteStore(){
+ try{
+  const meta=await allStore('meta'),records=meta.filter(x=>x.id.startsWith(SAVED_ROUTE_PREFIX)),hidden=meta.filter(x=>x.id.startsWith(SAVED_ROUTE_HIDDEN));
+  const next=[];hiddenSavedRoutes=new Set(hidden.map(x=>x.id.slice(SAVED_ROUTE_HIDDEN.length)));
+  for(const x of records){const r=await routeRecord(x.route);if(r&&!hiddenSavedRoutes.has(r.id))next.push(r)}
+  if(!meta.some(x=>x.id===SAVED_ROUTE_MIGRATION)){
+   // Atomic copy of previous waypoint-only saves. Never wipe the original list.
+   let old=[];try{const data=JSON.parse(localStorage.getItem('streettracker.savedRoutes')||'[]');if(Array.isArray(data))old=data}catch(e){}
+   const writes=[];
+   for(const x of old){const r=await routeRecord(x);if(r&&!next.some(y=>y.id===r.id)&&!hiddenSavedRoutes.has(r.id)){next.push(r);writes.push({id:SAVED_ROUTE_PREFIX+r.id,route:r})}}
+   await writeStore('meta',[...writes,{id:SAVED_ROUTE_MIGRATION}]);
+  }
+  savedRoutes=next;savedRouteStoreReady=true;renderSavedRoutes();
+ }catch(e){savedRouteStoreReady=false;routeSyncStatus('Saved routes could not be loaded safely. Your original data is retained; reopen StreetTracker.',true);console.warn('Saved-route storage unavailable',e)}
+}
+async function storeSavedRoutes(raws,{explicit=false,replaceLegacy=null}={}){
+ const candidates=[];for(const raw of raws){const r=await routeRecord(raw);if(!r)throw Error('Invalid saved route');if(!candidates.some(x=>x.id===r.id))candidates.push(r)}
+ return routeStoreTask(async()=>{
+  if(!savedRouteStoreReady)throw Error('Saved route storage unavailable');
+  const meta=await allStore('meta');
+  const present=new Set(meta.filter(x=>x.id.startsWith(SAVED_ROUTE_PREFIX)).map(x=>x.id.slice(SAVED_ROUTE_PREFIX.length)));
+  hiddenSavedRoutes=new Set(meta.filter(x=>x.id.startsWith(SAVED_ROUTE_HIDDEN)).map(x=>x.id.slice(SAVED_ROUTE_HIDDEN.length)));
+  // Reload the route index to avoid overwriting or resurrecting another tab's save.
+  let next=meta.filter(x=>x.id.startsWith(SAVED_ROUTE_PREFIX)&&!hiddenSavedRoutes.has(x.id.slice(SAVED_ROUTE_PREFIX.length))).map(x=>x.route);
+  const writes=[],remove=[];let added=0;
+  if(replaceLegacy&&!present.has(replaceLegacy))return 0; // deleted/upgraded while planning
+  for(const r of candidates){
+   if(hiddenSavedRoutes.has(r.id)&&!explicit)continue;
+   if(hiddenSavedRoutes.has(r.id)&&explicit){remove.push(SAVED_ROUTE_HIDDEN+r.id);hiddenSavedRoutes.delete(r.id)}
+   if(!present.has(r.id)){writes.push({id:SAVED_ROUTE_PREFIX+r.id,route:r});next.unshift(r);present.add(r.id);added++}
+   else if(!next.some(x=>x.id===r.id))next.unshift(r);
+  }
+  if(replaceLegacy){remove.push(SAVED_ROUTE_PREFIX+replaceLegacy);next=next.filter(x=>x.id!==replaceLegacy)}
+  if(writes.length||remove.length)await writeStore('meta',writes,remove);
+  savedRoutes=next;renderSavedRoutes();return added;
+ })
+}
+async function hideSavedRoute(r){
+ return routeStoreTask(async()=>{
+  if(!savedRouteStoreReady)throw Error('Saved route storage unavailable');
+  await writeStore('meta',[{id:SAVED_ROUTE_HIDDEN+r.id}],[SAVED_ROUTE_PREFIX+r.id]);
+  hiddenSavedRoutes.add(r.id);savedRoutes=savedRoutes.filter(x=>x.id!==r.id);renderSavedRoutes();
+ })
+}
+async function restoreSavedRoutes(raws){
+ if(!savedRouteStoreReady)throw Error('Saved route storage unavailable');
+ const valid=raws.filter(validSavedRoute);
+ if(valid.length)await storeSavedRoutes(valid,{explicit:true});
+ if(valid.length) scheduleDeviceSync(900);
+}
+async function upgradeLegacySavedRoutes(check=()=>{}){
+ if(legacyUpgradePending)return;legacyUpgradePending=true;
+ try{
+  const byArea=new Map();
+  for(const old of savedRoutes.slice().filter(r=>r.version!==2)){
+   check();const area=areas.find(x=>x.id===old.areaId);if(!area)continue;
+   try{
+    // V29 only stored waypoints. Reconstruct once using current saved roads;
+    // the full ordered path will be immutable from now on.
+    let network=byArea.get(area.id);
+    if(!network){
+     const cv=coverageCache.get(area.id)?.cv|| (area===activeArea&&coverage) || await calculateCoverage(area);
+     check();network=planningNetwork(area,cv);byArea.set(area.id,network)
+    }
+    const result=manualRoute(network.roads,network.matched,old.points);
+    if(!result.closed||result.length<30)continue;
+    const p={...result,areaName:area.name};p.navigation=buildLoopNavigation(p,result.routeRoads);
+    const snap=routeSnapshot(p,old.name,area.id,old.points);if(!snap)continue;
+    check();await storeSavedRoutes([snap],{replaceLegacy:old.id});
+   }catch(e){console.warn('Older route retained:',e.message)}
+  }
+ }finally{legacyUpgradePending=false}
+}
+function routeSyncStatus(message,error=false){status('savedRouteSyncStatus',message,error);status('deviceRouteSyncStatus',message,error)}
+function renderSavedRoutes(){
+ const host=$('savedRoutes');host.replaceChildren();
+ if(!savedRoutes.length){host.append(el('p','No saved routes yet. Save a manual or generated loop to share it.','quiet'));return}
+ for(const r of savedRoutes){
+  const row=el('div',null,'suburb-row'),descr=el('div');descr.append(el('strong',r.name),el('small',r.version===2?[(r.length/1000).toFixed(2)+' km',PLAN_LABELS[r.mode],r.areaName].filter(Boolean).join(' · '):'Older route · saved waypoints','quiet'));
+  const actions=el('div',null,'saved-route-actions');
+  actions.append(btn('Open',()=>openSavedRoute(r),'secondary'));
+  if(r.version===2)actions.append(btn('Start',()=>openSavedRoute(r,true),'secondary'));
+  actions.append(btn('Delete',async()=>{if(!confirm('Delete this saved route from this device? Copies on your other devices will remain.'))return;try{await hideSavedRoute(r)}catch(e){routeSyncStatus(e.message,true)}},'link'));
+  row.append(descr,actions);host.append(row)
+ }
+}
+async function openSavedRoute(r,start=false){
+ if(!ready||recording||busy||!map){routeSyncStatus('Finish recording or importing first.',true);return}
+ try{
+  const area=areas.find(x=>x.id===r.areaId);
+  if(r.version!==2){
+   if(!area){routeSyncStatus('Load the original suburb to reopen this older waypoint-only route.',true);return}
+   if(area!==activeArea)await selectArea(area);
+   openManual(r.points);return
+  }
+  // The route is usable even when that suburb's street coverage isn't loaded.
+  if(area&&area!==activeArea)await selectArea(area);
+  if(recording||busy)return;
+  const p=planFromSavedRoute(r);if(!p)throw Error('Saved route could not be read');
+  clearPlan();plan=p;renderPlan();renderDirections(plan.navigation);
+  $('planLength').textContent=(p.length/1000).toFixed(2)+' km loop';$('planGain').textContent='Saved route';
+  $('planDetail').textContent=p.name+' · '+(area?'Original route geometry preserved.':'Original route preserved; load its suburb separately for street coverage.');
+  $('planResult').hidden=false;$('planner').open=true;
+  status('planStatus','Saved route ready. Start anywhere and join the planned route.');
+  pendingMapFit=null;goView('map',false);map.invalidateSize({pan:false});mapMode('both');fitLayer(planLayer);
+  if(start)startActivity(p);
+ }catch(e){routeSyncStatus('Could not open saved route: '+e.message,true)}
+}
+async function saveCurrentRoute(manual=false){
+ if(!ready||!savedRouteStoreReady||recording||!plan||plan.closed===false||!plan.navigation||plan.length<30)return;
+ const p=plan,name=prompt('Name this route',p.name||p.areaName+' loop');if(!name?.trim())return;
+ const route=routeSnapshot(p,name,p.areaId||activeArea?.id||'',manual?manualPicks:[]);
+ const target=manual?'manualStatus':'planStatus';
+ if(!route){status(target,'Could not save the route: invalid or too long.',true);return}
+ try{
+  await storeSavedRoutes([route],{explicit:true});
+  status(target,'Route saved. '+(deviceSyncConfig?'Ready for device sync.':'Connect device sync to share it.'));
+  routeSyncStatus('Saved locally. '+(deviceSyncConfig?.auto?'Sync queued.':deviceSyncConfig?'Tap Sync saved routes to share.':'Connect device sync to share.'));
+  scheduleDeviceSync(350);
+ }catch(e){status(target,'Could not save this route: '+e.message,true)}
+}
+
+$('manualSave').onclick=()=>saveCurrentRoute(true);
+$('saveGeneratedRoute').onclick=()=>saveCurrentRoute(false);
+$('openSavedRoutes').onclick=()=>{goView('coverage',false);$('savedRoutesSection').scrollIntoView({behavior:'smooth',block:'start'})};
+$('syncSavedRoutes').onclick=()=>runDeviceSync(false,true);
 function pedestrianDetail(p){return p.pedestrianDistance>0?' · '+(p.pedestrianDistance/1000).toFixed(2)+' km on pedestrian links':''}
 function compactPlanDetail(p,areaName){const pct=Math.round(100*p.gain/p.length);return (p.frontierAvailable?'Boundary-first block':'Compact block (no connected walked roads)')+' · '+pct+'% new road distance · '+(p.walkedDistance/1000).toFixed(2)+' km on previously walked roads'+pedestrianDetail(p)+' · '+(Math.max(0,p.length-p.uniqueDistance)/1000).toFixed(2)+' km retraced (may include walked roads) · Start: '+p.startRoad+' ('+Math.round(p.snap)+' m from your selected point). '+(pct<60?'Limited unwalked coverage near this start. For more new streets, pick a start closer to the red block. ':'')+'Getting to the start is not included.'}
 function routeVariant(index){
  if(!routeAlternatives[index]||!activeArea||!coverage)return;
- routeChoice=index;const r=routeAlternatives[index],network=planningNetwork(activeArea,coverage);plan={...r,areaName:activeArea.name};plan.navigation=buildLoopNavigation(plan,network.roads);renderPlan();renderDirections(plan.navigation);$('planLength').textContent=(plan.length/1000).toFixed(2)+' km loop';$('planGain').textContent='≈ '+(plan.gain/1000).toFixed(2)+' km new';$('planDetail').textContent=plan.compact?compactPlanDetail(plan,activeArea.name):(Math.max(0,plan.length-plan.uniqueDistance)/1000).toFixed(2)+' km repeated · '+plan.turns+' estimated turns · Starts on '+plan.startRoad+' ('+Math.round(plan.snap)+' m from selected point).'+pedestrianDetail(plan);$('planAlternatives').querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('active',i===index);b.setAttribute('aria-pressed',String(i===index))});if($('mapPanel').offsetWidth>0)fitLayer(planLayer);
+ routeChoice=index;const r=routeAlternatives[index],network=planningNetwork(activeArea,coverage);plan={...r,areaName:activeArea.name,areaId:activeArea.id};plan.navigation=buildLoopNavigation(plan,network.roads);renderPlan();renderDirections(plan.navigation);$('planLength').textContent=(plan.length/1000).toFixed(2)+' km loop';$('planGain').textContent='≈ '+(plan.gain/1000).toFixed(2)+' km new';$('planDetail').textContent=plan.compact?compactPlanDetail(plan,activeArea.name):(Math.max(0,plan.length-plan.uniqueDistance)/1000).toFixed(2)+' km repeated · '+plan.turns+' estimated turns · Starts on '+plan.startRoad+' ('+Math.round(plan.snap)+' m from selected point).'+pedestrianDetail(plan);$('planAlternatives').querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('active',i===index);b.setAttribute('aria-pressed',String(i===index))});if($('mapPanel').offsetWidth>0)fitLayer(planLayer);
 }
 function showAlternatives(result){
  routeAlternatives=[result,...(result.alternatives||[])];routeChoice=0;const host=$('planAlternatives');host.replaceChildren();host.hidden=routeAlternatives.length<2;routeAlternatives.forEach((r,i)=>{const b=btn('Loop '+(i+1)+' · '+(r.length/1000).toFixed(2)+' km'+(r.compact?' · '+Math.round(100*r.gain/r.length)+'% new':''),()=>routeVariant(i),'secondary');b.setAttribute('aria-pressed',String(i===0));if(i===0)b.classList.add('active');host.append(b)})
@@ -4743,7 +5015,7 @@ renderSavedRoutes();
 // Android is the recording authority. The page is a read-only live view of the
 // native SQLite journal, and never stops GPS because the WebView is hidden.
 // A finished native recording is acknowledged only after History is committed.
-let nativeSession=null,nativePollRunning=false,nativePollTimer=null,nativeStartRequested=0,nativeFinishRequested=0;
+let nativeOpenedWalk=null,nativeSession=null,nativePollRunning=false,nativePollTimer=null,nativeStartRequested=0,nativeFinishRequested=0;
 function nativeParse(result){const value=JSON.parse(result);if(value?.error)throw Error(value.error);return value}
 async function readNativePoints(session,existing=[]){
  let from=existing.length;
@@ -4771,7 +5043,7 @@ async function syncNativeHistory(refreshAfter=true){
     empty++;continue;
    }
    const raw=await readNativePoints(s,[]);
-   const activity=normalize({id:s.id,type:s.type,startedAt:s.startedAt,elapsed:Math.max(1,s.finishedAt-s.startedAt),metres:s.metres,points:raw,source:'StreetTracker Android GPS'});
+   const activity=normalize({id:s.id,type:s.type,startedAt:s.startedAt,elapsed:Math.max(1,Number.isFinite(s.elapsed)?s.elapsed:s.finishedAt-s.startedAt),metres:s.metres,points:raw,source:'StreetTracker Android GPS'});
    if(!activity)throw Error('No valid activity');
    const result=await saveActivities([activity]);
    // saveActivities returns only after its durable transaction completes.
@@ -4819,19 +5091,20 @@ async function nativePoll({initial=false}={}){
    finishingDraft=!!state.finishing||(nativeFinishRequested>0&&Date.now()-nativeFinishRequested<1500);
    const oldCount=points.length;
    await readNativePoints(s,points);
-   totalMetres=s.metres;draftCommitted=s.count;draftReason=state.running?'Native GPS saved on phone':state.starting?'Starting native GPS':'Recording interrupted; Resume or Finish';
+   totalMetres=s.metres;draftCommitted=s.count;draftReason=state.running?'Native GPS saved on phone':state.starting?'Starting native GPS':typeof nativeBridge.pause==='function'?'Paused or interrupted; Resume or Finish':'Recording interrupted; Resume or Finish';
    draftError='';
    if(points.length>oldCount){
-    if(recordingLoop&&!oldCount){const away=metres(points[0],recordingLoop.start);loopStartMessage=away>75?'First GPS fix was '+Math.round(away)+' m from planned start.':'You are near the planned start.';}
+    if(recordingLoop&&!oldCount){const away=metres(points[0],recordingLoop.start);loopStartMessage='Recording starts at your actual GPS position. Join the planned route when convenient.';}
     if(navigationState)for(let i=oldCount;i<points.length;i++){
       const p=points[i];if(p.break)navigationState.last=null;
       // Update the route cue silently for points accumulated while the UI was
       // hidden. Do not speak stale turn instructions when unlocking the phone.
       try{if(i===points.length-1&&Date.now()-p.time<12000)navigationGPS(p,10);else updateLoopNavigation(navigationState,p,10,voicePrefs.turnLead)}catch(e){}
     }
-    try{drawActiveTrack(points.at(-1));if(changed&&activeLine?.getBounds().isValid())map.fitBounds(activeLine.getBounds(),{padding:[24,24],maxZoom:17})}catch(e){console.warn('Native GPS saved; map update unavailable',e)}
+    try{drawActiveTrack(points.at(-1));if(changed&&!walkActive()&&activeLine?.getBounds().isValid())map.fitBounds(activeLine.getBounds(),{padding:[24,24],maxZoom:17})}catch(e){console.warn('Native GPS saved; map update unavailable',e)}
    }
    if(changed||wasPaused!==paused||wasStarting!==startingDraft||wasFinishing!==finishingDraft)gpsControls();
+   if(state.running&&nativeOpenedWalk!==s.id){nativeOpenedWalk=s.id;enterWalkingMap()}
    gpsStats();renderNavigationCue();renderDraftStatus();
    status('gpsStatus',state.running?'Recording on Android · '+(state.message||'GPS active')+(state.notifications?' · safe to lock the phone':' · allow notifications to see recording status'):state.starting?'Starting native GPS. Wait for the recording notification.':'Recording interrupted · '+(state.message||'Tap Resume or Finish & save.'),!state.running&&!state.starting);
    if(state.running)voiceTick();
@@ -4879,10 +5152,10 @@ function setupNativeUI(){
  $('gpsStatus').textContent='Ready. Start a walk or run; you can lock your phone after GPS begins.';
  $('nativeNote').hidden=false;
  $('nativeRestoreNote').hidden=false;
- $('startBtn').onclick=()=>startNativeActivity();
+ $('startBtn').onclick=()=>startNativeActivity(joinablePlan());
  $('startLoop').onclick=()=>{if(plan)startNativeActivity(plan)};
  $('recordLoopStart').onclick=()=>{if(plan)startNativeActivity(plan)};
- $('pauseBtn').onclick=nativeResume;
+ $('pauseBtn').onclick=nativePauseToggle;
  $('stopBtn').onclick=nativeFinish;
  window.streetTrackerNativeRefresh=()=>{nativePoll();scheduleDeviceSync(500)};
 }
@@ -4898,7 +5171,7 @@ async function nativeDownload(name,data,mime){
  }catch(e){nativeBridge.cancelDownload(token);alert('File save failed. Your history is unchanged. '+e.message)}
 }
 
-// StreetTracker device sync, protocol 1. Only encrypted activity payloads leave the device.
+// StreetTracker device sync, protocol 1. Encrypted activity payloads keep the original protocol; routes use a separate namespace.
 const SYNC_PREF='streettracker.deviceSync.v1';
 const SYNC_MAX_PAYLOAD=1500000, SYNC_BATCH=8;
 const syncEncoder=new TextEncoder(),syncDecoder=new TextDecoder();
@@ -4941,6 +5214,7 @@ function syncControls(){
  for(const id of ['deviceSyncUrl','deviceSyncCode','deviceSyncGenerate','deviceSyncConnect'])$(id).disabled=!!c;
  $('deviceSyncNow').disabled=!c||deviceSyncRunning||!ready;
  $('deviceSyncDisconnect').disabled=!c;
+ $('syncSavedRoutes').disabled=!c||deviceSyncRunning||!ready||!savedRouteStoreReady;
 }
 function syncRemember(){
  try{if(deviceSyncConfig?.remember){const {url,code,auto,remember}=deviceSyncConfig;localStorage.setItem(SYNC_PREF,JSON.stringify({url,code,auto,remember}))}else localStorage.removeItem(SYNC_PREF)}catch(e){syncMessage('Sync is available for this session; settings could not be saved.',true)}
@@ -4959,13 +5233,22 @@ async function syncRequest(c,path,data){
  const controller=new AbortController();deviceSyncController=controller;const timeout=setTimeout(()=>controller.abort(),45000);
  try{
   let r;try{r=await fetch(c.url+path,{method:data?'POST':'GET',headers:{Authorization:'Bearer '+c.keys.token,...(data?{'Content-Type':'application/json'}:{})},body:data?JSON.stringify(data):undefined,credentials:'omit',cache:'no-store',redirect:'error',signal:controller.signal})}catch(e){throw Error('Cannot reach device sync. Your walks are saved locally; syncing will retry.')}
-  if(!r.ok)throw Error(({401:'Pairing rejected. Recheck the Worker server token and pairing code.',403:'Sync request was blocked.',503:'Worker setup incomplete: check DB binding and SYNC_TOKEN.',413:'A sync batch is too large.'})[r.status]||'Sync service unavailable ('+r.status+'). Your walks remain saved locally.');
+  if(!r.ok){const err=Error(({401:'Pairing rejected. Recheck the Worker server token and pairing code.',403:'Sync request was blocked.',503:'Worker setup incomplete: check DB binding and SYNC_TOKEN.',413:'A sync batch is too large.'})[r.status]||'Sync service unavailable ('+r.status+'). Your walks remain saved locally.');err.status=r.status;throw err}
   return await r.json();
  }finally{clearTimeout(timeout);if(deviceSyncController===controller)deviceSyncController=null}
 }
-async function runDeviceSync(automatic=false){
+async function runDeviceSync(automatic=false,routesOnly=false){
  const c=deviceSyncConfig;if(!c||deviceSyncRunning)return;
- if(syncBlocked()){if(!automatic)syncMessage('Finish recording, importing or route planning first.');scheduleDeviceSync(8000);return}
+ if(routeSyncBlocked()){if(!automatic)syncMessage('Finish recording or importing first.');scheduleDeviceSync(8000);return}
+ // Saved-route sync may run while a plan is open. The activity refresh still
+ // waits until the planner is closed, so it cannot erase a draft or preview.
+ if(routesOnly||syncBlocked()){
+  deviceSyncRunning=true;syncControls();let ok=false;
+  try{if(!c.keys)c.keys=await syncKeys(c.code);ok=await runSavedRouteSync(c)}
+  catch(e){if(deviceSyncConfig===c)routeSyncStatus(e.message,true)}
+  finally{deviceSyncRunning=false;syncControls();if(deviceSyncConfig===c)scheduleDeviceSync(ok?60000:15000)}
+  return;
+ }
  deviceSyncRunning=true;syncControls();let sent=0,received=0,oversized=0,completed=false;
  const check=()=>{if(deviceSyncConfig!==c)throw Error('Sync disconnected.');if(syncBlocked())throw Error('Sync paused for your current activity. It will resume automatically.')};
  try{
@@ -5008,6 +5291,7 @@ async function runDeviceSync(automatic=false){
   }
   await push();await persist();completed=true;
   if(deviceSyncConfig===c)syncMessage('Synced '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+' · '+sent+' shared, '+received+' received.'+(oversized?' '+oversized+' oversized activit'+(oversized===1?'y remains':'ies remain')+' on this device.':''),!!oversized);
+  if(deviceSyncConfig===c&&!routeSyncBlocked())await runSavedRouteSync(c);
  }catch(e){if(deviceSyncConfig===c)syncMessage(e.message||'Sync interrupted. Local walks are safe.',true)}
  finally{
   deviceSyncRunning=false;syncControls();
@@ -5023,18 +5307,290 @@ function initDeviceSync(){
  $('deviceSyncShow').onchange=()=>code.type=$('deviceSyncShow').checked?'text':'password';
  $('deviceSyncConnect').onclick=async()=>{try{deviceSyncConfig={url:syncUrl($('deviceSyncUrl').value),code:syncCode(code.value),auto:$('deviceSyncAuto').checked,remember:$('deviceSyncRemember').checked};syncRemember();syncControls();await runDeviceSync(false)}catch(e){syncMessage(e.message,true)}};
  $('deviceSyncNow').onclick=()=>runDeviceSync(false);
- $('deviceSyncDisconnect').onclick=()=>{clearTimeout(deviceSyncTimer);deviceSyncConfig=null;deviceSyncController?.abort();syncRemember();code.value='';$('deviceSyncToken').value='';syncControls();syncMessage('Disconnected. Your local walks and the encrypted cloud copy have not been deleted.')};
+ $('deviceSyncDisconnect').onclick=()=>{clearTimeout(deviceSyncTimer);deviceSyncConfig=null;deviceSyncController?.abort();syncRemember();code.value='';$('deviceSyncToken').value='';syncControls();syncMessage('Disconnected. Your local walks and the encrypted cloud copy have not been deleted.');routeSyncStatus('Disconnected. Saved routes remain on each device.')};
  $('deviceSyncRemember').onchange=()=>{if(deviceSyncConfig){deviceSyncConfig.remember=$('deviceSyncRemember').checked;syncRemember()}};
  $('deviceSyncAuto').onchange=()=>{if(deviceSyncConfig){deviceSyncConfig.auto=$('deviceSyncAuto').checked;syncRemember();if(deviceSyncConfig.auto)scheduleDeviceSync(500);else clearTimeout(deviceSyncTimer)}};
  try{const p=JSON.parse(localStorage.getItem(SYNC_PREF)||'null');if(p){deviceSyncConfig={url:syncUrl(p.url),code:syncCode(p.code),auto:p.auto!==false,remember:true};$('deviceSyncUrl').value=deviceSyncConfig.url;code.value=deviceSyncConfig.code;$('deviceSyncAuto').checked=deviceSyncConfig.auto;scheduleDeviceSync(1500)}}catch(e){syncMessage('Saved pairing could not be read. Connect again.',true)}
- syncControls();
+ syncControls();if(!deviceSyncConfig)routeSyncStatus('Connect device sync to share saved routes.');
  for(const event of ['online','pageshow'])window.addEventListener(event,()=>scheduleDeviceSync(500));
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleDeviceSync(500)});
  setInterval(()=>{if(deviceSyncNeedsRefresh&&!deviceSyncRunning&&!syncBlocked()){deviceSyncNeedsRefresh=false;refresh(false).catch(()=>{deviceSyncNeedsRefresh=true})}},5000);
 }
 
-document.querySelector('.version').textContent=NATIVE_APP?'Android 0.28':'iPad / Web 0.28';
-if(!NATIVE_APP)$('recordPlatformNote').textContent='Keep StreetTracker open and the iPad screen awake for web GPS recording. The Android app can continue recording while locked. Saved walks and runs can sync between devices.';
+
+// Route payloads have their own table, HMAC domain and AES-GCM AAD.
+// An older app never sees route rows through the unchanged activity index.
+const ROUTE_SYNC_PREFIX='StreetTracker-device-route-sync-v1:';
+function routeSyncBlocked(){return !ready||busy||recording||garminRunning||roadUpdateBusy||document.hidden}
+async function routeRemoteID(localId,keys){
+ if(!/^route-[a-f0-9]{64}$/.test(localId))throw Error('Invalid local route ID');
+ return syncHex(await crypto.subtle.sign('HMAC',keys.hmac,syncBytes(ROUTE_SYNC_PREFIX+localId.slice(6))));
+}
+async function encryptSavedRoute(raw,id,keys){
+ const route=canonicalSavedRoute(raw);if(!route)throw Error('Invalid saved route');
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:syncBytes(ROUTE_SYNC_PREFIX+id)},keys.aes,syncBytes(JSON.stringify(route)));
+ return 'v1.'+syncB64(iv)+'.'+syncB64(new Uint8Array(encrypted));
+}
+async function decryptSavedRoute(item,keys){
+ if(!item||!/^[a-f0-9]{64}$/.test(item.id)||typeof item.payload!=='string'||item.payload.length>SYNC_MAX_PAYLOAD||!/^v1\.[A-Za-z0-9_-]{16}\.[A-Za-z0-9_-]+$/.test(item.payload))throw Error('Invalid encrypted saved route.');
+ try{
+  const [,iv,ciphertext]=item.payload.split('.');
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:syncUnb64(iv),additionalData:syncBytes(ROUTE_SYNC_PREFIX+item.id)},keys.aes,syncUnb64(ciphertext));
+  const r=await routeRecord(JSON.parse(syncDecoder.decode(plain)));
+  if(!r||r.version!==2||await routeRemoteID(r.id,keys)!==item.id)throw Error('Route integrity check failed');
+  return r;
+ }catch(e){throw Error('An encrypted saved route could not be verified. Your local routes are safe.')}
+}
+async function runSavedRouteSync(c){
+ if(!savedRouteStoreReady){routeSyncStatus('Saved route storage is unavailable; activities can still sync.',true);return false}
+ const check=()=>{if(deviceSyncConfig!==c)throw Error('Sync disconnected.');if(routeSyncBlocked())throw Error('Saved route sync paused for your current activity.')};
+ try{
+  check();routeSyncStatus('Checking saved routes…');
+  // Check the route endpoint before attempting any migration; old Workers remain usable.
+  const remote=new Set();let cursor=null;
+  do{
+   check();const page=await syncRequest(c,'/v1/routes/index'+(cursor?'?after='+cursor:''));
+   if(!Array.isArray(page.ids)||page.ids.some(x=>!/^[a-f0-9]{64}$/.test(x))||page.next&&(!/^[a-f0-9]{64}$/.test(page.next)||page.next===cursor))throw Error('Invalid saved route index.');
+   for(const id of page.ids)remote.add(id);cursor=page.next;
+  }while(cursor);
+  c.verified=true;syncRemember();
+  await upgradeLegacySavedRoutes(check);check();
+  // Refresh from storage in case another tab saved or removed a route.
+  const entries=await allStore('meta');
+  const localRoutes=entries.filter(x=>x.id.startsWith(SAVED_ROUTE_PREFIX)&&x.route?.version===2).map(x=>x.route);
+  const hidden=entries.filter(x=>x.id.startsWith(SAVED_ROUTE_HIDDEN+'route-')).map(x=>x.id.slice(SAVED_ROUTE_HIDDEN.length));
+  const local=new Map(),ignored=new Set();
+  for(const r of localRoutes){check();local.set(await routeRemoteID(r.id,c.keys),r)}
+  for(const id of hidden)ignored.add(await routeRemoteID(id,c.keys));
+  const missing=[...remote].filter(id=>!local.has(id)&&!ignored.has(id));
+  let received=0,shared=0,oversized=0;
+  for(let i=0;i<missing.length;i+=SYNC_BATCH){
+   check();const ids=missing.slice(i,i+SYNC_BATCH),result=await syncRequest(c,'/v1/routes/pull',{ids});
+   check();if(!Array.isArray(result.items)||result.items.length!==ids.length||new Set(result.items.map(x=>x.id)).size!==ids.length||result.items.some(x=>!ids.includes(x.id)))throw Error('Saved route server returned an incomplete batch.');
+   const routes=[];for(const item of result.items)routes.push(await decryptSavedRoute(item,c.keys));check();
+   received+=await storeSavedRoutes(routes);
+  }
+  let pending=[],size=0;
+  async function push(){
+   if(!pending.length)return;check();const ids=pending.map(x=>x.id),r=await syncRequest(c,'/v1/routes/push',{items:pending});
+   check();if(!Array.isArray(r.accepted)||ids.some(id=>!r.accepted.includes(id)))throw Error('Server did not confirm saved routes.');
+   shared+=ids.length;pending=[];size=0;
+  }
+  for(const [id,r] of local){
+   check();if(remote.has(id)||ignored.has(id))continue;
+   const payload=await encryptSavedRoute(r,id,c.keys);if(payload.length>SYNC_MAX_PAYLOAD){oversized++;continue}
+   if(pending.length>=SYNC_BATCH||size+payload.length>4000000)await push();
+   pending.push({id,payload});size+=payload.length;
+  }
+  await push();check();
+  const older=savedRoutes.filter(x=>x.version!==2).length;
+  routeSyncStatus('Saved routes synced · '+shared+' shared, '+received+' received.'+(older?' '+older+' older waypoint-only route(s) need their suburb loaded to migrate.':'')+(oversized?' '+oversized+' oversized route(s) remain local.':''),!!(older||oversized));
+  return true;
+ }catch(e){
+  if(deviceSyncConfig===c)routeSyncStatus(e.status===404?'Saved routes need the V0.30 sync Worker update. Your activity sync still works.':(e.message||'Saved route sync interrupted. Saved routes remain local.'),true);
+  return false;
+ }
+}
+
+document.querySelector('.version').textContent=NATIVE_APP?'Android 0.30':'iPad / Web 0.30';
+if(!NATIVE_APP)$('recordPlatformNote').textContent='Keep StreetTracker open and the iPad screen awake for web GPS recording. The Android app can continue recording while locked. Saved walks, runs and planned routes can sync between devices.';
+// Dedicated live walking camera, independent from the lifetime map's Leaflet view.
+// GPS, coverage, and route planning remain owned by the existing recorder and matching code.
+const WALK_VIEWS=['north','heading','3d'];
+const WALK_VIEW_LABELS={north:'North up',heading:'Heading up','3d':'3D follow'};
+let walkingView='heading',walkGL=null,walkGLReady=false,walkGLTimer=null,walkGLKey='',walkGLFailed=false,walkBearing=0,walkBearingPoint=null,walkHasBearing=false,walkLiveRevision=0,walkLastRoads=null,walkLastPlan=null,walkLastLive='',walkLastTrack=-1,walkLastRadius='',walkLastAppearance='',walkZoom=17,walkWasActive=false;
+try{const v=localStorage.getItem('streettracker.walkingView');if(WALK_VIEWS.includes(v))walkingView=v}catch(e){}
+$('walkingView').value=walkingView;
+function walkNote(message=''){$('walkCameraNotice').hidden=!message;$('walkCameraNotice').textContent=message}
+function walkActive(){return !!(recording&&mapExpanded&&map)}
+function walkPointBearing(from,to){
+ const a=from.lat*RAD,b=to.lat*RAD,dl=(to.lng-from.lng)*RAD;
+ return (Math.atan2(Math.sin(dl)*Math.cos(b),Math.cos(a)*Math.sin(b)-Math.sin(a)*Math.cos(b)*Math.cos(dl))/RAD+360)%360;
+}
+function walkHeading(p){
+ if(!goodPoint(p))return;
+ if(p.break||!walkBearingPoint){walkBearingPoint=p;return}
+ if(metres(walkBearingPoint,p)<7)return;
+ const next=walkPointBearing(walkBearingPoint,p);
+ // Shortest-angle smoothing avoids 359° -> 0° swings and stationary GPS jitter.
+ const change=((next-walkBearing+540)%360)-180;walkBearing=walkHasBearing?(walkBearing+change*.65+360)%360:next;walkHasBearing=true;walkBearingPoint=p;
+}
+function walkFC(features=[]){return {type:'FeatureCollection',features}}
+function walkFeature(type,coordinates,properties={}){return {type:'Feature',geometry:{type,coordinates},properties}}
+function walkLine(latlngs){return latlngs.map(p=>Array.isArray(p)?[p[1],p[0]]:[p.lng,p.lat])}
+function walkLines(lines){return walkFC(lines.filter(l=>l.length>1).map(l=>walkFeature('LineString',walkLine(l))))}
+function walkRadiusGeometry(p,r){
+ const ring=[];for(let i=0;i<=64;i++){const a=i/64*2*Math.PI;ring.push([p.lng+Math.sin(a)*r/(R*RAD*Math.cos(p.lat*RAD)),p.lat+Math.cos(a)*r/(R*RAD)])}
+ return walkFC([walkFeature('Polygon',[ring])]);
+}
+function walkRouteCoords(){
+ // The navigation sequence is rotated when joining a closed loop away from the
+ // marked start. Only presentation and guidance change, never stored GPS.
+ if(navigationState?.started&&navigationState.joinedRoute){
+  const r=navigationState.route;const xy=[r.segments[0].a,...r.segments.map(e=>e.b)];
+  return xy.map(p=>[r.origin.lng+p[0]/r.sx,r.origin.lat+p[1]/r.sy]);
+ }
+ return (recordingLoop?.points||[]).map(p=>[p.lng,p.lat]);
+}
+function walkLeafletJoinPreview(){
+ if(!navigationState?.joinedRoute||!planLayer||!plannedRouteDisplay)return;
+ const r=navigationState.route;if(walkLastLeafletRoute===r)return;
+ walkLastLeafletRoute=r;
+ const pts=walkRouteCoords().map(p=>({lat:p[1],lng:p[0]}));
+ planLayer.removeLayer(plannedRouteDisplay);
+ plannedRouteDisplay=createPlannedRouteLayer(pts,routeAppearance).addTo(planLayer);
+ plannedRouteStart?.setLatLng([pts[0].lat,pts[0].lng]);
+}
+let walkLastLeafletRoute=null;
+function walkSource(g,id,fc){const src=g.getSource(id);if(src)src.setData(fc)}
+function walkGLStyle(){
+ // The vector style already shipped in V28 has a public OSM building source.
+ // Detailed/satellite mode remains available through the original north-up map.
+ const style=JSON.parse(JSON.stringify(CLEAN_MAP_STYLE));
+ style.sources.openmaptiles.attribution=CLEAN_ATTR;
+ const buildings={id:'walk-buildings-3d',type:'fill-extrusion',source:'openmaptiles','source-layer':'building',minzoom:15,layout:{visibility:walkingView==='3d'?'visible':'none'},paint:{
+  'fill-extrusion-color':'#d3cec5','fill-extrusion-opacity':.72,
+  'fill-extrusion-height':['to-number',['coalesce',['get','render_height'],['get','height'],6],6],
+  'fill-extrusion-base':['to-number',['coalesce',['get','render_min_height'],0],0]
+ }};
+ const labelIndex=style.layers.findIndex(l=>l.type==='symbol');style.layers.splice(labelIndex<0?style.layers.length:labelIndex,0,buildings);
+ const add=(id,metrics=false)=>style.sources[id]={type:'geojson',data:walkFC(),lineMetrics:metrics};
+ for(const id of ['walk-road','walk-route','walk-matched','walk-track','walk-radius','walk-gps'])add(id,id==='walk-route');
+ const line=(id,source,paint,filter)=>({id,type:'line',source,layout:{'line-cap':'round','line-join':'round'},paint,...(filter?{filter}:{})});
+ style.layers.push(line('walk-todo','walk-road',{'line-color':'#cb5555','line-width':3,'line-opacity':.8},['==',['get','done'],false]),line('walk-done','walk-road',{'line-color':'#167c55','line-width':4.5,'line-opacity':.95},['==',['get','done'],true]));
+ style.layers.push(line('walk-route-border','walk-route',{'line-color':'#fff','line-width':8,'line-opacity':.93}),line('walk-route-line','walk-route',{'line-color':'#176fbd','line-width':5.5}));
+ style.layers.push(line('walk-live-green','walk-matched',{'line-color':'#168052','line-width':6,'line-opacity':.98}),line('walk-live-purple','walk-track',{'line-color':'#803cb9','line-width':3,'line-opacity':1}));
+ style.layers.push({id:'walk-radius-fill',type:'fill',source:'walk-radius',paint:{'fill-color':'#34b887','fill-opacity':.14}},line('walk-radius-border','walk-radius',{'line-color':'#218c69','line-width':1.5,'line-dasharray':[3,3]}));
+ style.layers.push({id:'walk-position',type:'circle',source:'walk-gps',paint:{'circle-radius':7,'circle-color':'#803cb9','circle-stroke-color':'#fff','circle-stroke-width':2.5,'circle-pitch-alignment':'viewport'}});
+ return style;
+}
+function addWalkArrows(g){
+ const canvas=document.createElement('canvas');canvas.width=24;canvas.height=24;const c=canvas.getContext('2d');
+ c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(8,5);c.lineTo(16,12);c.lineTo(8,19);c.strokeStyle='#173b61';c.lineWidth=5;c.stroke();c.strokeStyle='white';c.lineWidth=2.8;c.stroke();
+ g.addImage('walk-chevron',c.getImageData(0,0,24,24),{pixelRatio:2});
+ g.addLayer({id:'walk-arrows',type:'symbol',source:'walk-route',layout:{'symbol-placement':'line','symbol-spacing':58,'icon-image':'walk-chevron','icon-rotation-alignment':'map','icon-pitch-alignment':'map','icon-keep-upright':false,'icon-allow-overlap':true}},'walk-live-green');
+}
+function syncWalkGL(){
+ const g=walkGL;if(!g||!walkGLReady||!walkActive())return;
+ if(walkLastRoads!==roadVisuals){
+  walkLastRoads=roadVisuals;
+  const features=[];for(const item of roadVisuals){const f=item.layer.toGeoJSON();if(f?.geometry){f.properties={done:!!item.done};features.push(f)}}
+  walkSource(g,'walk-road',walkFC(features));
+ }
+ const routeKey=navigationState?.joinedRoute?navigationState.route:recordingLoop;
+ if(walkLastPlan!==routeKey){walkLastPlan=routeKey;const coords=walkRouteCoords();walkSource(g,'walk-route',coords.length>1?walkFC([walkFeature('LineString',coords)]):walkFC())}
+ const appearance=routeAppearance;
+ if(walkLastAppearance!==appearance){
+  walkLastAppearance=appearance;
+  g.setPaintProperty('walk-route-line','line-gradient',appearance==='arrows'?null:['interpolate',['linear'],['line-progress'],0,'#12b8d2',.25,'#0094d4',.5,'#1767d5',.75,'#3649ae',1,'#41237d']);
+  if(g.getLayer('walk-arrows'))g.setLayoutProperty('walk-arrows','visibility',appearance==='gradient'?'none':'visible');
+ }
+ // Count, revision and current layer identity avoid resending large histories on each timer tick.
+ const liveKey=[walkLiveRevision,liveLastCount,liveLastRevision,liveCoverageOn,liveResults.length,liveRoadLine?._leaflet_id,liveRoadLine?.getLatLngs()?.length].join('|');
+ if(walkLastLive!==liveKey){walkLastLive=liveKey;walkSource(g,'walk-matched',liveCoverageOn&&liveRoadLine?walkFC([liveRoadLine.toGeoJSON()]):walkFC())}
+ if(walkLastTrack!==points.length){walkLastTrack=points.length;walkSource(g,'walk-track',walkLines(splitPaths(points)))}
+ const p=points.at(-1),radius=liveRadiusMetres(coverageTolerance);
+ const radKey=p?[p.lat,p.lng,radius,liveRadiusOn].join('|'):'';
+ if(walkLastRadius!==radKey){walkLastRadius=radKey;walkSource(g,'walk-radius',p&&liveRadiusOn?walkRadiusGeometry(p,radius):walkFC());walkSource(g,'walk-gps',p?walkFC([walkFeature('Point',[p.lng,p.lat])]):walkFC())}
+ const pitch=walkingView==='3d'?48:0,bearing=walkingView==='north'?0:walkBearing;
+ const buildingVisibility=walkingView==='3d'?'visible':'none';if(g.getLayoutProperty('walk-buildings-3d','visibility')!==buildingVisibility)g.setLayoutProperty('walk-buildings-3d','visibility',buildingVisibility);
+ const c=g.getCenter();if(p&&(Math.abs(c.lat-p.lat)>1e-7||Math.abs(c.lng-p.lng)>1e-7||Math.abs(g.getZoom()-(walkZoom-1))>.001||Math.abs(g.getBearing()-bearing)>.01||g.getPitch()!==pitch))g.jumpTo({center:[p.lng,p.lat],zoom:walkZoom-1,bearing,pitch});
+ else if(!p)g.jumpTo({bearing,pitch});
+ $('walkCompass').style.transform='rotate('+(-bearing)+'deg)';
+}
+function removeWalkGL(){
+ clearTimeout(walkGLTimer);walkGLTimer=null;walkGLReady=false;
+ if(walkGL){const g=walkGL;walkGL=null;try{g.remove()}catch(e){}}
+ $('walkGL').hidden=true;$('map').style.visibility='';
+ walkLastRoads=null;walkLastPlan=undefined;walkLastLive='';walkLastTrack=-1;walkLastRadius='';walkLastAppearance='';
+}
+function fallbackWalkGL(message){
+ removeWalkGL();walkGLFailed=true;if(map&&simpleMode==='simple')setBaseStyle('simple',true);walkNote(message||'3D map unavailable · North up is active.');
+ $('walkViewButton').textContent='North up';
+}
+function ensureWalkCamera(){
+ if(!walkActive()){removeWalkGL();return}
+ const wantsGL=walkingView!=='north'&&simpleMode!=='satellite';
+ if(!wantsGL){
+  if(walkGL)removeWalkGL();
+  $('walkViewButton').textContent=simpleMode==='satellite'?'North up · satellite':WALK_VIEW_LABELS.north;
+  if(simpleMode==='satellite'&&walkingView!=='north')walkNote('Satellite uses north-up view.');else walkNote('');
+  $('walkCompass').style.transform='';return;
+ }
+ if(walkGLFailed)return;
+ if(walkGL)return
+ if(!globalThis.maplibregl){fallbackWalkGL('Rotating map unavailable · North up is active.');return}
+ try{
+  // Release V28's spare MapLibre WebGL context while the dedicated renderer is active.
+  // Leaflet remains ready behind it as a north-up fallback.
+  removeClean();if(!map.hasLayer(baseTiles))baseTiles.addTo(map);
+  const center=points.at(-1)||map.getCenter();$('walkGL').classList.remove('walk-ready');$('walkGL').hidden=false;
+  const g=new maplibregl.Map({container:$('walkGL'),style:walkGLStyle(),center:[center.lng,center.lat],zoom:walkZoom-1,bearing:walkBearing,pitch:walkingView==='3d'?48:0,interactive:false,attributionControl:{compact:true},renderWorldCopies:false,fadeDuration:0});
+  walkGL=g;walkGLReady=false;$('walkGL').classList.remove('walk-ready');walkNote('Loading '+WALK_VIEW_LABELS[walkingView]+'…');
+  let failures=0;
+  g.on('error',e=>{if(g!==walkGL)return;if(!walkGLReady&&++failures>=5)fallbackWalkGL('Map data unavailable · North up is active.');else console.warn('Walking map tile:',e.error?.message)});
+  g.once('load',()=>{if(g!==walkGL)return;try{addWalkArrows(g);walkGLReady=true;clearTimeout(walkGLTimer);syncWalkGL();$('walkGL').classList.add('walk-ready');$('map').style.visibility='hidden';$('walkViewButton').textContent=WALK_VIEW_LABELS[walkingView];walkNote('')}catch(e){console.warn(e);fallbackWalkGL('Rotating map unavailable · North up is active.')}});
+  walkGLTimer=setTimeout(()=>{if(g===walkGL&&!walkGLReady)fallbackWalkGL('Map did not load · North up is active.')},16000);
+ }catch(e){console.warn(e);fallbackWalkGL()}
+}
+function chooseWalkView(value){
+ if(!WALK_VIEWS.includes(value))return;
+ walkingView=value;walkGLFailed=false;walkNote('');$('walkingView').value=value;
+ try{localStorage.setItem('streettracker.walkingView',value)}catch(e){}
+ $('walkViewButton').textContent=WALK_VIEW_LABELS[value];
+ if(value==='north'){removeWalkGL();if(simpleMode==='simple')setBaseStyle('simple',true)}
+ ensureWalkCamera();followWalkPosition(points.at(-1),false);
+}
+function followWalkPosition(p,heading=true){
+ if(!walkActive()||!goodPoint(p))return;
+ if(heading)walkHeading(p);
+ if(!walkGLReady)map.setView([p.lat,p.lng],walkZoom,{animate:false});
+ if(walkGLReady)syncWalkGL();
+}
+function walkZoomBy(d){walkZoom=Math.min(19,Math.max(13,walkZoom+d));followWalkPosition(points.at(-1),false);if(!points.length){map.setZoom(walkZoom);if(walkGL)walkGL.setZoom(walkZoom-1)}}
+function renderWalkHUD(){
+ const active=walkActive();document.body.classList.toggle('walking-map',active);$('walkHUD').hidden=!active;
+ if(!active){if(walkWasActive)leaveWalkingMap();return}
+ if(!walkWasActive){walkWasActive=true;walkZoom=Math.max(17,Math.min(19,map.getZoom()));walkGLFailed=false;walkBearingPoint=null;walkBearing=0;walkHasBearing=false;map.dragging.disable();map.doubleClickZoom.disable();map.touchZoom.disable();map.scrollWheelZoom.disable();$('walkViewButton').textContent=WALK_VIEW_LABELS[walkingView];followWalkPosition(points.at(-1),false)}
+ const p=points.at(-1);if(p&&!walkBearingPoint)walkBearingPoint=p;
+ const time=fmtTime(elapsed());$('walkTime').textContent=time.startsWith('00:')?time.slice(3):time;$('walkDistance').textContent=(totalMetres/1000).toFixed(2)+' km';
+ const value=$('liveMapCoverage').textContent.match(/([\d.]+) km new roads/);$('walkNew').textContent=value?(value[1]+' km'):'—';
+ $('walkStatusText').textContent=paused?'Paused':startingDraft?'Starting GPS':!p?'Waiting for GPS':finishingDraft?'Saving…':'';
+ const n=navigationState;const cue=$('walkCue');cue.hidden=!n||paused;
+ if(n&&!paused){$('walkCueText').textContent=n.offRoute?'Rejoin planned route':n.nextText||'Follow planned route';$('walkCueDistance').textContent=n.offRoute||n.distance==null?'':n.distance>=1000?(n.distance/1000).toFixed(1)+' km':Math.round(n.distance)+' m'}
+ const support=!NATIVE_APP||typeof nativeBridge?.pause==='function';
+ $('walkPause').hidden=paused;$('walkPause').disabled=startingDraft||finishingDraft;
+ $('walkPause').textContent=support?'Ⅱ':'■';$('walkPause').setAttribute('aria-label',support?'Pause recording':'Finish recording');$('walkPauseLabel').textContent=support?'Pause':'Finish';$('walkPauseLabel').hidden=paused;
+ $('walkPauseLabel').hidden=paused;$('walkHUD').dataset.paused=String(paused);$('walkPausedActions').hidden=!paused;$('walkResume').disabled=startingDraft||finishingDraft;$('walkFinish').disabled=startingDraft||finishingDraft;
+ walkLeafletJoinPreview();ensureWalkCamera();if(walkGLReady)syncWalkGL();else if(p&&metres(map.getCenter(),p)>.5)followWalkPosition(p,false);
+}
+function enterWalkingMap(){
+ if(!recording||!map)return;goView('map',false);mapMode('both');pendingMapFit=null;setMapExpanded(true);renderWalkHUD();followWalkPosition(points.at(-1),false);queueLiveCoverage();
+}
+function leaveWalkingMap(){
+ if(map){map.dragging.enable();map.doubleClickZoom.enable();map.touchZoom.enable();map.scrollWheelZoom.enable()}
+ removeWalkGL();walkWasActive=false;document.body.classList.remove('walking-map');$('walkHUD').hidden=true;if(map&&simpleMode==='simple')setBaseStyle('simple',true);
+}
+$('walkViewButton').onclick=()=>{chooseWalkView(WALK_VIEWS[(WALK_VIEWS.indexOf(walkingView)+1)%WALK_VIEWS.length])};
+$('walkingView').onchange=()=>chooseWalkView($('walkingView').value);
+$('walkSettings').onclick=()=>openSettings('walkingMapSettings');
+$('walkExit').onclick=()=>{setMapExpanded(false);goView('record',false)};
+$('walkPlus').onclick=()=>walkZoomBy(1);$('walkMinus').onclick=()=>walkZoomBy(-1);
+$('walkPause').onclick=()=>{
+ if(!recording||paused||finishingDraft||startingDraft)return;
+ if(NATIVE_APP){if(typeof nativeBridge.pause==='function')nativePause();else nativeFinish()}
+ else{resumeWhenVisible=false;pauseGPS();status('gpsStatus','Paused. Your recording has been kept.')}
+};
+$('walkResume').onclick=()=>NATIVE_APP?nativeResume():resumeGPS();
+$('walkFinish').onclick=()=>$('stopBtn').click();
+function nativePause(){
+ if(!NATIVE_APP||!recording||paused||startingDraft||finishingDraft||typeof nativeBridge.pause!=='function')return;
+ try{nativeBridge.pause();setTimeout(()=>nativePoll(),250)}catch(e){status('gpsStatus','Could not pause. GPS recording remains active.',true)}
+}
+function nativePauseToggle(){if(paused)nativeResume();else nativePause()}
+window.addEventListener('resize',()=>{if(walkGL)walkGL.resize();if(walkActive())followWalkPosition(points.at(-1),false)});
+
 setupNativeUI();
 init();
 if(!NATIVE_APP&&'serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('Offline cache:',e));
