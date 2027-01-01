@@ -864,10 +864,21 @@ body.map-expanded #mapPanel>.manual-toolbar:not([hidden])~.nav-cue:not([hidden])
 @media(max-width:819px){.settings-cog{width:36px;height:36px;min-height:36px;min-width:36px;font-size:23px}.header-right{gap:5px}.brand h1{font-size:clamp(16px,4.8vw,20px)}.stat{min-width:0}.stat b{font-size:clamp(14px,5.15vw,22px);white-space:normal;overflow-wrap:anywhere}.stat span{white-space:normal}.settings-content{padding-inline:12px}.settings-head{padding:12px}.settings-section>.road-scope{font-size:13px}}
 @media(max-width:390px){.brand img{width:28px;height:28px}.brand{gap:5px}.version{font-size:9px;padding:4px 5px}.settings-cog{width:34px;height:34px;min-width:34px;min-height:34px}#mapFullscreenTools button{font-size:11px;padding:6px 7px}body.map-expanded #mapPanel>.legend{gap:4px 8px;font-size:10px}}
 @media(max-height:450px){body.map-expanded #mapPanel>.manual-toolbar:not([hidden]){bottom:calc(65px + env(safe-area-inset-bottom,0px));max-height:55%}body.map-expanded #mapPanel>.legend{bottom:calc(31px + env(safe-area-inset-bottom,0px))}}
+/* v0.24 route appearance */
+.route-appearance-preview{display:flex;align-items:center;gap:9px;margin:12px 0 7px;color:#526775;font-size:12px}
+.route-appearance-preview .route-swatch{height:12px;border-radius:6px;flex:1;display:flex;justify-content:space-around;align-items:center;background:linear-gradient(90deg,#12b8d2,#0094d4,#1767d5,#3649ae,#41237d);color:white}
+.route-swatch b{font-size:15px;line-height:1;text-shadow:0 1px 2px #173b61;font-weight:800}
+.route-appearance-preview[data-appearance="arrows"] .route-swatch{background:#176fbd}
+.route-appearance-preview[data-appearance="gradient"] .route-swatch b{visibility:hidden}
+#planLegend .dot.plan{display:inline-block;width:29px;height:8px;border-radius:4px;background:linear-gradient(90deg,#12b8d2,#0094d4,#1767d5,#3649ae,#41237d);position:relative}
+#planLegend[data-appearance="arrows"] .dot.plan{background:#176fbd}
+#planLegend:not([data-appearance="gradient"]) .dot.plan::after{content:'›';color:white;font-weight:800;font-size:13px;line-height:7px;position:absolute;left:9px;top:-1px}
+#planLegendText{white-space:nowrap}
+.planned-route-canvas{pointer-events:none!important}
 </style>
 </head>
 <body data-view="map">
-<header><div class="inner"><div class="brand"><img src="icon-192.png" alt=""><h1>StreetTracker</h1></div><div class="header-right"><button id="installBtn" class="install" hidden>Install</button><span class="version">Android 0.23</span><button type="button" id="settingsButton" class="settings-cog" title="Settings" aria-label="Settings">⚙</button></div></div></header>
+<header><div class="inner"><div class="brand"><img src="icon-192.png" alt=""><h1>StreetTracker</h1></div><div class="header-right"><button id="installBtn" class="install" hidden>Install</button><span class="version">Android 0.24</span><button type="button" id="settingsButton" class="settings-cog" title="Settings" aria-label="Settings">⚙</button></div></div></header>
 <main>
 <div class="desktop-nav" role="group" aria-label="Main views"><button id="desktopMap">Map &amp; activities</button><button id="desktopStats">Statistics &amp; awards</button></div>
 <div class="stats" aria-label="Lifetime activity statistics">
@@ -906,7 +917,7 @@ body.map-expanded #mapPanel>.manual-toolbar:not([hidden])~.nav-cue:not([hidden])
 <button id="fullPlan" aria-pressed="false" type="button">Plan route</button>
 <button id="fullSettings" class="full-settings" aria-label="Settings" title="Settings" type="button">⚙</button>
 </div>
-<div class="legend"><span><i class="dot route"></i>GPS track</span><span><i class="dot done"></i>Walked road</span><span><i class="dot todo"></i>Unwalked road</span><span id="planLegend" hidden><i class="dot plan"></i>Planned loop</span></div>
+<div class="legend"><span><i class="dot route"></i>GPS track</span><span><i class="dot done"></i>Walked road</span><span><i class="dot todo"></i>Unwalked road</span><span id="planLegend" hidden data-appearance="combined"><i class="dot plan"></i><span id="planLegendText">Start → Finish</span></span></div>
 <div class="map-summary"><p><strong id="mapAreaSummary">No suburb loaded</strong><span class="quiet" id="mapAreaDetail">Load a suburb to see street coverage.</span></p><button id="openCoverage" class="secondary">Street coverage</button></div>
 </section>
 <section class="panel" id="coveragePanel">
@@ -1000,12 +1011,13 @@ body.map-expanded #mapPanel>.manual-toolbar:not([hidden])~.nav-cue:not([hidden])
 <button id="moreBtn" class="secondary section-gap" hidden>Show more</button><p class="hint">Export any activity as GPX. Back up all saves a restorable JSON file. To move your history to another device, import that backup on the other device.</p>
 </section>
 </div></div>
-<p class="foot">StreetTracker 0.23 · Your activity database is stored locally on this device; device sync, if connected, transfers encrypted GPS activities. Suburb searches contact OpenStreetMap services. If connected, Garmin files pass through your private relay to this device. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL).</p>
+<p class="foot">StreetTracker 0.24 · Your activity database is stored locally on this device; device sync, if connected, transfers encrypted GPS activities. Suburb searches contact OpenStreetMap services. If connected, Garmin files pass through your private relay to this device. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL).</p>
 </main>
 <dialog id="settingsDialog" aria-labelledby="settingsTitle">
 <div class="settings-head"><h2 id="settingsTitle">Settings</h2><button id="settingsDone" type="button">Done</button></div>
 <div class="settings-content">
 <section class="settings-section" id="mapSettings"><h3>Map controls</h3><label for="mapStyle">Map detail</label><select id="mapStyle" aria-label="Map detail"><option value="simple">Clean geographic map</option><option value="detailed">Detailed map</option></select><p class="map-style-hint" id="mapStyleHint"></p><div class="road-scope"><label for="roadScope">Road coverage</label><select id="roadScope" aria-label="Road coverage map scope"><option value="selected">Selected suburb</option><option value="all">All saved suburbs</option></select></div><p class="road-scope-status" id="roadScopeStatus" hidden></p><div id="roadNetworkNotice" class="row" style="gap:8px;align-items:center;margin:4px 0" hidden><p id="roadNetworkStatus" class="quiet" style="flex:1;margin:0" role="status"></p><button id="updateRoadNetwork" class="secondary" type="button" style="flex:none">Update roads</button></div></section>
+<section class="settings-section" id="routeAppearanceSettings"><h3>Route appearance</h3><select id="routeAppearance" aria-label="Route appearance"><option value="arrows">Direction arrows</option><option value="gradient">Colour gradient</option><option value="combined" selected>Gradient with direction arrows</option></select><div class="route-appearance-preview" id="routeAppearancePreview" data-appearance="combined" aria-hidden="true"><span>Start</span><span class="route-swatch"><b>›</b><b>›</b><b>›</b><b>›</b><b>›</b></span><span>Finish</span></div><p class="hint" id="routeAppearanceHint">Follow the white arrows from cyan to deep indigo.</p></section>
 <section class="settings-section" id="matchingSettings"><h3>Street coverage</h3><details class="tolerance-panel" id="tolerancePanel"><summary><strong>GPS matching &amp; divided roads</strong><span class="tolerance-value" id="toleranceSummary">25 m</span></summary>
 <p class="quiet">Maximum sideways distance between your GPS track and the mapped road centreline.</p>
 <div class="tolerance-line"><input type="range" min="5" max="50" step="1" value="25" id="matchDistance" aria-label="GPS to road matching distance in metres"><output class="tolerance-value" id="matchDistanceValue" for="matchDistance">25 m</output></div>
@@ -3176,7 +3188,7 @@ function updateLoopNavigation(state,point,accuracy=10,lead=40){
   }
   const offLimit=Math.max(28,Math.min(52,(Number(accuracy)||10)+18));
   if(!best||best.d>offLimit){
-    state.offCount++;if(state.offCount>=2){state.offRoute=true;state.status='Off the planned route · return to the blue line';if(!state.offAnnounced){state.offAnnounced=true;return event('You may be off the planned route. Return to the blue route when safe.',true)}}return null;
+    state.offCount++;if(state.offCount>=2){state.offRoute=true;state.status='Off the planned route · return to the planned route';if(!state.offAnnounced){state.offAnnounced=true;return event('You may be off the planned route. Return to the planned route when safe.',true)}}return null;
   }
   const wasOff=state.offRoute;state.offCount=0;state.offRoute=false;state.offAnnounced=false;
   // Don't allow one poor GPS reading to drag progress forward dramatically.
@@ -3246,7 +3258,7 @@ let saveQueue=Promise.resolve();
 function saveActivities(batch){const task=saveQueue.then(async()=>{let unique=[],skipped=0,ids=new Set(),times=new Map();const key=a=>a.startedAt>0?Math.floor(a.startedAt/120000):-1;function add(a){ids.add(a.id);let k=key(a);if(!times.has(k))times.set(k,[]);times.get(k).push(a)}for(const a of activities)add(a);for(const raw of batch){if(!raw){skipped++;continue}let k=key(raw),candidates=k===-1?(times.get(-1)||[]):[...(times.get(k-1)||[]),...(times.get(k)||[]),...(times.get(k+1)||[])];if(ids.has(raw.id)||candidates.some(a=>duplicate(raw,a))){skipped++;continue}unique.push(raw);add(raw)}if(unique.length){await writeStore('activities',unique);activities.push(...unique);if(!deviceSyncRunning)scheduleDeviceSync(900)}return {added:unique.length,skipped}});saveQueue=task.catch(()=>{});return task}
 function initMap(){if(typeof L==='undefined'){$('map').innerHTML='<div class="map-error">Map unavailable. Imports and history still work.</div>';return}map=L.map('map',{preferCanvas:true,trackResize:false}).setView([-37.8136,144.9631],12);baseTiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);map.attributionControl.addAttribution('&copy; OpenStreetMap contributors');map.createPane('cleanMapPane');map.getPane('cleanMapPane').style.zIndex=201;map.getPane('cleanMapPane').style.pointerEvents='none';$('mapStyle').value=simpleMode;
 const fullscreenControl=L.control({position:'topleft'});fullscreenControl.onAdd=()=>{const shell=L.DomUtil.create('div','leaflet-bar map-face-control');shell.appendChild($('mapFullscreen'));L.DomEvent.disableClickPropagation(shell);L.DomEvent.disableScrollPropagation(shell);return shell};fullscreenControl.addTo(map);
-for(const [name,z] of [['unmatchedPane',405],['matchedPane',415],['planPane',425],['routePane',435],['activePane',445]]){map.createPane(name);map.getPane(name).style.zIndex=z}
+for(const [name,z] of [['unmatchedPane',405],['matchedPane',415],['planAnchorPane',425],['routePane',435],['planRoutePane',438],['planPane',440],['activePane',445]]){map.createPane(name);map.getPane(name).style.zIndex=z}
 roadLayer=L.layerGroup().addTo(map);routeLayer=L.layerGroup().addTo(map);planLayer=L.layerGroup().addTo(map);map.on('zoomend',updateRoadStyle);map.on('moveend zoomend resize',redrawSimpleLabels);map.on('click',e=>{if(manualActive)manualAdd(e.latlng);else if(pickingStart)selectMapStart(e.latlng)});setBaseStyle(simpleMode);watchMapSize();}
 function fitLayer(layer){if(!map||!layer)return;let bounds=L.latLngBounds([]);layer.eachLayer(x=>{if(x.getBounds)bounds.extend(x.getBounds());else if(x.getLatLng)bounds.extend(x.getLatLng())});if(bounds.isValid())map.fitBounds(bounds,{padding:[24,24],maxZoom:17})}
 function gpsRouteStyle(){let z=map?.getZoom()||12;return {color:'#7851b8',weight:z<=11?.85:z<=13?1.1:z<=15?1.55:2.05,opacity:.96,smoothFactor:0}}
@@ -3258,10 +3270,10 @@ function renderHistory(){let all=activities.filter(a=>$('filter').value==='all'|
 async function refresh(fit=false){coverageRevision++;overlaySerial++;coverageCache.clear();if(plan)clearPlan();renderStats();renderHistory();displayRoutes(fit);if(activeArea)await refreshCoverage(false);renderAreaList();if(ready&&!roadUpdateBusy&&areas.some(a=>a.roadNetworkVersion!==ROAD_NETWORK_VERSION))scheduleRoadNetworkUpdate()}
 function setBusy(flag){busy=flag;$('importFiles').disabled=flag||!ready;$('backupBtn').disabled=flag||!ready}
 async function importFiles(files){if(!ready||busy)return;setBusy(true);let added=0,skipped=0,errors=[],seen=0,processed=0;const pending=[];let flush=async()=>{if(pending.length){const batch=pending.splice(0);let r=await saveActivities(batch);added+=r.added;skipped+=r.skipped;}};
-async function process(name,bytes){processed++;let ext=name.toLowerCase().split('.').pop();try{let candidates;if(ext==='fit')candidates=parseFit(bytes);else if(ext==='gpx'||ext==='tcx')candidates=parseXml(new TextDecoder().decode(bytes),ext,name);else if(ext==='json'){let backup=JSON.parse(new TextDecoder().decode(bytes));if(backup.format!=='StreetTrackerBackup'||!Array.isArray(backup.activities))throw Error('Not a StreetTracker backup');candidates=[];if(Array.isArray(backup.savedRoutes)){try{let merged=[...savedRoutes];for(const r of backup.savedRoutes.filter(validSavedRoute))if(!merged.some(x=>x.id===r.id))merged.push(r);merged=merged.slice(0,100);localStorage.setItem('streettracker.savedRoutes',JSON.stringify(merged));savedRoutes=merged;renderSavedRoutes()}catch(e){console.warn('Could not restore saved routes')}}if(['previous','connected','footpath','radius'].includes(backup.settings?.matchingMode)){try{if(localStorage.getItem('streettracker.matchingMode')===null){matchingMode=backup.settings.matchingMode;localStorage.setItem('streettracker.matchingMode',matchingMode);updateToleranceUI()}}catch(e){}}if(backup.settings?.voicePreferences){try{if(localStorage.getItem('streettracker.voice')===null){voicePrefs=voicePreferences(backup.settings.voicePreferences);localStorage.setItem('streettracker.voice',JSON.stringify(voicePrefs));applyVoiceUI()}}catch(e){console.warn('Could not restore voice settings',e)}}if(backup.settings&&Number.isFinite(Number(backup.settings.coverageTolerance))){try{if(localStorage.getItem('streettracker.matchDistance')===null){let t=Math.round(Number(backup.settings.coverageTolerance));if(t>=5&&t<=50){coverageTolerance=t;localStorage.setItem('streettracker.matchDistance',String(t));updateToleranceUI()}}}catch(e){console.warn('Could not restore matching preference',e)}}if(Array.isArray(backup.areas)){let restored=[];for(const a of backup.areas.slice(0,100)){if(!a||typeof a.id!=='string'||typeof a.name!=='string'||!goodPoint(a.center)||!['Polygon','MultiPolygon'].includes(a.geo?.type)||!Array.isArray(a.roads)||!a.roads.length||a.roads.length>300000||areas.some(x=>x.id===a.id))continue;let roads=a.roads.filter(r=>r&&typeof r.name==='string'&&goodPoint(r.a)&&goodPoint(r.b)&&Number.isFinite(r.length)&&r.length>0&&r.length<100);if(roads.length!==a.roads.length)continue;restored.push({...a,roads,lastSummary:null})}if(restored.length){await writeStore('areas',restored);areas.push(...restored)}}for(const raw of backup.activities){try{let a=normalize(raw);if(a)candidates.push(a);else skipped++}catch(e){skipped++;errors.push('Backup activity: '+e.message)}}}else {skipped++;return}if(!candidates.length){skipped++;return}pending.push(...candidates);if(pending.length>=20)await flush();}catch(e){errors.push(name.split('/').pop()+': '+e.message)}if(processed%10===0){status('importStatus','Importing… '+processed+' activity files checked. '+added+' saved.');await waitFrame()}}
+async function process(name,bytes){processed++;let ext=name.toLowerCase().split('.').pop();try{let candidates;if(ext==='fit')candidates=parseFit(bytes);else if(ext==='gpx'||ext==='tcx')candidates=parseXml(new TextDecoder().decode(bytes),ext,name);else if(ext==='json'){let backup=JSON.parse(new TextDecoder().decode(bytes));if(backup.format!=='StreetTrackerBackup'||!Array.isArray(backup.activities))throw Error('Not a StreetTracker backup');candidates=[];if(Array.isArray(backup.savedRoutes)){try{let merged=[...savedRoutes];for(const r of backup.savedRoutes.filter(validSavedRoute))if(!merged.some(x=>x.id===r.id))merged.push(r);merged=merged.slice(0,100);localStorage.setItem('streettracker.savedRoutes',JSON.stringify(merged));savedRoutes=merged;renderSavedRoutes()}catch(e){console.warn('Could not restore saved routes')}}if(['previous','connected','footpath','radius'].includes(backup.settings?.matchingMode)){try{if(localStorage.getItem('streettracker.matchingMode')===null){matchingMode=backup.settings.matchingMode;localStorage.setItem('streettracker.matchingMode',matchingMode);updateToleranceUI()}}catch(e){}}restoreRouteAppearance(backup.settings?.routeAppearance);if(backup.settings?.voicePreferences){try{if(localStorage.getItem('streettracker.voice')===null){voicePrefs=voicePreferences(backup.settings.voicePreferences);localStorage.setItem('streettracker.voice',JSON.stringify(voicePrefs));applyVoiceUI()}}catch(e){console.warn('Could not restore voice settings',e)}}if(backup.settings&&Number.isFinite(Number(backup.settings.coverageTolerance))){try{if(localStorage.getItem('streettracker.matchDistance')===null){let t=Math.round(Number(backup.settings.coverageTolerance));if(t>=5&&t<=50){coverageTolerance=t;localStorage.setItem('streettracker.matchDistance',String(t));updateToleranceUI()}}}catch(e){console.warn('Could not restore matching preference',e)}}if(Array.isArray(backup.areas)){let restored=[];for(const a of backup.areas.slice(0,100)){if(!a||typeof a.id!=='string'||typeof a.name!=='string'||!goodPoint(a.center)||!['Polygon','MultiPolygon'].includes(a.geo?.type)||!Array.isArray(a.roads)||!a.roads.length||a.roads.length>300000||areas.some(x=>x.id===a.id))continue;let roads=a.roads.filter(r=>r&&typeof r.name==='string'&&goodPoint(r.a)&&goodPoint(r.b)&&Number.isFinite(r.length)&&r.length>0&&r.length<100);if(roads.length!==a.roads.length)continue;restored.push({...a,roads,lastSummary:null})}if(restored.length){await writeStore('areas',restored);areas.push(...restored)}}for(const raw of backup.activities){try{let a=normalize(raw);if(a)candidates.push(a);else skipped++}catch(e){skipped++;errors.push('Backup activity: '+e.message)}}}else {skipped++;return}if(!candidates.length){skipped++;return}pending.push(...candidates);if(pending.length>=20)await flush();}catch(e){errors.push(name.split('/').pop()+': '+e.message)}if(processed%10===0){status('importStatus','Importing… '+processed+' activity files checked. '+added+' saved.');await waitFrame()}}
 try{for(const file of files){seen++;status('importStatus','Reading '+file.name+' ('+seen+' of '+files.length+')…');await waitFrame();if(file.size>450*1024*1024){errors.push(file.name+': Too large for a safe on-device import. Unzip and select smaller batches.');continue}try{let bytes=new Uint8Array(await file.arrayBuffer());if(/\.zip$/i.test(file.name)){for await(const entry of zipEntries(bytes)){if(entry.error){errors.push(entry.name+': '+entry.error);continue}await process(entry.name,entry.bytes)}}else await process(file.name,bytes)}catch(e){errors.push(file.name+': '+e.message)}}await flush();await refresh(added>0);if(!activeArea&&areas.length)await selectArea(areas.at(-1));let text=added+' imported · '+skipped+' duplicates or unsupported/no-GPS activities skipped · '+errors.length+' errors.';if(!processed&&!errors.length)text+=' No FIT, GPX or TCX files found in the selection.';if(errors.length)text+='\n'+errors.slice(0,4).join('\n')+(errors.length>4?'\n…and '+(errors.length-4)+' more.':'');status('importStatus',text,errors.length>0)}catch(e){status('importStatus',added+' saved before import stopped: '+e.message,true);await refresh()}finally{$('importFiles').value='';setBusy(false)}}
 $('importFiles').onchange=e=>importFiles([...e.target.files]);
-$('backupBtn').onclick=()=>{if(!ready)return;download('StreetTracker-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({format:'StreetTrackerBackup',version:21,activities,areas,savedRoutes,settings:{coverageTolerance,creditDivided,matchingMode,voicePreferences:voicePrefs}}), 'application/json')};
+$('backupBtn').onclick=()=>{if(!ready)return;download('StreetTracker-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({format:'StreetTrackerBackup',version:24,activities,areas,savedRoutes,settings:{coverageTolerance,creditDivided,matchingMode,voicePreferences:voicePrefs,routeAppearance}}), 'application/json')};
 $('filter').onchange=()=>{historyLimit=50;renderHistory()};$('moreBtn').onclick=()=>{historyLimit+=50;renderHistory()};$('mapAll').onclick=()=>showAll();
 $('locate').onclick=()=>{if(!navigator.geolocation||!map)return;navigator.geolocation.getCurrentPosition(p=>{let latlng=[p.coords.latitude,p.coords.longitude];if(locationLayer)locationLayer.remove();locationLayer=L.circleMarker(latlng,{pane:'activePane',radius:7,color:'#fff',weight:2,fillColor:'#187bc2',fillOpacity:1}).addTo(map);map.setView(latlng,16)},e=>alert('Location unavailable: '+e.message),{enableHighAccuracy:true,timeout:15000})};
 // Suburb search and coverage
@@ -3465,7 +3477,7 @@ function drawActiveTrack(p){
  if(points.length===1&&!recordingLoop)map.setView([p.lat,p.lng],17);else if(!map.getBounds().contains([p.lat,p.lng]))map.panTo([p.lat,p.lng])
 }
 function watchGPS(){if(!recording||paused)return;stopWatch();const generation=gpsGeneration;try{watch=navigator.geolocation.watchPosition(pos=>{if(!recording||paused||generation!==gpsGeneration||document.hidden)return;const c=pos.coords,p={lat:c.latitude,lng:c.longitude,time:pos.timestamp,break:needBreak};if(!goodPoint(p)||!Number.isFinite(c.accuracy)||c.accuracy>35){status('gpsStatus','Waiting for a better GPS fix ('+Math.round(c.accuracy)+' m).');return}let prev=points.at(-1);if(prev&&!needBreak){let d=metres(prev,p),dt=Math.max(1,(p.time-prev.time)/1000);if(dt>90){p.break=true}else if(d<3){status('gpsStatus','Recording · GPS accuracy '+Math.round(c.accuracy)+' m');return}else if(d/dt>12||d>120){status('gpsStatus','Ignored an inaccurate GPS jump.');return}else totalMetres+=d}
- if(recordingLoop&&!prev){const away=metres(p,recordingLoop.start);loopStartMessage=away>75?'First GPS fix was '+Math.round(away)+' m from the planned start. Recording follows your actual location.':'You are near the planned start. Follow the dashed blue loop.'}
+ if(recordingLoop&&!prev){const away=metres(p,recordingLoop.start);loopStartMessage=away>75?'First GPS fix was '+Math.round(away)+' m from the planned start. Recording follows your actual location.':'You are near the planned start. Follow the planned loop.'}
  points.push(p);needBreak=false;checkpoint(true);status('gpsStatus','Recording · GPS accuracy '+Math.round(c.accuracy)+' m');try{drawActiveTrack(p);navigationGPS(p,c.accuracy);recordHeartbeat()}catch(e){console.warn('GPS point recorded, map display failed',e)}},e=>{if(generation!==gpsGeneration||!recording||paused)return;status('gpsStatus','GPS: '+e.message,true);if(e.code===1)pauseGPS('GPS permission lost. Resume after restoring location access.');else {needBreak=true;if(navigationState)navigationState.last=null;checkpoint(true)}}, {enableHighAccuracy:true,maximumAge:1000,timeout:20000})}catch(e){pauseGPS('GPS unavailable. Tap Resume to retry.');status('gpsStatus','GPS: '+e.message,true)}}
 function resetTrackLayers(){if(activeLine){activeLine.remove();activeLine=null}if(activeLocation){activeLocation.remove();activeLocation=null}}
 async function startActivity(chosen=null){
@@ -3725,9 +3737,160 @@ $('cancelPick').onclick=()=>cancelMapPick();
 $('pickStart').onclick=()=>{if(!map)return;goView('map');pickingStart=true;$('mapPick').hidden=false;map.getContainer().classList.add('picking');map.closePopup()};
 $('useMapCenter').onclick=()=>{if(!map)return;setPlannerStart(map.getCenter(),'Map centre selected. Find loop will snap to a suitable mapped road.')};
 $('gpsStart').onclick=()=>{if(!navigator.geolocation){status('planStartStatus','GPS is not available.',true);return}status('planStartStatus','Finding your location…');navigator.geolocation.getCurrentPosition(p=>{setPlannerStart({lat:p.coords.latitude,lng:p.coords.longitude},'Using your location (accuracy '+Math.round(p.coords.accuracy)+' m).')},e=>status('planStartStatus','Location unavailable: '+e.message,true),{enableHighAccuracy:true,timeout:15000,maximumAge:10000})};
+// Planned-route appearance is display-only. All routing, GPS matching and navigation
+// continue to use the original, ordered plan.points array.
+const ROUTE_APPEARANCES=['arrows','gradient','combined'];
+const ROUTE_APPEARANCE_KEY='streettracker.routeAppearance';
+const ROUTE_PALETTE=['#12b8d2','#0094d4','#1767d5','#3649ae','#41237d'];
+const ROUTE_BLUE='#176fbd';
+const validRouteAppearance=value=>ROUTE_APPEARANCES.includes(value);
+let routeAppearance='combined',plannedRouteDisplay=null,plannedRouteStart=null,plannedRouteEnd=null;
+try{const saved=localStorage.getItem(ROUTE_APPEARANCE_KEY);if(validRouteAppearance(saved))routeAppearance=saved}catch(e){}
+function routeProgressColour(t){
+ const p=Math.max(0,Math.min(1,t))*(ROUTE_PALETTE.length-1),i=Math.min(Math.floor(p),ROUTE_PALETTE.length-2),f=p-i;
+ const rgb=h=>[1,3,5].map(j=>parseInt(h.slice(j,j+2),16)),a=rgb(ROUTE_PALETTE[i]),b=rgb(ROUTE_PALETTE[i+1]);
+ return '#'+a.map((x,j)=>Math.round(x+(b[j]-x)*f).toString(16).padStart(2,'0')).join('');
+}
+function routeDisplayGeometry(points){
+ const segments=[],groups=new Map();let total=0;
+ // Same six-decimal node identity as roadGraph; exact graph retraces receive
+ // separate screen-space strands, regardless of traversal direction.
+ const key=p=>p.lat.toFixed(6)+','+p.lng.toFixed(6);
+ for(let i=1;i<points.length;i++){
+  const a=points[i-1],b=points[i];if(!goodPoint(a)||!goodPoint(b))continue;
+  const length=metres(a,b);if(length<.001)continue;
+  const ka=key(a),kb=key(b),id=ka<kb?ka+'|'+kb:kb+'|'+ka;
+  let group=groups.get(id);if(!group){group={from:ka,visits:[]};groups.set(id,group)}
+  const s={a,b,length,from:total,to:total+length,ordinal:group.visits.length,orientation:ka===group.from?1:-1,group};
+  group.visits.push(s);segments.push(s);total+=length;
+ }
+ for(const s of segments){s.start=total?s.from/total:0;s.end=total?s.to/total:0;s.count=s.group.visits.length}
+ return {segments,total};
+}
+function projectRouteAppearance(geometry,project,zoom){
+ const base=zoom<=12?3.2:zoom<=14?4.1:zoom<=16?5.2:6.0,segments=[];let pixelTotal=0;
+ for(const s of geometry.segments){
+  const a=project(s.a),b=project(s.b),dx=b.x-a.x,dy=b.y-a.y,length=Math.hypot(dx,dy);
+  if(length<.05)continue;
+  const ux=dx/length,uy=dy/length,wide=s.count>1?Math.min(base+3.2+Math.min(3,(s.count-2)*1.4),12):base;
+  const lane=wide/s.count,offset=(s.ordinal-(s.count-1)/2)*lane*s.orientation;
+  const start={x:a.x-uy*offset,y:a.y+ux*offset},end={x:b.x-uy*offset,y:b.y+ux*offset};
+  segments.push({...s,a,b,startPoint:start,endPoint:end,dx:ux,dy:uy,pixelLength:length,pixelStart:pixelTotal,pixelEnd:pixelTotal+length,width:Math.max(.25,lane-(s.count>1?.35:0)),casing:wide+2.2});
+  pixelTotal+=length;
+ }
+ return {segments,pixelTotal,base};
+}
+function routeDisplayArrows(projected,size){
+ const list=[],grid=new Map(),spacing=58;
+ const visible=p=>p.x>=-12&&p.x<=size.x+12&&p.y>=-12&&p.y<=size.y+12;
+ function nearby(p){const x=Math.floor(p.x/13),y=Math.floor(p.y/13);for(let i=x-1;i<=x+1;i++)for(let j=y-1;j<=y+1;j++)for(const q of grid.get(i+','+j)||[])if(Math.hypot(p.x-q.x,p.y-q.y)<13)return true;return false}
+ function add(s,t){
+  const p={x:s.startPoint.x+(s.endPoint.x-s.startPoint.x)*t,y:s.startPoint.y+(s.endPoint.y-s.startPoint.y)*t,angle:Math.atan2(s.dy,s.dx),segment:s,t};
+  if(!visible(p)||nearby(p))return false;
+  const k=Math.floor(p.x/13)+','+Math.floor(p.y/13);if(!grid.has(k))grid.set(k,[]);grid.get(k).push(p);list.push(p);return true;
+ }
+ for(const s of projected.segments){
+  // Anchor the interval to the cumulative screen distance, not each small OSM
+  // fragment. Stagger arrows on repeat passes, and avoid collisions at turns.
+  if(s.pixelLength<.6)continue;
+  if(Math.max(s.a.x,s.b.x)<-20||Math.min(s.a.x,s.b.x)>size.x+20||Math.max(s.a.y,s.b.y)<-20||Math.min(s.a.y,s.b.y)>size.y+20)continue;
+  const phase=spacing/2+(s.ordinal%2)*spacing/3;
+  let at=phase+Math.ceil((s.pixelStart-phase)/spacing)*spacing,placed=false;
+  for(;at<s.pixelEnd;at+=spacing){let t=(at-s.pixelStart)/s.pixelLength;
+   if(t<0||t>1)continue;
+   if(add(s,t)){placed=true;continue}
+   // If a returning arrow overlaps an outward one, try a nearby position.
+   for(const delta of [15,-15,25,-25]){let v=t+delta/s.pixelLength;if(v>.12&&v<.88&&add(s,v)){placed=true;break}}
+  }
+  // Long repeated segments should show each direction even when the global
+  // interval would otherwise skip a pass.
+  if(!placed&&s.count>1&&s.pixelLength>=32){for(const t of [.5,.3,.7])if(add(s,t))break}
+ }
+ if(!list.length&&projected.pixelTotal>=15){const s=projected.segments.find(s=>s.pixelEnd>=projected.pixelTotal/2);if(s)add(s,Math.max(.04,Math.min(.96,(projected.pixelTotal/2-s.pixelStart)/s.pixelLength)))}
+ return list;
+}
+function drawPlannedRoute(ctx,projected,appearance,size){
+ const gradient=appearance!=='arrows',arrows=appearance!=='gradient',segments=projected.segments;
+ // Paint a slim neutral outline, then every traversal strand. On a retraced
+ // link later colours must not simply overwrite the outward leg.
+ const visible=s=>Math.max(s.a.x,s.b.x)>=-20&&Math.min(s.a.x,s.b.x)<=size.x+20&&Math.max(s.a.y,s.b.y)>=-20&&Math.min(s.a.y,s.b.y)<=size.y+20;
+ function stroke(a,b,width,colour){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineWidth=width;ctx.strokeStyle=colour;ctx.stroke()}
+ ctx.lineCap='round';ctx.lineJoin='round';
+ for(const s of segments)if(visible(s)&&s.ordinal===0)stroke(s.a,s.b,s.casing,'rgba(255,255,255,.94)');
+ for(let i=0;i<segments.length;i++){
+  const s=segments[i];if(!visible(s))continue;
+  let colour=ROUTE_BLUE;
+  if(gradient){
+   colour=ctx.createLinearGradient(s.startPoint.x,s.startPoint.y,s.endPoint.x,s.endPoint.y);
+   colour.addColorStop(0,routeProgressColour(s.start));
+   for(let j=1;j<ROUTE_PALETTE.length-1;j++){let t=j/(ROUTE_PALETTE.length-1);if(t>s.start&&t<s.end)colour.addColorStop((t-s.start)/(s.end-s.start),ROUTE_PALETTE[j])}
+   colour.addColorStop(1,routeProgressColour(s.end));
+  }
+  // Connect adjacent shifted strands at their shared node. This only changes
+  // the on-screen join; it never creates a new road or changes distance.
+  const before=segments[i-1];if(before&&before.b.x===s.a.x&&before.b.y===s.a.y)stroke(before.endPoint,s.startPoint,Math.min(before.width,s.width),gradient?routeProgressColour(s.start):ROUTE_BLUE);
+  stroke(s.startPoint,s.endPoint,s.width,colour);
+ }
+ if(arrows)for(const a of routeDisplayArrows(projected,size)){
+  ctx.save();ctx.translate(a.x,a.y);ctx.rotate(a.angle);
+  const n=projected.base<4?3.1:4.3;
+  ctx.beginPath();ctx.moveTo(-n,-n);ctx.lineTo(n*.6,0);ctx.lineTo(-n,n);
+  ctx.lineWidth=3.6;ctx.strokeStyle='#173b61';ctx.stroke();
+  ctx.lineWidth=1.9;ctx.strokeStyle='white';ctx.stroke();ctx.restore();
+ }
+}
+function createPlannedRouteLayer(points,appearance){
+ const geometry=routeDisplayGeometry(points);
+ const RouteDisplay=L.Layer.extend({
+  initialize(){this.geometry=geometry;this.appearance=appearance;this.frame=null;this.bounds=L.latLngBounds(points.filter(goodPoint).map(p=>[p.lat,p.lng]))},
+  getBounds(){return this.bounds},
+  onAdd(map){this.map=map;this.canvas=L.DomUtil.create('canvas','leaflet-layer leaflet-zoom-hide planned-route-canvas',map.getPane('planRoutePane'));this.canvas.setAttribute('aria-hidden','true');this.canvas.style.pointerEvents='none';this.canvas.style.position='absolute';this.schedule()},
+  onRemove(){if(this.frame!==null)cancelAnimationFrame(this.frame);this.frame=null;this.canvas?.remove();this.canvas=null;this.map=null},
+  getEvents(){return {move:this.schedule,zoom:this.schedule,moveend:this.schedule,zoomend:this.schedule,resize:this.schedule,viewreset:this.schedule}},
+  setAppearance(a){this.appearance=a;this.schedule();return this},
+  schedule(){if(this.frame!==null||!this.map)return;this.frame=requestAnimationFrame(()=>{this.frame=null;this.draw()})},
+  draw(){
+   if(!this.canvas||!this.map)return;const size=this.map.getSize();if(size.x<1||size.y<1)return;
+   const dpr=Math.min(2,Math.max(1,window.devicePixelRatio||1)),w=Math.ceil(size.x*dpr),h=Math.ceil(size.y*dpr);
+   const canvas=this.canvas;L.DomUtil.setPosition(canvas,this.map.containerPointToLayerPoint([0,0]));
+   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;canvas.style.width=size.x+'px';canvas.style.height=size.y+'px'}
+   const ctx=canvas.getContext('2d');if(!ctx)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,size.x,size.y);
+   const p=projectRouteAppearance(this.geometry,q=>this.map.latLngToContainerPoint([q.lat,q.lng]),this.map.getZoom());
+   drawPlannedRoute(ctx,p,this.appearance,size);
+  }
+ });
+ return new RouteDisplay();
+}
+function updateRouteAppearanceUI(){
+ $('routeAppearance').value=routeAppearance;
+ $('routeAppearancePreview').dataset.appearance=routeAppearance;
+ $('planLegend').dataset.appearance=routeAppearance;
+ $('planLegendText').textContent=routeAppearance==='arrows'?'Planned route · direction':'Start → Finish';
+ $('routeAppearanceHint').textContent=routeAppearance==='arrows'?'Follow the white arrows.':routeAppearance==='gradient'?'Cyan at the start, deep indigo at the finish.':'Follow the white arrows from cyan to deep indigo.';
+}
+function setRouteAppearance(value,persist=true){
+ if(!validRouteAppearance(value))return;
+ routeAppearance=value;if(persist){try{localStorage.setItem(ROUTE_APPEARANCE_KEY,value)}catch(e){console.warn('Could not save route appearance',e)}}
+ updateRouteAppearanceUI();
+ if(plan&&plannedRouteDisplay&&planLayer?.hasLayer(plannedRouteDisplay)){
+  plannedRouteDisplay.setAppearance(value);plannedRouteStart?.setStyle({fillColor:value==='arrows'?ROUTE_BLUE:ROUTE_PALETTE[0]});plannedRouteEnd?.setStyle({fillColor:value==='arrows'?ROUTE_BLUE:ROUTE_PALETTE.at(-1)});
+ }
+}
+function restoreRouteAppearance(value){try{if(validRouteAppearance(value)&&localStorage.getItem(ROUTE_APPEARANCE_KEY)===null)setRouteAppearance(value)}catch(e){}}
+updateRouteAppearanceUI();
+$('routeAppearance').onchange=()=>setRouteAppearance($('routeAppearance').value);
+
 let planningRevision=0;
 function clearPlan(){if(recording&&recordingLoop)return;planningRevision++;manualReset();routeAlternatives=[];$('planAlternatives').hidden=true;plan=null;planLayer?.clearLayers();$('planLegend').hidden=true;$('planResult').hidden=true;$('planStatus').textContent='';$('directionsList').replaceChildren();$('directionsPanel').open=false;renderLoopBanner()}
-function renderPlan(){renderLoopBanner();if(!plan||!map)return;planLayer.clearLayers();if(plan.anchor){L.circle([plan.anchor.lat,plan.anchor.lng],{radius:plan.blockRadius,pane:'planPane',color:'#b36b1e',weight:2,dashArray:'6 7',fillColor:'#e6b063',fillOpacity:.045,interactive:false}).addTo(planLayer);L.circleMarker([plan.anchor.lat,plan.anchor.lng],{radius:6,pane:'planPane',color:'#fff',weight:2,fillColor:'#b36b1e',fillOpacity:1}).bindTooltip('Connected expansion anchor',{direction:'top'}).addTo(planLayer)}L.polyline(plan.points.map(p=>[p.lat,p.lng]),{color:'#176fbd',weight:4.5,opacity:.95,dashArray:plan.mode==='manual'||plan.compact?null:'9 7',pane:'planPane',interactive:false,lineCap:'round'}).addTo(planLayer);let marker=L.circleMarker([plan.start.lat,plan.start.lng],{pane:'planPane',interactive:!manualActive,radius:8,color:'white',weight:3,fillColor:'#176fbd',fillOpacity:1});marker.bindTooltip('Start / finish',{direction:'top'});marker.addTo(planLayer);$('planLegend').hidden=false}
+function renderPlan(){
+ renderLoopBanner();if(!plan||!map)return;planLayer.clearLayers();plannedRouteDisplay=null;plannedRouteStart=null;plannedRouteEnd=null;
+ if(plan.anchor){L.circle([plan.anchor.lat,plan.anchor.lng],{radius:plan.blockRadius,pane:'planAnchorPane',color:'#b36b1e',weight:2,dashArray:'6 7',fillColor:'#e6b063',fillOpacity:.045,interactive:false}).addTo(planLayer);L.circleMarker([plan.anchor.lat,plan.anchor.lng],{radius:6,pane:'planAnchorPane',color:'#fff',weight:2,fillColor:'#b36b1e',fillOpacity:1}).bindTooltip('Connected expansion anchor',{direction:'top'}).addTo(planLayer)}
+ if(plan.points.length>1){plannedRouteDisplay=createPlannedRouteLayer(plan.points,routeAppearance);plannedRouteDisplay.addTo(planLayer)}
+ const closed=plan.closed!==false,marker=L.circleMarker([plan.start.lat,plan.start.lng],{pane:'planPane',interactive:!manualActive,radius:8,color:'white',weight:3,fillColor:routeAppearance==='arrows'?ROUTE_BLUE:ROUTE_PALETTE[0],fillOpacity:1});
+ marker.bindTooltip(closed?'Start / finish':'Start',{direction:'top'});marker.addTo(planLayer);plannedRouteStart=marker;
+ if(!closed&&plan.points.length>1){const end=plan.points.at(-1);plannedRouteEnd=L.circleMarker([end.lat,end.lng],{pane:'planPane',interactive:false,radius:5,color:'white',weight:2,fillColor:routeAppearance==='arrows'?ROUTE_BLUE:ROUTE_PALETTE.at(-1),fillOpacity:1}).addTo(planLayer)}
+ updateRouteAppearanceUI();$('planLegend').hidden=false;
+}
 const modeNotes={any:'Uses any mapped named roads. Prioritises continuous circuits with no U-turns.',unwalked:'Uses only road sections not matched in your saved activities. Only unwalked portions are permitted. A short shared approach may be needed to reach a circuit.',expand:'Extends the existing green coverage from your selected start. Prioritises nearby red streets and fills gaps before expanding farther. Short retracing and walked connectors are allowed only when useful for closing the loop.'};
 function selectedPlanMode(){return $('planModeUnwalked').checked?'unwalked':$('planModeExpand').checked?'expand':'any'}
 for(const id of ['planModeAny','planModeUnwalked','planModeExpand'])$(id).onchange=()=>{clearPlan();$('allowConnectors').disabled=selectedPlanMode()!=='unwalked';$('planModeNote').textContent=selectedPlanMode()==='unwalked'&&$('allowConnectors').checked?'Prioritises new sections while allowing walked roads to connect them.':modeNotes[selectedPlanMode()]};$('allowConnectors').onchange=()=>{clearPlan();$('planModeNote').textContent=$('allowConnectors').checked?'Prioritises new sections while allowing walked roads to connect them.':modeNotes[selectedPlanMode()]};
@@ -3848,7 +4011,7 @@ function renderNavigationCue(){
  const on=!!(recording&&navigationState);
  for(const prefix of ['map','record']){
   $(prefix+'NavCue').hidden=!on;if(!on)continue;
-  $(prefix+'NextTurn').textContent=navigationState.nextText||'Follow the blue loop';
+  $(prefix+'NextTurn').textContent=navigationState.nextText||'Follow the planned loop';
   $(prefix+'NavDistance').textContent=navigationState.distance==null?'':navigationState.distance>=1000?(navigationState.distance/1000).toFixed(1)+' km':Math.round(navigationState.distance)+' m';
   $(prefix+'NavStatus').textContent=paused?'Paused':navigationState.status;
  }
@@ -4444,7 +4607,7 @@ function initDeviceSync(){
  setInterval(()=>{if(deviceSyncNeedsRefresh&&!deviceSyncRunning&&!syncBlocked()){deviceSyncNeedsRefresh=false;refresh(false).catch(()=>{deviceSyncNeedsRefresh=true})}},5000);
 }
 
-document.querySelector('.version').textContent=NATIVE_APP?'Android 0.23':'iPad / Web 0.23';
+document.querySelector('.version').textContent=NATIVE_APP?'Android 0.24':'iPad / Web 0.24';
 if(!NATIVE_APP)$('recordPlatformNote').textContent='Keep StreetTracker open and the iPad screen awake for web GPS recording. The Android app can continue recording while locked. Saved walks and runs can sync between devices.';
 setupNativeUI();
 init();
