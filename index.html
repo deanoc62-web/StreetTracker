@@ -820,7 +820,7 @@ body.map-expanded #roadScopeStatus{display:none}
 </style>
 <style>.road-row span:first-child small{display:block;font-weight:400;font-size:.74rem;margin-top:4px}.tabs[aria-label="Street filter"] button{padding:8px 4px;font-size:.82rem;min-width:0;overflow-wrap:anywhere}</style></head>
 <body data-view="map">
-<header><div class="inner"><div class="brand"><img src="icon-192.png" alt=""><h1>StreetTracker</h1></div><div class="header-right"><button id="installBtn" class="install" hidden>Install</button><span class="version">Version 0.13</span></div></div></header>
+<header><div class="inner"><div class="brand"><img src="icon-192.png" alt=""><h1>StreetTracker</h1></div><div class="header-right"><button id="installBtn" class="install" hidden>Install</button><span class="version">Version 0.14</span></div></div></header>
 <main>
 <div class="desktop-nav" role="group" aria-label="Main views"><button id="desktopMap">Map &amp; activities</button><button id="desktopStats">Statistics &amp; awards</button></div>
 <div class="stats" aria-label="Lifetime activity statistics">
@@ -865,7 +865,7 @@ body.map-expanded #roadScopeStatus{display:none}
 <p class="quiet">Maximum sideways distance between your GPS track and the mapped road centreline.</p>
 <div class="tolerance-line"><input type="range" min="5" max="50" step="1" value="14" id="matchDistance" aria-label="GPS to road matching distance in metres"><output class="tolerance-value" id="matchDistanceValue" for="matchDistance">14 m</output></div>
 <div class="tolerance-marks"><span>5 m · Strict</span><span>50 m · Wide</span></div>
-<label class="garmin-checkbox"><input type="checkbox" id="creditDivided" checked> Count both sides of one named divided road</label><label class="quiet" for="matchingMode">Matching method</label><select id="matchingMode"><option value="footpath">Footpath-aware (recommended)</option><option value="connected">Connected streets v0.11</option><option value="previous">Previous v0.10</option></select><div class="row"><button id="applyTolerance">Apply &amp; recalculate</button><button id="resetTolerance" class="secondary">Reset to 14 m</button></div>
+<label class="garmin-checkbox"><input type="checkbox" id="creditDivided" checked> Count both sides of a named divided road (including roundabout approaches)</label><label class="quiet" for="matchingMode">Matching method</label><select id="matchingMode"><option value="footpath">Footpath-aware (recommended)</option><option value="connected">Connected streets v0.11</option><option value="previous">Previous v0.10</option></select><div class="row"><button id="applyTolerance">Apply &amp; recalculate</button><button id="resetTolerance" class="secondary">Reset to 14 m</button></div>
 <p id="toleranceStatus" class="status" role="status">Saved setting: 14 m.</p>
 <p class="hint">Try 20–25 m for footpaths beside wider roads. Footpath-aware matching follows connected streets and repairs short gaps only where there is additional direction-aligned GPS evidence. The GPS review filter identifies remaining ambiguous sections. Compare earlier matching methods when needed. Road colours and totals use measured portions. The optional parallel-road setting can credit both sides of a divided street, but may overestimate coverage. Leave it off for strict GPS evidence. Tap a road section to correct a known mismatch; purple GPS tracks remain unchanged.</p></details>
 <div id="coverageResult" hidden>
@@ -927,7 +927,7 @@ body.map-expanded #roadScopeStatus{display:none}
 <label class="wake-row"><input type="checkbox" id="keepAwake" checked> Keep screen awake while recording</label><p id="wakeStatus" class="wake-state"></p>
 <p id="gpsStatus" class="status" role="status">Ready. Keep StreetTracker visible and unlocked while recording.</p>
 <p id="draftStatus" class="status" role="status" hidden></p><button id="discardDraft" class="secondary" hidden>Discard unfinished recording</button>
-<p class="hint">GPS points are automatically saved to this device as you go. iPhone/iPad browser GPS cannot reliably run with the screen locked. Use your Garmin for screen-off walks, or keep StreetTracker open and unlocked. If interrupted, resume or finish the recovered recording.</p>
+<p class="hint">GPS points are automatically saved to this device as you go. Browser GPS cannot run reliably with the screen locked. Use the native Android StreetTracker Recorder or Garmin for screen-off walks, or keep this webpage open. Returning to the page automatically resumes GPS; interrupted reloads can be recovered.</p>
 <details class="voice-panel" id="voicePanel"><summary><strong>Voice prompts</strong><span id="voiceSummary" class="voice-state">Off</span></summary>
 <label class="voice-switch"><input type="checkbox" id="voiceTurns" checked> Spoken turn-by-turn directions for loops</label><label class="voice-choice" for="voiceTurnLead">Announce turns ahead<select id="voiceTurnLead"><option value="20">20 metres</option><option value="40" selected>40 metres</option><option value="60">60 metres</option><option value="100">100 metres</option></select></label><p class="hint">Turn prompts follow your GPS position on the selected loop, separately from distance and time updates.</p><label class="voice-switch"><input type="checkbox" id="voiceEnabled"> Speak activity updates</label>
 <div id="voiceOptions">
@@ -950,7 +950,7 @@ body.map-expanded #roadScopeStatus{display:none}
 <button id="moreBtn" class="secondary section-gap" hidden>Show more</button><p class="hint">Export any activity as GPX. Back up all saves a restorable JSON file. To move your history to another device, import that backup on the other device.</p>
 </section>
 </div></div>
-<p class="foot">StreetTracker 0.13 · Your activity database is stored locally on this device. Suburb searches contact OpenStreetMap services. If connected, Garmin files pass through your private relay to this device. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL).</p>
+<p class="foot">StreetTracker 0.14 · Your activity database is stored locally on this device. Suburb searches contact OpenStreetMap services. If connected, Garmin files pass through your private relay to this device. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL).</p>
 </main>
 <nav class="mobile-nav" aria-label="Main navigation">
 <button id="navMap" class="selected" aria-current="page" data-tab="map"><span class="nav-symbol" aria-hidden="true">⌖</span>Map</button>
@@ -1868,7 +1868,104 @@ function matchRoads(roads,activities,center,tolerance=14,corrections={},creditDi
   // Credit a parallel carriageway of the SAME named street only where
   // original GPS-matched road evidence overlaps it longitudinally. The
   // original evidence is immutable: no chain transfer or unrelated streets.
-  if(creditDivided){const dual=roads.map(()=>[]);
+  // Divided approaches are not always parallel: they often split from one
+  // centreline, fan out around a traffic island and end at an unnamed
+  // roundabout (the saved network contains named roads only). Match these
+  // as paired paths, not as individual straight 15 m fragments.
+  function pairedApproachCredit(source,target){
+    const pairs=[],maxBranch=115;
+    const unit=(a,b)=>{const d=dist(a,b);return d?[(b[0]-a[0])/d,(b[1]-a[1])/d]:[0,0]};
+    function branch(fork,first,name){
+      let from=fork,link=first,length=0,items=[],visited=new Set([fork]);
+      while(link){
+        const e=edges[link.id];if(!e||visited.has(link.to)||length+e.len>maxBranch)return null;
+        items.push({e,offset:length,forward:e.a===from});length+=e.len;from=link.to;visited.add(from);
+        const next=adj[from].filter(a=>roads[a.id].name===name&&a.id!==e.id);
+        if(next.length!==1)return {end:from,items,length,terminal:next.length===0&&adj[from].length===1};
+        link=next[0];
+      }
+      return null;
+    }
+    function atFraction(path,f){
+      const t=clamp(f,0,1)*path.length,c=path.items.find(c=>t<=c.offset+c.e.len+.0001)||path.items.at(-1),u=clamp(t-c.offset,0,c.e.len);
+      return at(c.e,c.forward?u:c.e.len-u);
+    }
+    for(let j=0;j<adj.length;j++){
+      const links=adj[j];if(links.length<3)continue;
+      const groups=new Map();for(const a of links){const name=roads[a.id].name;if(!groups.has(name))groups.set(name,[]);groups.get(name).push(a)}
+      for(const [name,group] of groups){
+        if(group.length!==3)continue;
+        // The common trunk must point away from the two prospective lanes.
+        for(let k=0;k<3;k++){
+          const stem=group[k],aa=group[(k+1)%3],bb=group[(k+2)%3],dirStem=unit(nodes[j],nodes[stem.to]);
+          const A=branch(j,aa,name),B=branch(j,bb,name);if(!A||!B)continue;
+          if(Math.min(A.length,B.length)<9||Math.min(A.length,B.length)/Math.max(A.length,B.length)<.58)continue;
+          const closed=A.end===B.end;
+          if(!closed&&!(A.terminal&&B.terminal))continue;
+          if(A.items.some(c=>B.items.some(d=>d.e.id===c.e.id)))continue;
+          const p=nodes[A.end],q=nodes[B.end],mid=[(p[0]+q[0])/2,(p[1]+q[1])/2],dir=unit(nodes[j],mid);
+          if(dot(dir,dirStem)>-.4||dot(unit(nodes[j],p),unit(nodes[j],q))<.80)continue;
+          const endGap=dist(p,q);if(!closed&&(endGap<4||endGap>32))continue;
+          let maxSep=0,valid=true;
+          for(let n=1;n<=12;n++){
+            const s=dist(atFraction(A,n/12),atFraction(B,n/12));maxSep=Math.max(maxSep,s);
+            if(s>32){valid=false;break}
+          }
+          if(!valid||maxSep<2.5)continue;
+          // Exclude a road folding back on itself; both arms must make forward
+          // progress from the common split toward their opposite ends.
+          for(const path of [A,B]){
+            let progress=0;
+            for(let n=1;n<=12;n++){
+              const p=atFraction(path,n/12),v=dot([p[0]-nodes[j][0],p[1]-nodes[j][1]],dir);
+              if(v<progress-5){valid=false;break}progress=Math.max(progress,v);
+            }
+          }
+          if(valid)pairs.push({fork:j,name,A,B,closed,mid,dir});
+        }
+      }
+    }
+    // Open-ended arms are only classified as a roundabout approach if
+    // another similarly split arm faces inward toward the same small
+    // junction. This rules out ordinary, unconnected same-name forks.
+    const bins=new Map();
+    for(const p of pairs)if(!p.closed){const k=key(Math.floor(p.mid[0]/cell),Math.floor(p.mid[1]/cell));if(!bins.has(k))bins.set(k,[]);bins.get(k).push(p)}
+    function roundabout(p){
+      for(let x=Math.floor((p.mid[0]-62)/cell);x<=Math.floor((p.mid[0]+62)/cell);x++)for(let y=Math.floor((p.mid[1]-62)/cell);y<=Math.floor((p.mid[1]+62)/cell);y++){
+        for(const q of bins.get(key(x,y))||[]){
+          if(p===q||p.fork===q.fork||dot(p.dir,q.dir)>.65)continue;
+          const d=dist(p.mid,q.mid);if(d<4||d>62)continue;
+          if(dot(p.dir,unit(p.mid,q.mid))>.18&&dot(q.dir,unit(q.mid,p.mid))>.18)return true;
+        }
+      }
+      return false;
+    }
+    function transfer(A,B){
+      // Transfer only the portions supported by the source path's original
+      // GPS-matched coverage, with a common longitudinal fraction. This
+      // handles diverging island tips without crediting beyond walked extent.
+      const ranges=[];
+      for(const c of A.items){
+        if(corrections?.[c.e.id]===false)continue;
+        for(const [a,b] of source[c.e.id]){
+          const lo=c.forward?c.offset+a:c.offset+c.e.len-b;
+          const hi=c.forward?c.offset+b:c.offset+c.e.len-a;
+          ranges.push([lo/A.length,hi/A.length]);
+        }
+      }
+      for(const [a,b] of mergeRanges(ranges,.00001)){
+        const lo=a*B.length,hi=b*B.length;
+        for(const c of B.items){
+          if(corrections?.[c.e.id]===false)continue;
+          const u=Math.max(0,lo-c.offset),v=Math.min(c.e.len,hi-c.offset);
+          if(v-u>.05)target[c.e.id].push(c.forward?[u,v]:[c.e.len-v,c.e.len-u]);
+        }
+      }
+    }
+    for(const p of pairs)if(p.closed||roundabout(p)){transfer(p.A,p.B);transfer(p.B,p.A)}
+  }
+
+  if(creditDivided){const dual=roads.map(()=>[]),paired=roads.map(()=>[]);pairedApproachCredit(repaired,paired);
   for(const e of edges){if(!e||!repaired[e.id].length||corrections?.[e.id]===false)continue;
     const r=roads[e.id],radius=Math.min(30,Math.max(15,tolerance+8)),m=at(e,e.len/2),candidates=new Set();
     for(let x=Math.floor((Math.min(e.A[0],e.B[0])-radius)/cell);x<=Math.floor((Math.max(e.A[0],e.B[0])+radius)/cell);x++)for(let y=Math.floor((Math.min(e.A[1],e.B[1])-radius)/cell);y<=Math.floor((Math.max(e.A[1],e.B[1])+radius)/cell);y++)for(const id of index.get(key(x,y))||[])candidates.add(id);
@@ -1886,6 +1983,8 @@ function matchRoads(roads,activities,center,tolerance=14,corrections={},creditDi
     }
     if(evidence>=Math.min(30,Math.max(12,e.len)))repaired[e.id]=mergeRanges([...repaired[e.id],...dual[e.id]]);
   }
+  // Only now merge the independently inferred paired paths. No cascade.
+  for(const e of edges)if(e&&paired[e.id].length)repaired[e.id]=mergeRanges([...repaired[e.id],...paired[e.id]]);
   }
   const matched=[],spans=[],reviewSpans=[],byName=new Map();let total=0,covered=0;
   for(let i=0;i<roads.length;i++){
@@ -2356,7 +2455,7 @@ async function importFiles(files){if(!ready||busy)return;setBusy(true);let added
 async function process(name,bytes){processed++;let ext=name.toLowerCase().split('.').pop();try{let candidates;if(ext==='fit')candidates=parseFit(bytes);else if(ext==='gpx'||ext==='tcx')candidates=parseXml(new TextDecoder().decode(bytes),ext,name);else if(ext==='json'){let backup=JSON.parse(new TextDecoder().decode(bytes));if(backup.format!=='StreetTrackerBackup'||!Array.isArray(backup.activities))throw Error('Not a StreetTracker backup');candidates=[];if(Array.isArray(backup.savedRoutes)){try{let merged=[...savedRoutes];for(const r of backup.savedRoutes.filter(validSavedRoute))if(!merged.some(x=>x.id===r.id))merged.push(r);merged=merged.slice(0,100);localStorage.setItem('streettracker.savedRoutes',JSON.stringify(merged));savedRoutes=merged;renderSavedRoutes()}catch(e){console.warn('Could not restore saved routes')}}if(['previous','connected','footpath'].includes(backup.settings?.matchingMode)){try{if(localStorage.getItem('streettracker.matchingMode')===null){matchingMode=backup.settings.matchingMode;localStorage.setItem('streettracker.matchingMode',matchingMode);updateToleranceUI()}}catch(e){}}if(backup.settings?.voicePreferences){try{if(localStorage.getItem('streettracker.voice')===null){voicePrefs=voicePreferences(backup.settings.voicePreferences);localStorage.setItem('streettracker.voice',JSON.stringify(voicePrefs));applyVoiceUI()}}catch(e){console.warn('Could not restore voice settings',e)}}if(backup.settings&&Number.isFinite(Number(backup.settings.coverageTolerance))){try{if(localStorage.getItem('streettracker.matchDistance')===null){let t=Math.round(Number(backup.settings.coverageTolerance));if(t>=5&&t<=50){coverageTolerance=t;localStorage.setItem('streettracker.matchDistance',String(t));updateToleranceUI()}}}catch(e){console.warn('Could not restore matching preference',e)}}if(Array.isArray(backup.areas)){let restored=[];for(const a of backup.areas.slice(0,100)){if(!a||typeof a.id!=='string'||typeof a.name!=='string'||!goodPoint(a.center)||!['Polygon','MultiPolygon'].includes(a.geo?.type)||!Array.isArray(a.roads)||!a.roads.length||a.roads.length>300000||areas.some(x=>x.id===a.id))continue;let roads=a.roads.filter(r=>r&&typeof r.name==='string'&&goodPoint(r.a)&&goodPoint(r.b)&&Number.isFinite(r.length)&&r.length>0&&r.length<100);if(roads.length!==a.roads.length)continue;restored.push({...a,roads,lastSummary:null})}if(restored.length){await writeStore('areas',restored);areas.push(...restored)}}for(const raw of backup.activities){try{let a=normalize(raw);if(a)candidates.push(a);else skipped++}catch(e){skipped++;errors.push('Backup activity: '+e.message)}}}else {skipped++;return}if(!candidates.length){skipped++;return}pending.push(...candidates);if(pending.length>=20)await flush();}catch(e){errors.push(name.split('/').pop()+': '+e.message)}if(processed%10===0){status('importStatus','Importing… '+processed+' activity files checked. '+added+' saved.');await waitFrame()}}
 try{for(const file of files){seen++;status('importStatus','Reading '+file.name+' ('+seen+' of '+files.length+')…');await waitFrame();if(file.size>450*1024*1024){errors.push(file.name+': Too large for a safe on-device import. Unzip and select smaller batches.');continue}try{let bytes=new Uint8Array(await file.arrayBuffer());if(/\.zip$/i.test(file.name)){for await(const entry of zipEntries(bytes)){if(entry.error){errors.push(entry.name+': '+entry.error);continue}await process(entry.name,entry.bytes)}}else await process(file.name,bytes)}catch(e){errors.push(file.name+': '+e.message)}}await flush();await refresh(added>0);if(!activeArea&&areas.length)await selectArea(areas.at(-1));let text=added+' imported · '+skipped+' duplicates or unsupported/no-GPS activities skipped · '+errors.length+' errors.';if(!processed&&!errors.length)text+=' No FIT, GPX or TCX files found in the selection.';if(errors.length)text+='\n'+errors.slice(0,4).join('\n')+(errors.length>4?'\n…and '+(errors.length-4)+' more.':'');status('importStatus',text,errors.length>0)}catch(e){status('importStatus',added+' saved before import stopped: '+e.message,true);await refresh()}finally{$('importFiles').value='';setBusy(false)}}
 $('importFiles').onchange=e=>importFiles([...e.target.files]);
-$('backupBtn').onclick=()=>{if(!ready)return;download('StreetTracker-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({format:'StreetTrackerBackup',version:13,activities,areas,savedRoutes,settings:{coverageTolerance,creditDivided,matchingMode,voicePreferences:voicePrefs}}), 'application/json')};
+$('backupBtn').onclick=()=>{if(!ready)return;download('StreetTracker-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({format:'StreetTrackerBackup',version:14,activities,areas,savedRoutes,settings:{coverageTolerance,creditDivided,matchingMode,voicePreferences:voicePrefs}}), 'application/json')};
 $('filter').onchange=()=>{historyLimit=50;renderHistory()};$('moreBtn').onclick=()=>{historyLimit+=50;renderHistory()};$('mapAll').onclick=()=>showAll();
 $('locate').onclick=()=>{if(!navigator.geolocation||!map)return;navigator.geolocation.getCurrentPosition(p=>{let latlng=[p.coords.latitude,p.coords.longitude];if(locationLayer)locationLayer.remove();locationLayer=L.circleMarker(latlng,{pane:'activePane',radius:7,color:'#fff',weight:2,fillColor:'#187bc2',fillOpacity:1}).addTo(map);map.setView(latlng,16)},e=>alert('Location unavailable: '+e.message),{enableHighAccuracy:true,timeout:15000})};
 // Suburb search and coverage
@@ -2384,7 +2483,7 @@ function calculateCoverage(area,tolerance=coverageTolerance,corrections=area.cor
 async function refreshCoverage(fit){let area=activeArea;if(!area)return;let serial=++renderSerial;status('areaStatus','Matching routes to '+area.name+'…');await waitFrame();if(serial!==renderSerial)return;try{const calculated=await calculateCoverage(area);if(serial!==renderSerial)return;coverage=calculated;const pct=coverage.total?100*coverage.covered/coverage.total:0;$('coveragePct').textContent=pct.toFixed(1)+'%';$('coverageBar').setAttribute('aria-valuenow',pct.toFixed(1));$('coverageBar').firstElementChild.style.width=pct+'%';$('coverageKm').textContent=(coverage.covered/1000).toFixed(2)+' of '+(coverage.total/1000).toFixed(2)+' km of mapped roads · '+coverage.streets.length+' named streets';let counts=renderCoverageCounts();area.lastSummary={pct,covered:coverage.covered,total:coverage.total,tolerance:coverageTolerance,creditDivided,matchingMode,matcher:12,...counts};try{await writeStore('areas',[area])}catch(e){console.warn(e)}if(serial!==renderSerial)return;renderStreetList();renderCoverageMap(fit&&$('mapPanel').offsetWidth>0);if(fit&&map&&!$('mapPanel').offsetWidth)pendingMapFit=roadLayer;status('areaStatus','Coverage recalculated using measured road portions · '+coverageTolerance+' m matching distance.');renderAreaList();renderStatsPage()}catch(e){status('areaStatus','Coverage calculation failed: '+e.message,true)}}
 function renderStreetList(){let host=$('streetList');host.replaceChildren();if(!coverage){$('streetCount').textContent='';return}let query=$('streetQuery').value.trim().toLowerCase();let list=coverage.streets.filter(s=> (streetFilter==='all'||(streetFilter==='remaining'&&streetState(s)!=='done')||(streetFilter==='done'&&streetState(s)==='done')||(streetFilter==='review'&&s.review>=3&&streetState(s)!=='done'))&&(!query||s.name.toLowerCase().includes(query)));for(const street of list){let row=btn('',()=>streetFilter==='review'?focusReviewStreet(street.name):focusStreet(street.name),'road-row');let label=el('span',street.name);if(streetFilter==='review')label.append(el('small',Math.round(street.review)+' m with nearby aligned GPS','quiet'));row.append(label,el('span',streetPercent(street),'street-tag '+streetState(street)));row.setAttribute('aria-label',street.name+', '+streetPercent(street)+' completed, show on map');host.append(row)}if(!list.length)host.append(el('p',streetFilter==='review'&&matchingMode!=='footpath'?'Select Footpath-aware in GPS matching settings, then recalculate to review nearby GPS.':'No streets in this view.','quiet'));$('streetCount').textContent=list.length+' streets · '+(streetFilter==='review'?'Nearby GPS may belong to another road. Review the map and correct only streets you know you walked.':'Tap a street to see it on the map.')}
 $('allRoads').onclick=()=>setStreetFilter('all');$('remainingRoads').onclick=()=>setStreetFilter('remaining');$('completedRoads').onclick=()=>setStreetFilter('done');$('reviewRoads').onclick=()=>setStreetFilter('review');$('streetQuery').oninput=()=>renderStreetList();
-function renderAreaList(){let host=$('savedAreas');host.replaceChildren();if(!areas.length){host.append(el('p','No suburbs loaded yet.','quiet'));return}for(let a of areas){let row=el('div',null,'suburb-row'),desc=el('div');desc.append(el('strong',a.name),el('small',a.lastSummary?(a.lastSummary.matcher!==12||a.lastSummary.matchingMode!==matchingMode||!!a.lastSummary.creditDivided!==creditDivided)?'Recalculate with improved matching':(a.lastSummary.tolerance??14)!==coverageTolerance?a.lastSummary.pct.toFixed(1)+'% at '+(a.lastSummary.tolerance??14)+' m · Recalculate at '+coverageTolerance+' m':a.lastSummary.pct.toFixed(1)+'% when last calculated'+(a.lastSummary.complete!=null?' · '+a.lastSummary.complete+' completed':''):'Not calculated yet'));let viewBtn=btn(activeArea?.id===a.id?'Recalculate':'View',()=>selectArea(a),'secondary');viewBtn.disabled=recording;row.append(desc,viewBtn);host.append(row)}}
+function renderAreaList(){let host=$('savedAreas');host.replaceChildren();if(!areas.length){host.append(el('p','No suburbs loaded yet.','quiet'));return}for(let a of areas){let row=el('div',null,'suburb-row'),desc=el('div');desc.append(el('strong',a.name),el('small',a.lastSummary?(a.lastSummary.matcher!==14||a.lastSummary.matchingMode!==matchingMode||!!a.lastSummary.creditDivided!==creditDivided)?'Recalculate with improved matching':(a.lastSummary.tolerance??14)!==coverageTolerance?a.lastSummary.pct.toFixed(1)+'% at '+(a.lastSummary.tolerance??14)+' m · Recalculate at '+coverageTolerance+' m':a.lastSummary.pct.toFixed(1)+'% when last calculated'+(a.lastSummary.complete!=null?' · '+a.lastSummary.complete+' completed':''):'Not calculated yet'));let viewBtn=btn(activeArea?.id===a.id?'Recalculate':'View',()=>selectArea(a),'secondary');viewBtn.disabled=recording;row.append(desc,viewBtn);host.append(row)}}
 // Foreground recorder, using accuracy checks, jump filtering, pauses and explicit segment breaks.
 let recording=false,paused=false,watch=null,started=0,activeSince=0,elapsedBefore=0,points=[],totalMetres=0,needBreak=true,gpsTimer=null,recordType='Walk';
 let recordingLoop=null,activeLocation=null,loopStartMessage='',navigationState=null,navigationLastSpoken=-Infinity;
@@ -2394,7 +2493,7 @@ const DRAFT_KEY='recording-v13-active';
 const draftProgressKey=id=>'recording-v13-progress:'+id;
 const draftPointKey=(id,i)=>'recording-v13-point:'+id+':'+i;
 let draftId=null,draftCommitted=0,draftPending=null,draftDirty=false,draftLastSaved=0,draftError='',draftReason='',startingDraft=false,finishingDraft=false,gpsGeneration=0;
-let draftLockRelease=null;
+let draftLockRelease=null,resumeWhenVisible=false;
 async function acquireDraftLock(){
  if(!navigator.locks?.request)return true;
  return new Promise(resolve=>{
@@ -2515,17 +2614,20 @@ function pauseGPS(reason='Paused. Tap Resume to continue.'){
  elapsedBefore=elapsed();paused=true;stopWatch();needBreak=true;draftReason=reason;if(navigationState)navigationState.last=null;
  checkpoint(true);cancelVoice();gpsControls();gpsStats();renderNavigationCue();renderDraftStatus();
 }
+function resumeGPS(automatic=false){
+ if(!recording||!paused||finishingDraft)return;
+ if(document.hidden||!navigator.geolocation){status('gpsStatus','Open StreetTracker and enable GPS before resuming.',true);return}
+ resumeWhenVisible=false;paused=false;activeSince=Date.now();needBreak=true;draftReason='';checkpoint(true);
+ gpsControls();gpsStats();renderDraftStatus();status('gpsStatus',automatic?'Recording resumed automatically. GPS missing while hidden is not counted.':'Resuming; waiting for GPS…');watchGPS();
+}
 $('pauseBtn').onclick=()=>{
  if(!recording||finishingDraft)return;
- if(paused){
-  if(document.hidden||!navigator.geolocation){status('gpsStatus','Open StreetTracker and enable GPS before resuming.',true);return}
-  paused=false;activeSince=Date.now();needBreak=true;draftReason='';checkpoint(true);
-  gpsControls();gpsStats();renderDraftStatus();status('gpsStatus','Resuming; waiting for GPS…');watchGPS();
- }else{pauseGPS();status('gpsStatus','Paused. Your recording has been kept.')}
+ if(paused)resumeGPS();
+ else{resumeWhenVisible=false;pauseGPS();status('gpsStatus','Paused. Your recording has been kept.')}
 };
 function finishRecordingState(){
  recording=false;paused=false;recordingLoop=null;navigationState=null;loopStartMessage='';clearInterval(gpsTimer);gpsTimer=null;stopWatch();resetTrackLayers();elapsedBefore=0;totalMetres=0;points=[];
- draftId=null;draftCommitted=0;draftError='';draftReason='';finishingDraft=false;releaseDraftLock();gpsStats();gpsControls();renderNavigationCue();renderDraftStatus();
+ draftId=null;draftCommitted=0;draftError='';draftReason='';finishingDraft=false;resumeWhenVisible=false;releaseDraftLock();gpsStats();gpsControls();renderNavigationCue();renderDraftStatus();
 }
 $('stopBtn').onclick=async()=>{
  if(!recording||finishingDraft)return;
@@ -2547,10 +2649,11 @@ $('discardDraft').onclick=async()=>{
  try{await flushDraft();await removeDraft(draftId,Math.max(draftCommitted,points.length));cancelVoice();voiceSchedule=null;finishRecordingState();clearPlan();status('gpsStatus','Unfinished recording discarded.')}catch(e){finishingDraft=false;gpsControls();status('gpsStatus','Could not discard: '+e.message,true)}
 };
 function pauseForHidden(){
- if(recording&&!paused){pauseGPS('Paused when the app was hidden or the screen locked. Tap Resume when ready.');status('gpsStatus','Recording paused: StreetTracker must stay visible and unlocked. Your captured GPS points are retained.')}
+ if(recording&&!paused){resumeWhenVisible=true;pauseGPS('Paused while hidden; recording will resume when StreetTracker becomes visible.');status('gpsStatus','Browser GPS pauses while hidden. Saved GPS points are retained.')}
  else if(recording&&!finishingDraft)checkpoint(true);
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseForHidden();else if(recording&&paused&&draftReason.startsWith('Paused when')){goView('record');status('gpsStatus','Recording paused while the app was hidden. Tap Resume or Finish & save.')}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseForHidden();else if(recording&&paused&&resumeWhenVisible&&!finishingDraft)resumeGPS(true)});
+window.addEventListener('pageshow',()=>{if(!document.hidden&&recording&&paused&&resumeWhenVisible&&!finishingDraft)resumeGPS(true)});
 window.addEventListener('pagehide',pauseForHidden);
 async function init(){initMap();setBusy(true);gpsControls();try{db=await openDB();activities=await allStore('activities');areas=await allStore('areas');await migrate();ready=true;await restoreDraft();await refresh(activities.length>0&&!recording);if(ready&&!recording&&areas.length)await selectArea(areas.at(-1));if(ready)status('importStatus','Ready to import Garmin activities.');}catch(e){ready=false;status('importStatus','Local storage could not be opened or recovery could not be completed: '+e.message+'. Existing data has not been deleted. Restart your browser and try again.',true);status('gpsStatus','Could not load local storage or recovery. Reopen StreetTracker; do not clear website data.',true)}finally{setBusy(false);gpsControls()}if(ready)initGarmin()}
 // Responsive navigation, map presentation and local route-planning controls.
@@ -2678,7 +2781,7 @@ function drawRoadOverlays(items,fit=false,fitAll=false){
  }
  buildSimpleBase(items);if(fit&&$('mapPanel').offsetWidth>0){if(layerMode==='routes')mapMode('both');if(fitAll)fitLayer(roadLayer);else if(activeBounds.isValid())map.fitBounds(activeBounds,{padding:[24,24],maxZoom:17})}updateRoadStyle()
 }
-function summarizeCoverage(cv){let complete=0,partial=0,unvisited=0;for(const st of cv.streets){let state=streetState(st);if(state==='done')complete++;else if(state==='partial')partial++;else unvisited++}return {pct:cv.total?100*cv.covered/cv.total:0,covered:cv.covered,total:cv.total,tolerance:coverageTolerance,creditDivided,matchingMode,matcher:12,complete,partial,unvisited}}
+function summarizeCoverage(cv){let complete=0,partial=0,unvisited=0;for(const st of cv.streets){let state=streetState(st);if(state==='done')complete++;else if(state==='partial')partial++;else unvisited++}return {pct:cv.total?100*cv.covered/cv.total:0,covered:cv.covered,total:cv.total,tolerance:coverageTolerance,creditDivided,matchingMode,matcher:14,complete,partial,unvisited}}
 function renderCoverageMap(fit=false,fitAll=false){
  if(!activeArea||!coverage)return;let active=activeArea,cv=coverage,serial=++overlaySerial,rev=coverageRevision,tolerance=coverageTolerance;coverageCache.set(active.id,{rev,tolerance,cv});
  const ui=$('roadScopeStatus');ui.hidden=false;
