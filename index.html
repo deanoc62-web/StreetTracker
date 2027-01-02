@@ -1036,7 +1036,7 @@ body.map-expanded #mapPanel>#satelliteNotice:not([hidden]){top:12px;left:62px;ri
 </style>
 </head>
 <body data-view="map">
-<header><div class="inner"><div class="brand"><img src="icon-192.png" alt=""><h1>StreetTracker</h1></div><div class="header-right"><button id="installBtn" class="install" hidden>Install</button><span class="version">Android 0.35</span><button type="button" id="settingsButton" class="settings-cog" title="Settings" aria-label="Settings">⚙</button></div></div></header>
+<header><div class="inner"><div class="brand"><img src="icon-192.png" alt=""><h1>StreetTracker</h1></div><div class="header-right"><button id="installBtn" class="install" hidden>Install</button><span class="version">Android 0.36</span><button type="button" id="settingsButton" class="settings-cog" title="Settings" aria-label="Settings">⚙</button></div></div></header>
 <main>
 <div class="desktop-nav" role="group" aria-label="Main views"><button id="desktopMap">Map &amp; activities</button><button id="desktopStats">Statistics &amp; awards</button></div>
 <div class="stats" aria-label="Lifetime activity statistics">
@@ -1158,7 +1158,7 @@ body.map-expanded #mapPanel>#satelliteNotice:not([hidden]){top:12px;left:62px;ri
 <p class="hint">GPS activities are processed and stored here on your device. Other sports, unsupported files, and duplicates are skipped. Do not upload personal activity files to GitHub.</p>
 </section>
 </div></div>
-<p class="foot">StreetTracker 0.35 · Your activity database is stored locally on this device; device sync, if connected, transfers encrypted GPS activities. Suburb searches contact OpenStreetMap services. If connected, Garmin files pass through your private relay to this device. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL).</p>
+<p class="foot">StreetTracker 0.36 · Your activity database is stored locally on this device; device sync, if connected, transfers encrypted GPS activities. Suburb searches contact OpenStreetMap services. If connected, Garmin files pass through your private relay to this device. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL).</p>
 </main>
 <dialog id="settingsDialog" aria-labelledby="settingsTitle">
 <div class="settings-head"><h2 id="settingsTitle">Settings</h2><button id="settingsDone" type="button">Done</button></div>
@@ -1191,7 +1191,7 @@ body.map-expanded #mapPanel>#satelliteNotice:not([hidden]){top:12px;left:62px;ri
 <p class="hint">Automatic checks run at launch and about every 15 minutes in the foreground (paused during route planning and recording), using the last 30 days. Keep the app open for larger history imports. Your Garmin key stays on your private relay; a saved connection code is accessible to this browser and other code on the same website origin. Only remember it on your own phone. Codes are excluded from activity backups.</p>
 </details>
 
-</section><section class="settings-section" id="suburbSettings"><h3>Street coverage</h3><label class="garmin-checkbox"><input id="autoSuburbs" type="checkbox" checked> Discover suburbs automatically</label><p class="hint">Checks broad map regions against your walks and runs locally. Only general map tile boundaries are sent to OpenStreetMap services, not GPS tracks. New suburbs are added when matched roads are found. Discovery runs gradually while the app is open.</p><button id="discoverNow" class="secondary" type="button">Check for new suburbs</button></section><section class="settings-section" id="mapSettings"><h3>Map controls</h3><label for="mapStyle">Map detail</label><select id="mapStyle" aria-label="Map detail"><option value="simple">Clean geographic map</option><option value="detailed">Detailed map</option><option value="satellite">Satellite imagery</option></select><p class="map-style-hint" id="mapStyleHint"></p><label for="satelliteProvider">Satellite provider</label><select id="satelliteProvider"><option value="maptiler">MapTiler</option><option value="esri">Esri World Imagery</option></select><details id="satelliteSetup"><summary>Satellite imagery setup</summary><p class="quiet" id="satelliteSetupHint">Your key stays on this device.</p><label for="satelliteKey" id="satelliteKeyLabel">MapTiler API key</label><input id="satelliteKey" type="password" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste API key"><div class="row" style="margin-top:8px"><button id="satelliteSave" type="button">Save &amp; view satellite</button><button id="satelliteForget" class="secondary" type="button">Remove key</button></div><p id="satelliteStatus" class="status" role="status"></p><a id="satelliteProviderLink" href="https://cloud.maptiler.com/" target="_blank" rel="noopener noreferrer">Open MapTiler Cloud</a></details><div class="road-scope"><label for="roadScope">Road coverage</label><select id="roadScope" aria-label="Road coverage map scope"><option value="selected">Selected suburb</option><option value="all">All saved suburbs</option></select></div><p class="road-scope-status" id="roadScopeStatus" hidden></p><div id="roadNetworkNotice" class="row" style="gap:8px;align-items:center;margin:4px 0" hidden><p id="roadNetworkStatus" class="quiet" style="flex:1;margin:0" role="status"></p><button id="updateRoadNetwork" class="secondary" type="button" style="flex:none">Update roads</button></div></section>
+</section><section class="settings-section" id="suburbSettings"><h3>Street coverage</h3><label class="garmin-checkbox"><input id="autoSuburbs" type="checkbox" checked> Discover suburbs automatically</label><p class="hint">Checks broad map regions against your walks and runs locally. Only general map tile boundaries are sent to OpenStreetMap services, not GPS tracks. New suburbs are added when matched roads are found. Discovery runs gradually while the app is open.</p><button id="discoverNow" class="secondary" type="button">Rescan all walking history</button></section><section class="settings-section" id="mapSettings"><h3>Map controls</h3><label for="mapStyle">Map detail</label><select id="mapStyle" aria-label="Map detail"><option value="simple">Clean geographic map</option><option value="detailed">Detailed map</option><option value="satellite">Satellite imagery</option></select><p class="map-style-hint" id="mapStyleHint"></p><label for="satelliteProvider">Satellite provider</label><select id="satelliteProvider"><option value="maptiler">MapTiler</option><option value="esri">Esri World Imagery</option></select><details id="satelliteSetup"><summary>Satellite imagery setup</summary><p class="quiet" id="satelliteSetupHint">Your key stays on this device.</p><label for="satelliteKey" id="satelliteKeyLabel">MapTiler API key</label><input id="satelliteKey" type="password" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste API key"><div class="row" style="margin-top:8px"><button id="satelliteSave" type="button">Save &amp; view satellite</button><button id="satelliteForget" class="secondary" type="button">Remove key</button></div><p id="satelliteStatus" class="status" role="status"></p><a id="satelliteProviderLink" href="https://cloud.maptiler.com/" target="_blank" rel="noopener noreferrer">Open MapTiler Cloud</a></details><div class="road-scope"><label for="roadScope">Road coverage</label><select id="roadScope" aria-label="Road coverage map scope"><option value="selected">Selected suburb</option><option value="all">All saved suburbs</option></select></div><p class="road-scope-status" id="roadScopeStatus" hidden></p><div id="roadNetworkNotice" class="row" style="gap:8px;align-items:center;margin:4px 0" hidden><p id="roadNetworkStatus" class="quiet" style="flex:1;margin:0" role="status"></p><button id="updateRoadNetwork" class="secondary" type="button" style="flex:none">Update roads</button></div></section>
 <section class="settings-section" id="walkingMapSettings"><h3>Live walking map</h3><label for="walkingView">Walking map perspective</label><select id="walkingView"><option value="north">North up · overhead</option><option value="heading">Heading up · overhead</option><option value="3d">3D follow</option></select><label class="garmin-checkbox"><input id="liveCoverageEnabled" type="checkbox" checked> Turn newly walked roads green while recording</label><label class="garmin-checkbox"><input id="liveRadiusEnabled" type="checkbox" checked> Show GPS matching-radius circle</label><p class="hint">Pinch to zoom or use + and −. Drag to inspect nearby roads; release to return GPS to the centre. Your chosen zoom is remembered across all three views. The circle shows your street matching range, not GPS accuracy.</p></section>
 <section class="settings-section" id="routeAppearanceSettings"><h3>Route appearance</h3><select id="routeAppearance" aria-label="Route appearance"><option value="arrows">Direction arrows</option><option value="gradient">Colour gradient</option><option value="combined" selected>Gradient with direction arrows</option></select><div class="route-appearance-preview" id="routeAppearancePreview" data-appearance="combined" aria-hidden="true"><span>Start</span><span class="route-swatch"><b>›</b><b>›</b><b>›</b><b>›</b><b>›</b></span><span>Finish</span></div><p class="hint" id="routeAppearanceHint">Follow the white arrows from cyan to deep indigo.</p></section>
 <section class="settings-section"><h3>Route planning</h3><label class="garmin-checkbox"><input type="checkbox" id="usePedestrianLinks" checked> Use footpaths, tracks and trails</label><p class="hint">Use mapped public walking connections to avoid doubling back. Extra path distance does not count as completed roads.</p></section>
@@ -5599,7 +5599,7 @@ async function runSavedRouteSync(c){
  }
 }
 
-document.querySelector('.version').textContent=NATIVE_APP?'Android 0.35':'iPad / Web 0.35';
+document.querySelector('.version').textContent=NATIVE_APP?'Android 0.36':'iPad / Web 0.36';
 if(!NATIVE_APP)$('recordPlatformNote').textContent='Keep StreetTracker open and the iPad screen awake for web GPS recording. The Android app can continue recording while locked. Saved walks, runs and planned routes can sync between devices.';
 // Dedicated live walking camera, independent from the lifetime map's Leaflet view.
 // GPS, coverage, and route planning remain owned by the existing recorder and matching code.
@@ -5929,25 +5929,33 @@ function mountMapIcons(){
 }
 // Automatically identify suburbs using coarse map cells and local polygon tests.
 // Never upload exact activity tracks, names, timestamps, or identifiers.
-const suburbSummaryRev=new Map();
-let suburbWorkTimer=null,suburbWorkBusy=false,suburbDiscoveryOn=true,suburbTilesDone={},suburbSampleRevision=-1,suburbSamples=new Map(),suburbCandidates=new Map(),suburbLookupAfter=0,suburbRoadAfter=0,suburbPendingTile=null;
-try{suburbDiscoveryOn=localStorage.getItem('streettracker.autoSuburbs')!=='false';suburbTilesDone=JSON.parse(localStorage.getItem('streettracker.suburbTilesV34')||'{}')||{}}catch(e){}
+const suburbSummaryRev=new Map(),SUBURB_SCAN_KEY='streettracker.suburbTilesV36';
+let suburbWorkTimer=null,suburbWorkBusy=false,suburbDiscoveryOn=true,suburbTilesDone={},suburbSampleRevision=-1,suburbSamples=new Map(),suburbCandidates=new Map(),suburbPendingTiles=new Map(),suburbTileRetry=new Map(),suburbRescanRequested=false,suburbLookupAfter=0,suburbLastKind='';
+try{suburbDiscoveryOn=localStorage.getItem('streettracker.autoSuburbs')!=='false';suburbTilesDone=JSON.parse(localStorage.getItem(SUBURB_SCAN_KEY)||'{}')||{}}catch(e){}
 $('autoSuburbs').checked=suburbDiscoveryOn;
 $('autoSuburbs').onchange=()=>{suburbDiscoveryOn=$('autoSuburbs').checked;try{localStorage.setItem('streettracker.autoSuburbs',String(suburbDiscoveryOn))}catch(e){}scheduleSuburbWork(100)};
-$('discoverNow').onclick=()=>{suburbTilesDone={};suburbCandidates.clear();suburbPendingTile=null;suburbSampleRevision=-1;suburbLookupAfter=0;suburbRoadAfter=0;suburbDiscoveryOn=true;$('autoSuburbs').checked=true;try{localStorage.setItem('streettracker.autoSuburbs','true');localStorage.removeItem('streettracker.suburbTilesV34')}catch(e){}scheduleSuburbWork(100);closeSettings();goView('coverage')};
+function resetSuburbScan(){
+ suburbTilesDone={};suburbCandidates.clear();suburbPendingTiles.clear();suburbTileRetry.clear();suburbSampleRevision=-1;suburbLookupAfter=0;
+ try{localStorage.removeItem(SUBURB_SCAN_KEY)}catch(e){}
+}
+$('discoverNow').onclick=()=>{if(suburbWorkBusy)suburbRescanRequested=true;else resetSuburbScan();suburbDiscoveryOn=true;$('autoSuburbs').checked=true;try{localStorage.setItem('streettracker.autoSuburbs','true')}catch(e){}updateSuburbStatus('Rescanning all walking history…');scheduleSuburbWork(100);closeSettings();goView('coverage')};
 function scheduleSuburbWork(delay=1600){clearTimeout(suburbWorkTimer);suburbWorkTimer=setTimeout(runSuburbWork,delay)}
-function suburbIdle(){return ready&&!recording&&!busy&&!roadUpdateBusy&&!manualActive&&!plan&&!pickingStart&&!document.hidden}
+function suburbIdle(){return ready&&!recording&&!busy&&!roadUpdateBusy&&!manualActive&&!pickingStart&&!document.hidden}
 function suburbTileKey(p){return Math.floor(p.lat*10)+','+Math.floor(p.lng*10)}
 function collectSuburbSamples(list){
  const cells=new Map();
  for(const a of list.slice().sort((a,b)=>b.startedAt-a.startedAt)){
   if(!['Walk','Run'].includes(a.type)||a.metres<12||!Array.isArray(a.points))continue;
-  // Retain a point per ~80-metre bin, including routes across boundaries.
-  for(const p of a.points){if(!goodPoint(p))continue;const key=suburbTileKey(p),small=Math.floor(p.lat*1250)+','+Math.floor(p.lng*1250);
+  // Retain a point per ~40-metre bin, including brief crossings.
+  for(const p of a.points){if(!goodPoint(p))continue;const key=suburbTileKey(p),small=Math.floor(p.lat*2500)+','+Math.floor(p.lng*2500);
    if(!cells.has(key))cells.set(key,new Map());const cell=cells.get(key);if(!cell.has(small))cell.set(small,{lat:p.lat,lng:p.lng});
   }
  }
  return cells;
+}
+function suburbSampleSignature(pts){
+ let hash=2166136261;for(const key of [...pts.keys()].sort()){const p=pts.get(key);const s=key+':'+p.lat.toFixed(5)+','+p.lng.toFixed(5);for(let i=0;i<s.length;i++)hash=Math.imul(hash^s.charCodeAt(i),16777619)}
+ return pts.size+':'+(hash>>>0).toString(36);
 }
 function boundaryRings(members,role){
  const parts=members.filter(m=>m.type==='way'&&(m.role===role||(role==='outer'&&!m.role))&&m.geometry?.length>=2).map(m=>m.geometry.map(p=>[p.lon,p.lat]));
@@ -5965,58 +5973,101 @@ function suburbBoundary(rel){
 }
 async function fetchSuburbBoundaries(tile){
  const [y,x]=tile.split(',').map(Number),box='('+(y/10)+','+(x/10)+','+((y+1)/10)+','+((x+1)/10)+')';
- const query='[out:json][timeout:30];(relation["boundary"="administrative"]["admin_level"="10"]'+box+';relation["place"="suburb"]'+box+';);out geom;';
- const data=await fetchJson('https://overpass-api.de/api/interpreter?data='+encodeURIComponent(query));
- if(!Array.isArray(data.elements)||data.remark)throw Error('Incomplete boundary download');
- return data.elements.map(suburbBoundary).filter(Boolean);
+ // Australian suburbs/localities are admin_level=9. Also support level 10 and tagged locality relations elsewhere.
+ // Query the public grid centre too: a large suburb can contain the entire cell without its boundary intersecting it.
+ const centre=((y+.5)/10)+','+((x+.5)/10),admin='["boundary"="administrative"]["admin_level"~"^(9|10)$"]',place='["place"~"^(suburb|locality)$"]';
+ const query='[out:json][timeout:30];is_in('+centre+')->.inside;(rel'+admin+box+';rel'+place+box+';rel(pivot.inside)'+admin+';rel(pivot.inside)'+place+';);out geom;';
+ let error;
+ for(const endpoint of ['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter']){
+  try{const data=await fetchJson(endpoint+'?data='+encodeURIComponent(query));if(!Array.isArray(data.elements)||data.remark)throw Error('Incomplete boundary download');return data.elements.map(suburbBoundary).filter(Boolean)}catch(e){error=e}
+ }
+ throw error||Error('Boundary data unavailable');
 }
 function updateSuburbStatus(message){$('autoSuburbStatus').textContent=message}
+function matchedSuburbSample(a,pts){
+ const [south,west,north,east]=roadBounds(a.geo);
+ for(const p of pts.values())if(p.lat>=south&&p.lat<=north&&p.lng>=west&&p.lng<=east&&insideArea(p,a.geo))return true;
+ return false;
+}
+function finishSuburbTiles(){
+ let changed=false;
+ for(const [key,t] of suburbPendingTiles){
+  if([...t.ids].some(id=>suburbCandidates.has(id)))continue;
+  suburbTilesDone[key]={at:Date.now(),signature:t.signature};suburbPendingTiles.delete(key);changed=true;
+ }
+ if(changed)try{localStorage.setItem(SUBURB_SCAN_KEY,JSON.stringify(suburbTilesDone))}catch(e){}
+}
+function suburbRetry(entry){
+ entry.attempts=(entry.attempts||0)+1;entry.retryAt=Date.now()+Math.min(900000,60000*Math.pow(2,entry.attempts-1));
+}
+function reportSuburbScan(extra=''){
+ if(!suburbDiscoveryOn){updateSuburbStatus('Automatic suburb discovery paused.');return}
+ if(!suburbSamples.size){updateSuburbStatus('No walking history to scan yet.');return}
+ const now=Date.now(),total=suburbSamples.size,done=[...suburbSamples].filter(([key,p])=>suburbTilesDone[key]?.signature===suburbSampleSignature(p)&&now-suburbTilesDone[key].at<=30*86400000).length;
+ const remaining=suburbCandidates.size;const retry=[...suburbCandidates.values(),...suburbTileRetry.values()].some(x=>x.retryAt>now);
+ updateSuburbStatus(areas.length+' suburbs · '+done+'/'+total+' walking regions checked'+(remaining?' · '+remaining+' awaiting road data':'')+(retry?' · Will retry unavailable map data':'')+(extra?' · '+extra:done===total?' · Scan complete':''));
+}
 async function runSuburbWork(){
  if(suburbWorkBusy)return;
  if(!suburbIdle()){scheduleSuburbWork(12000);return}
  suburbWorkBusy=true;
  try{
-  // Recalculate every suburb after saved/imported/synced walks, independent of map layer mode.
+  if(suburbSampleRevision!==coverageRevision){suburbSamples=collectSuburbSamples(activities);suburbSampleRevision=coverageRevision}
+  // Refresh one existing suburb per cycle, while still progressing the discovery queue.
   const rev=coverageRevision;
   for(const a of areas){
    if(!suburbIdle()||coverageRevision!==rev)break;
    if(suburbSummaryRev.get(a.id)===rev)continue;
    if(a===activeArea&&coverage){suburbSummaryRev.set(a.id,rev);continue}
-   const cached=coverageCache.get(a.id),cv=cached?.rev===rev?cached.cv:await calculateCoverage(a);
-   if(coverageRevision!==rev||!areas.includes(a)||!suburbIdle())break;
-   a.lastSummary=summarizeCoverage(cv);suburbSummaryRev.set(a.id,rev);coverageCache.set(a.id,{rev,tolerance:coverageTolerance,cv});
-   await writeStore('areas',[a]);renderAreaList();
+   try{
+    const cached=coverageCache.get(a.id),cv=cached?.rev===rev?cached.cv:await calculateCoverage(a);
+    if(coverageRevision!==rev||!areas.includes(a)||!suburbIdle())break;
+    a.lastSummary=summarizeCoverage(cv);await writeStore('areas',[a]);suburbSummaryRev.set(a.id,rev);coverageCache.set(a.id,{rev,tolerance:coverageTolerance,cv});renderAreaList();
+   }catch(e){console.warn('Suburb coverage refresh will retry',e)}
+   break;
   }
-  if(!suburbIdle()||!suburbDiscoveryOn)return;
-  if(suburbSampleRevision!==coverageRevision){suburbSamples=collectSuburbSamples(activities);suburbSampleRevision=coverageRevision}
+  if(!suburbIdle()||!suburbDiscoveryOn){reportSuburbScan();return}
   const now=Date.now();
-  // Prefer recently walked coarse cells; ignore cells entirely contained in already loaded suburbs.
-  const cells=[...suburbSamples].filter(([key,pts])=>pts.size>=2&&(!suburbTilesDone[key]||suburbTilesDone[key].size!==pts.size||now-suburbTilesDone[key].at>30*86400000)&&[...pts.values()].some(p=>!areas.some(a=>insideArea(p,a.geo))));
-  if(!suburbPendingTile&&now>=suburbLookupAfter&&cells.length){
-   const [key,pts]=cells[0];suburbLookupAfter=now+30000;updateSuburbStatus('Checking walking areas for new suburbs…');
+  // Versioned fingerprints force a full historical rescan after upgrading, without deleting existing suburbs.
+  const cells=[...suburbSamples].filter(([key,pts])=>pts.size&&!suburbPendingTiles.has(key)&&(!suburbTilesDone[key]||suburbTilesDone[key].signature!==suburbSampleSignature(pts)||now-suburbTilesDone[key].at>30*86400000)&&!(suburbTileRetry.get(key)?.retryAt>now));
+  const nextRoad=[...suburbCandidates].find(([id,entry])=>areas.some(a=>a.id===id)||!(entry.retryAt>now));
+  const canLookup=cells.length&&now>=suburbLookupAfter;
+  if(canLookup&&(!nextRoad||suburbLastKind==='road')){
+   const [key,pts]=cells[0];suburbLookupAfter=now+25000;suburbLastKind='boundary';reportSuburbScan('Checking suburb boundaries…');
    try{
     const boundaries=await fetchSuburbBoundaries(key);
-    for(const a of boundaries)if(!areas.some(v=>v.id===a.id)&&[...pts.values()].filter(p=>insideArea(p,a.geo)).length>=2)suburbCandidates.set(a.id,a);
-    suburbPendingTile={key,size:pts.size};
-   }catch(e){suburbLookupAfter=now+180000;updateSuburbStatus('Suburb discovery will retry when map data is available.');return}
-  }
-  if(suburbIdle()&&suburbCandidates.size&&now>=suburbRoadAfter){
-   const [id,a]=suburbCandidates.entries().next().value;
-   if(areas.some(x=>x.id===id)){suburbCandidates.delete(id);return}
-   updateSuburbStatus('Adding '+a.name+'…');
-   try{
-    const ways=await downloadRoadWays(a.geo);if(!suburbIdle())return;
-    const roads=makeRoads(ways,a.geo);if(!roads.length){suburbCandidates.delete(id);return}
-    const area={...a,roads,pedestrianLinks:makePedestrianLinks(ways,a.geo),loadedAt:Date.now(),roadNetworkVersion:ROAD_NETWORK_VERSION};
-    const v=coverageRevision,cv=await calculateCoverage(area);if(v!==coverageRevision||!suburbIdle())return;
-    if(cv.covered>0&&!areas.some(x=>x.id===id)){area.lastSummary=summarizeCoverage(cv);await writeStore('areas',[area]);areas.push(area);suburbSummaryRev.set(id,v);coverageCache.set(id,{rev:v,tolerance:coverageTolerance,cv});renderAreaList();
-     if(!activeArea){await selectArea(area)}else if(roadScope==='all')renderCoverageMap(false);
+    const ids=new Set();
+    for(const a of boundaries)if(!areas.some(v=>v.id===a.id)&&matchedSuburbSample(a,pts)){
+     ids.add(a.id);if(!suburbCandidates.has(a.id))suburbCandidates.set(a.id,{area:a,retryAt:0,attempts:0});
     }
-    suburbCandidates.delete(id);updateSuburbStatus('');
-   }catch(e){updateSuburbStatus('Road data unavailable for '+a.name+'; will retry.');suburbRoadAfter=Date.now()+180000}
-  }else if(!cells.length)updateSuburbStatus('');
- }catch(e){console.warn('Suburb discovery paused',e);updateSuburbStatus('Coverage will recalculate when the app is ready.')}
- finally{if(suburbPendingTile&&!suburbCandidates.size){suburbTilesDone[suburbPendingTile.key]={at:Date.now(),size:suburbPendingTile.size};suburbPendingTile=null;try{localStorage.setItem('streettracker.suburbTilesV34',JSON.stringify(suburbTilesDone))}catch(e){}}suburbWorkBusy=false;if(ready)scheduleSuburbWork(suburbDiscoveryOn?35000:60000)}
+    suburbTileRetry.delete(key);suburbPendingTiles.set(key,{signature:suburbSampleSignature(pts),ids});
+   }catch(e){const retry=suburbTileRetry.get(key)||{};suburbRetry(retry);suburbTileRetry.set(key,retry)}
+  }else if(nextRoad&&suburbIdle()){
+   const [id,entry]=nextRoad,a=entry.area;suburbLastKind='road';
+   if(areas.some(x=>x.id===id)){suburbCandidates.delete(id)}
+   else{
+    reportSuburbScan('Calculating '+a.name+'…');
+    try{
+     const ways=await downloadRoadWays(a.geo);if(!suburbIdle())return;
+     const roads=makeRoads(ways,a.geo);
+     if(roads.length){
+      const area={...a,roads,pedestrianLinks:makePedestrianLinks(ways,a.geo),loadedAt:Date.now(),roadNetworkVersion:ROAD_NETWORK_VERSION};
+      const v=coverageRevision,cv=await calculateCoverage(area);if(v!==coverageRevision||!suburbIdle())return;
+      if(cv.covered>0&&!areas.some(x=>x.id===id)){
+       area.lastSummary=summarizeCoverage(cv);await writeStore('areas',[area]);areas.push(area);suburbSummaryRev.set(id,v);coverageCache.set(id,{rev:v,tolerance:coverageTolerance,cv});renderAreaList();
+       if(!plan){if(!activeArea){await selectArea(area)}else if(roadScope==='all')renderCoverageMap(false)}
+      }
+     }
+     suburbCandidates.delete(id);
+    }catch(e){suburbRetry(entry)}
+   }
+  }
+ }catch(e){console.warn('Suburb discovery will retry',e)}
+ finally{
+  finishSuburbTiles();suburbWorkBusy=false;
+  if(suburbRescanRequested){suburbRescanRequested=false;resetSuburbScan();updateSuburbStatus('Rescanning all walking history…');if(ready)scheduleSuburbWork(100)}
+  else{reportSuburbScan();if(ready)scheduleSuburbWork(suburbDiscoveryOn?20000:60000)}
+ }
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleSuburbWork(1800)});
 

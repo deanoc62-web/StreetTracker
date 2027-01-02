@@ -1,4 +1,4 @@
-const CACHE='streettracker-v35';
+const CACHE='streettracker-v36';
 const ROOT=new URL('./',self.location).href;
 const SHELL=new URL('index.html',ROOT).href;
 const ASSETS=['manifest.webmanifest','icon-192.png','icon-512.png'].map(p=>new URL(p,ROOT).href);
