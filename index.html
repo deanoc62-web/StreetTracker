@@ -1492,9 +1492,10 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
                 L.DomEvent.off(this._map._proxy, L.DomUtil.TRANSITION_END, this._transitionEnd, this);
             }
             var paneName = this.getPaneName();
-            map.getPane(paneName).removeChild(this._container);
-
-            this._glMap.remove();
+            // Initialization may fail before the GL renderer exists. Still let Leaflet
+            // remove the layer and unregister its map event handlers.
+            if (this._container?.parentNode) this._container.parentNode.removeChild(this._container);
+            try { this._glMap?.remove(); } catch (e) { console.warn('Clean map renderer cleanup',e); }
             this._glMap = null;
         },
 
@@ -1594,7 +1595,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         },
 
         _update: function (e) {
-            if (!this._map) {
+            if (!this._map || !this._glMap) {
                 return;
             }
             // update the offset so we can correct for it later when we zoom
@@ -1645,6 +1646,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
         // update the map constantly during a pinch zoom
         _pinchZoom: function (e) {
+            if (!this._glMap || !this._map) return;
             this._glMap.jumpTo({
                 zoom: this._map.getZoom() - 1,
                 center: this._map.getCenter()
@@ -1654,6 +1656,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         // borrowed from L.ImageOverlay
         // https://github.com/Leaflet/Leaflet/blob/master/src/layer/ImageOverlay.js#L139-L144
         _animateZoom: function (e) {
+            if (!this._glMap || !this._map || !this._glMap._actualCanvas) return;
             var scale = this._map.getZoomScale(e.zoom);
             var padding = this._map.getSize().multiplyBy(this.options.padding * scale);
             var viewHalf = this.getSize()._divideBy(2);
@@ -1678,6 +1681,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
         },
 
         _zoomEnd: function () {
+            if (!this._glMap || !this._map || !this._glMap._actualCanvas) return;
             var scale = this._map.getZoomScale(this._map.getZoom());
 
             L.DomUtil.setTransform(
@@ -1694,6 +1698,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
         _transitionEnd: function (e) {
             L.Util.requestAnimFrame(function () {
+                if (!this._glMap || !this._map || !this._glMap._actualCanvas) return;
                 var zoom = this._map.getZoom();
                 var center = this._map.getCenter();
                 var offset = this._map.latLngToContainerPoint(
