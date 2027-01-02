@@ -969,11 +969,12 @@ body.walking-map #walkGL .maplibregl-ctrl-bottom-right{right:0;bottom:0}body.wal
 #mapPanel .leaflet-control-zoom{border:1px solid #bdcbd2;border-radius:10px;overflow:hidden;box-shadow:0 2px 7px #172f4520}
 #mapPanel .leaflet-control-zoom a{width:42px;height:42px;line-height:42px;color:#17374a}
 .st-icon-stack.leaflet-control{display:flex;flex-direction:column;gap:7px;margin:8px;position:relative}
-.st-icon-stack button,.st-map-icon{display:grid;place-items:center;padding:0;width:44px;height:44px;min-width:44px;min-height:44px;border:1px solid #cbd8dd;border-radius:10px;background:#fff;color:#17374a;box-shadow:0 2px 5px #172f451c}
-.st-icon-stack button.active{background:#dff2e7;color:#126445;border-color:#97cdb2}
-.st-icon-stack button svg{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.st-layer-menu{position:absolute;left:52px;top:0;width:146px;padding:5px;border:1px solid #cbd8dd;border-radius:9px;background:white;box-shadow:0 3px 12px #17374a25;z-index:1001}
-.st-layer-menu button{width:100%;min-height:40px;height:auto;padding:6px 8px;display:block;text-align:left;font-size:12px;box-shadow:none;border:0;border-radius:5px}
+.st-icon-stack > button,.st-map-icon{display:grid;place-items:center;padding:0;width:44px;height:44px;min-width:44px;min-height:44px;border:1px solid #cbd8dd;border-radius:10px;background:#fff;color:#17374a;box-shadow:0 2px 5px #172f451c}
+.st-icon-stack > button.active{background:#dff2e7;color:#126445;border-color:#97cdb2}
+.st-icon-stack > button svg{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.st-layer-menu{position:absolute;left:52px;top:0;width:min(180px,calc(100vw - 126px));padding:5px;border:1px solid #cbd8dd;border-radius:9px;background:white;box-shadow:0 3px 12px #17374a25;z-index:1001;max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain}
+.st-layer-menu > button{width:100%;min-width:0;min-height:44px;height:auto;padding:8px 10px;display:block;text-align:left;font-size:14px;line-height:1.3;white-space:normal;overflow-wrap:normal;box-shadow:none;border:0;border-radius:5px;background:white;color:#17374a}
+.st-layer-menu > button.active{background:#dff2e7;color:#126445}
 .st-layer-menu button+button{margin-top:3px}
 #mapPanel .leaflet-top.leaflet-right{right:0;top:0}
 #mapPanel .leaflet-top.leaflet-left{left:0;top:0}
@@ -1026,16 +1027,16 @@ body.map-expanded #mapPanel>#satelliteNotice:not([hidden]){top:12px;left:62px;ri
  .suburb-ledger-row{gap:5px;padding:6px 4px;grid-template-columns:minmax(0,1.05fr) minmax(0,1.15fr) 42px 10px}
  .suburb-ledger-name strong{font-size:12px}.suburb-ledger-count{font-size:10px;padding-left:5px}.suburb-ledger-pct{font-size:12px}
  .st-icon-stack.leaflet-control{gap:5px;margin:6px}
- .st-icon-stack button,.st-map-icon{width:42px;height:42px;min-width:42px;min-height:42px}
+ .st-icon-stack > button,.st-map-icon{width:42px;height:42px;min-width:42px;min-height:42px}
  #mapPanel .leaflet-control-zoom a{width:40px;height:40px;line-height:40px}
  #mapPanel>.legend{font-size:10px;padding:6px 8px}
 }
-@media(max-height:450px){.st-icon-stack.leaflet-control{gap:3px}.st-icon-stack button{height:35px;min-height:35px;width:39px;min-width:39px}#mapPanel .leaflet-control-zoom a{height:32px;line-height:32px}}
+@media(max-height:450px){.st-icon-stack.leaflet-control{gap:3px}.st-icon-stack > button{height:35px;min-height:35px;width:39px;min-width:39px}#mapPanel .leaflet-control-zoom a{height:32px;line-height:32px}}
 
 </style>
 </head>
 <body data-view="map">
-<header><div class="inner"><div class="brand"><img src="icon-192.png" alt=""><h1>StreetTracker</h1></div><div class="header-right"><button id="installBtn" class="install" hidden>Install</button><span class="version">Android 0.30</span><button type="button" id="settingsButton" class="settings-cog" title="Settings" aria-label="Settings">⚙</button></div></div></header>
+<header><div class="inner"><div class="brand"><img src="icon-192.png" alt=""><h1>StreetTracker</h1></div><div class="header-right"><button id="installBtn" class="install" hidden>Install</button><span class="version">Android 0.35</span><button type="button" id="settingsButton" class="settings-cog" title="Settings" aria-label="Settings">⚙</button></div></div></header>
 <main>
 <div class="desktop-nav" role="group" aria-label="Main views"><button id="desktopMap">Map &amp; activities</button><button id="desktopStats">Statistics &amp; awards</button></div>
 <div class="stats" aria-label="Lifetime activity statistics">
@@ -1157,7 +1158,7 @@ body.map-expanded #mapPanel>#satelliteNotice:not([hidden]){top:12px;left:62px;ri
 <p class="hint">GPS activities are processed and stored here on your device. Other sports, unsupported files, and duplicates are skipped. Do not upload personal activity files to GitHub.</p>
 </section>
 </div></div>
-<p class="foot">StreetTracker 0.34 · Your activity database is stored locally on this device; device sync, if connected, transfers encrypted GPS activities. Suburb searches contact OpenStreetMap services. If connected, Garmin files pass through your private relay to this device. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL).</p>
+<p class="foot">StreetTracker 0.35 · Your activity database is stored locally on this device; device sync, if connected, transfers encrypted GPS activities. Suburb searches contact OpenStreetMap services. If connected, Garmin files pass through your private relay to this device. Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL).</p>
 </main>
 <dialog id="settingsDialog" aria-labelledby="settingsTitle">
 <div class="settings-head"><h2 id="settingsTitle">Settings</h2><button id="settingsDone" type="button">Done</button></div>
@@ -5598,7 +5599,7 @@ async function runSavedRouteSync(c){
  }
 }
 
-document.querySelector('.version').textContent=NATIVE_APP?'Android 0.34':'iPad / Web 0.34';
+document.querySelector('.version').textContent=NATIVE_APP?'Android 0.35':'iPad / Web 0.35';
 if(!NATIVE_APP)$('recordPlatformNote').textContent='Keep StreetTracker open and the iPad screen awake for web GPS recording. The Android app can continue recording while locked. Saved walks, runs and planned routes can sync between devices.';
 // Dedicated live walking camera, independent from the lifetime map's Leaflet view.
 // GPS, coverage, and route planning remain owned by the existing recorder and matching code.
